@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Addon Hub — Minecraft Bedrock</title>
+<style>
+:root{--bg:#0f1115;--card:#181b22;--line:#262b35;--txt:#e8eaee;--dim:#8d95a3;--acc:#4ade80;--accd:#0b2a17}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.45 system-ui,sans-serif}
+header{position:sticky;top:0;z-index:5;background:rgba(15,17,21,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:12px 14px}
+h1{margin:0 0 10px;font-size:18px}h1 span{color:var(--acc)}
+.bar{display:flex;gap:8px}
+input,select{background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;min-width:0}
+input{flex:1}
+main{padding:14px;max-width:1000px;margin:auto}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.top{display:flex;gap:10px}
+.top img,.ph{width:56px;height:56px;border-radius:10px;object-fit:cover;background:#222831;flex:none}
+.name{font-weight:600;line-height:1.25}
+.meta{color:var(--dim);font-size:12.5px;margin-top:2px}
+.sum{color:var(--dim);font-size:13.5px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.act{display:flex;gap:8px;margin-top:auto}
+.btn{flex:1;text-align:center;padding:10px;border-radius:10px;text-decoration:none;font-weight:600;font-size:14px;border:1px solid var(--line);color:var(--txt)}
+.btn.p{background:var(--acc);color:var(--accd);border-color:var(--acc)}
+#more{display:block;margin:18px auto;padding:12px 24px;background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:10px;font:inherit}
+#st{text-align:center;color:var(--dim);padding:20px}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <h1>Addon <span>Hub</span> · Minecraft Bedrock</h1>
+  <div class="bar">
+    <input id="q" type="search" placeholder="Cari addon..." autocomplete="off">
+    <select id="sort">
+      <option value="2">Populer</option>
+      <option value="3">Terbaru</option>
+      <option value="6">Unduhan</option>
+    </select>
+  </div>
+</header>
+<main>
+  <div id="grid"></div>
+  <div id="st">Memuat...</div>
+  <button id="more" class="hide">Muat lagi</button>
+</main>
+<script>
+const $ = s => document.querySelector(s);
+const grid = $('#grid'), st = $('#st'), more = $('#more');
+let index = 0, busy = false, total = 0, timer;
+
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = n => n >= 1e6 ? (n/1e6).toFixed(1)+'jt' : n >= 1e3 ? (n/1e3).toFixed(1)+'rb' : String(n||0);
+const safeUrl = u => /^https:\/\//.test(u || '') ? u : '';
+
+function card(m) {
+  const d = m.updated ? new Date(m.updated).toLocaleDateString('id-ID', {day:'numeric',month:'short',year:'numeric'}) : '';
+  const img = safeUrl(m.logo) ? `<img src="${esc(m.logo)}" alt="" loading="lazy">` : '<div class="ph"></div>';
+  const site = safeUrl(m.url) ? `<a class="btn" href="${esc(m.url)}" target="_blank" rel="noopener">Halaman asli</a>` : '';
+  return `<div class="card">
+    <div class="top">${img}<div>
+      <div class="name">${esc(m.name)}</div>
+      <div class="meta">${esc(m.author)} · ${fmt(m.downloads)} unduhan${d ? ' · ' + d : ''}</div>
+    </div></div>
+    <div class="sum">${esc(m.summary)}</div>
+    <div class="act"><a class="btn p" href="/api/download?id=${m.id}">Download</a>${site}</div>
+  </div>`;
+}
+
+async function load(reset) {
+  if (busy) return;
+  busy = true;
+  if (reset) { index = 0; grid.innerHTML = ''; }
+  st.textContent = 'Memuat...'; st.classList.remove('hide'); more.classList.add('hide');
+  try {
+    const p = new URLSearchParams({ q: $('#q').value.trim(), sort: $('#sort').value, index });
+    const r = await fetch('/api/search?' + p);
+    const j = await r.json();
+    if (!r.ok) throw new Error(j.error || 'Error');
+    total = j.total;
+    grid.insertAdjacentHTML('beforeend', j.items.map(card).join(''));
+    index += j.items.length;
+    if (!grid.children.length) st.textContent = 'Tidak ada hasil.';
+    else st.classList.add('hide');
+    if (j.items.length && index < total) more.classList.remove('hide');
+  } catch (e) {
+    st.textContent = 'Gagal memuat: ' + e.message;
+  }
+  busy = false;
+}
+
+$('#q').addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(() => load(true), 400); });
+$('#sort').addEventListener('change', () => load(true));
+more.addEventListener('click', () => load(false));
+load(true);
+</script>
+</body>
+</html>
