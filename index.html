@@ -3,97 +3,251 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Addon Hub — Minecraft Bedrock</title>
+<title>Addon Hub: addon Minecraft Bedrock</title>
+<meta name="description" content="Cari dan download addon Minecraft Bedrock (.mcaddon dan .mcpack) langsung dari CurseForge.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0f1115;--card:#181b22;--line:#262b35;--txt:#e8eaee;--dim:#8d95a3;--acc:#4ade80;--accd:#0b2a17}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.45 system-ui,sans-serif}
-header{position:sticky;top:0;z-index:5;background:rgba(15,17,21,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:12px 14px}
-h1{margin:0 0 10px;font-size:18px}h1 span{color:var(--acc)}
-.bar{display:flex;gap:8px}
-input,select{background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;min-width:0}
-input{flex:1}
-main{padding:14px;max-width:1000px;margin:auto}
-#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:10px}
-.top{display:flex;gap:10px}
-.top img,.ph{width:56px;height:56px;border-radius:10px;object-fit:cover;background:#222831;flex:none}
-.name{font-weight:600;line-height:1.25}
-.meta{color:var(--dim);font-size:12.5px;margin-top:2px}
-.sum{color:var(--dim);font-size:13.5px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.act{display:flex;gap:8px;margin-top:auto}
-.btn{flex:1;text-align:center;padding:10px;border-radius:10px;text-decoration:none;font-weight:600;font-size:14px;border:1px solid var(--line);color:var(--txt)}
-.btn.p{background:var(--acc);color:var(--accd);border-color:var(--acc)}
-#more{display:block;margin:18px auto;padding:12px 24px;background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:10px;font:inherit}
-#st{text-align:center;color:var(--dim);padding:20px}
+:root{--deep:#22252b;--stone:#c6c6c6;--slot:#8b8b8b;--ink:#2b2b2b;--sub:#464646;--em:#2fbf63;--f1:'Pixelify Sans','Courier New',monospace;--f2:'Hanken Grotesk',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+body{background:var(--deep);color:#e9e9ec;font:16px/1.5 var(--f2)}
+:focus-visible{outline:3px solid #ffd84a;outline-offset:2px}
+
+/* hero */
+.hero{position:relative;height:clamp(380px,64vh,580px);overflow:hidden;background:#4a90d9}
+#sky{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+.hero-in{position:relative;max-width:1040px;margin:auto;padding:20px 16px;height:100%}
+.brand{display:flex;align-items:center;gap:10px;font:700 20px var(--f1);color:#fff;text-shadow:2px 2px 0 #3a3a3a}
+.cube{width:22px;height:22px;border:2px solid #2b2b2b;background:linear-gradient(#5da130 0 38%,#8a5a3c 38%)}
+h1{margin-top:clamp(36px,9vh,84px);font:700 clamp(2.4rem,10.5vw,5.4rem)/1.02 var(--f1);color:#fff;text-shadow:.06em .06em 0 #3a3a3a}
+h1 .l{display:inline-block;animation:drop .75s cubic-bezier(.3,1.5,.5,1) both;animation-delay:calc(var(--d)*55ms + 120ms)}
+@keyframes drop{0%{transform:translateY(-150%);opacity:0}55%{opacity:1}100%{transform:none;opacity:1}}
+.sub{margin-top:14px;max-width:36ch;font-weight:500;font-size:1.08rem;color:#fff;text-shadow:1px 1px 0 #333;animation:fade .6s 1s both}
+.meta{margin-top:10px;font:500 1rem var(--f1);color:#fff;text-shadow:2px 2px 0 #3a3a3a;animation:fade .6s 1.2s both}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+
+/* toolbar */
+.bar{position:sticky;top:0;z-index:10;background:var(--deep);padding:10px 16px;border-bottom:3px solid #14161a}
+.bar-in{max-width:1040px;margin:auto;display:flex;gap:10px;flex-wrap:wrap}
+.field{flex:1 1 240px;background:#000;border:2px solid #a0a0a0}
+.field:focus-within{border-color:#fff}
+.field input{width:100%;background:none;border:0;outline:0;color:#fff;font:500 1rem var(--f2);padding:11px 12px}
+.field input::placeholder{color:#9aa0ab}
+.tabs{display:flex;gap:8px}
+
+/* bevel controls */
+.bv{background:var(--stone);color:var(--ink);border:3px solid;border-color:#fff #555 #555 #fff;box-shadow:0 0 0 2px #14161a;font:700 14px var(--f1);padding:9px 14px;cursor:pointer;text-decoration:none;text-align:center;transition:transform .08s}
+.bv:hover{filter:brightness(1.07)}
+.bv:active,.bv[aria-pressed=true],.bv.busy{border-color:#555 #fff #fff #555;background:#a9a9a9;transform:translateY(2px)}
+.bv.go{background:var(--em);color:#04210d;border-color:#9af5bb #137236 #137236 #9af5bb}
+.bv.go:active,.bv.go.busy{background:#1f9a4c;border-color:#137236 #9af5bb #9af5bb #137236}
+.bv.busy{pointer-events:none}
+
+/* grid */
+main{max-width:1040px;margin:auto;padding:22px 16px 56px}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.card{background:var(--stone);color:var(--ink);border:4px solid;border-color:#fff #555 #555 #fff;box-shadow:0 0 0 2px #14161a;padding:12px;display:grid;grid-template-columns:64px 1fr;gap:6px 12px;align-content:start;animation:place .4s cubic-bezier(.3,1.7,.5,1) both;animation-delay:calc(var(--i)*45ms)}
+@keyframes place{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+.slot{grid-row:span 2;width:64px;height:64px;background:var(--slot);border:3px solid;border-color:#373737 #fff #fff #373737;overflow:hidden}
+.slot img{width:100%;height:100%;object-fit:cover;display:block}
+h3{font:700 1.02rem/1.25 var(--f2);overflow-wrap:anywhere}
+.by{font-size:.86rem;color:var(--sub);align-self:start}
+.sum{grid-column:1/-1;font-size:.92rem;color:#383838;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.stat{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:2px 16px;font-size:.84rem;color:var(--sub)}
+.act{grid-column:1/-1;display:flex;gap:10px;margin-top:6px}
+.act .bv{flex:1}
+.sk{height:196px;background:#34373f;animation:pulse .7s steps(4) infinite alternate}
+@keyframes pulse{to{background:#41454e}}
+
+#st{text-align:center;color:#c3c8d2;padding:28px 0}
+#st button{margin-top:12px}
+#end{height:1px}
+footer{max-width:1040px;margin:auto;padding:0 16px 36px;color:#9aa0ab;font-size:.88rem}
+footer p+p{margin-top:6px}
 .hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<header>
-  <h1>Addon <span>Hub</span> · Minecraft Bedrock</h1>
-  <div class="bar">
-    <input id="q" type="search" placeholder="Cari addon..." autocomplete="off">
-    <select id="sort">
-      <option value="2">Populer</option>
-      <option value="3">Terbaru</option>
-      <option value="6">Unduhan</option>
-    </select>
+<section class="hero" id="hero">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="hero-in">
+    <div class="brand"><span class="cube"></span>Addon Hub</div>
+    <h1 data-t="Addon Bedrock">Addon Bedrock</h1>
+    <p class="sub">Cari addon Minecraft, lihat detailnya, lalu download file .mcaddon atau .mcpack.</p>
+    <p class="meta"><span id="n">0</span> <span id="nl">addon tersedia</span></p>
   </div>
-</header>
+</section>
+
+<div class="bar">
+  <div class="bar-in">
+    <label class="field"><input id="q" type="search" placeholder="Cari nama addon" autocomplete="off" aria-label="Cari addon"></label>
+    <div class="tabs" role="group" aria-label="Urutkan">
+      <button class="bv" data-s="2" aria-pressed="true">Populer</button>
+      <button class="bv" data-s="3" aria-pressed="false">Terbaru</button>
+      <button class="bv" data-s="6" aria-pressed="false">Unduhan</button>
+    </div>
+  </div>
+</div>
+
 <main>
   <div id="grid"></div>
-  <div id="st">Memuat...</div>
-  <button id="more" class="hide">Muat lagi</button>
+  <div id="st" role="status"></div>
+  <div id="end"></div>
 </main>
+
+<footer>
+  <p>Cara pasang: buka file .mcaddon atau .mcpack yang sudah diunduh, Minecraft akan mengimpornya otomatis.</p>
+  <p>Data dari CurseForge. Setiap addon milik author masing-masing.</p>
+</footer>
+
 <script>
 const $ = s => document.querySelector(s);
-const grid = $('#grid'), st = $('#st'), more = $('#more');
-let index = 0, busy = false, total = 0, timer;
-
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fmt = n => n >= 1e6 ? (n/1e6).toFixed(1)+'jt' : n >= 1e3 ? (n/1e3).toFixed(1)+'rb' : String(n||0);
-const safeUrl = u => /^https:\/\//.test(u || '') ? u : '';
+const fmt = n => n >= 1e6 ? (n/1e6).toFixed(1).replace('.',',')+' jt' : n >= 1e3 ? (n/1e3).toFixed(1).replace('.',',')+' rb' : String(n || 0);
+const https = u => /^https:\/\//.test(u || '') ? u : '';
 
-function card(m) {
-  const d = m.updated ? new Date(m.updated).toLocaleDateString('id-ID', {day:'numeric',month:'short',year:'numeric'}) : '';
-  const img = safeUrl(m.logo) ? `<img src="${esc(m.logo)}" alt="" loading="lazy">` : '<div class="ph"></div>';
-  const site = safeUrl(m.url) ? `<a class="btn" href="${esc(m.url)}" target="_blank" rel="noopener">Halaman asli</a>` : '';
-  return `<div class="card">
-    <div class="top">${img}<div>
-      <div class="name">${esc(m.name)}</div>
-      <div class="meta">${esc(m.author)} · ${fmt(m.downloads)} unduhan${d ? ' · ' + d : ''}</div>
-    </div></div>
-    <div class="sum">${esc(m.summary)}</div>
-    <div class="act"><a class="btn p" href="/api/download?id=${m.id}">Download</a>${site}</div>
-  </div>`;
+/* ---------- judul: huruf jatuh satu per satu ---------- */
+const h1 = $('h1'), title = h1.dataset.t;
+h1.setAttribute('aria-label', title);
+h1.innerHTML = [...title].map((c, i) => `<span class="l" aria-hidden="true" style="--d:${i}">${c === ' ' ? '&nbsp;' : c}</span>`).join('');
+
+/* ---------- langit & medan piksel ---------- */
+const hero = $('#hero'), cv = $('#sky'), cx = cv.getContext('2d');
+let W, H, ter, clouds = [], stars = [];
+const rnd = s => { const x = Math.sin(s) * 43758.5453; return x - Math.floor(x); };
+const hex = h => [1,3,5].map(i => parseInt(h.substr(i,2),16));
+const NIGHT = hex('#10142a'), DAY = hex('#4a90d9'), DUSK = hex('#e48a5b');
+const mix = (a,b,k) => a.map((v,i) => v + (b[i]-v)*k);
+
+function build() {
+  const PX = innerWidth < 600 ? 4 : 5, r = hero.getBoundingClientRect();
+  W = Math.ceil(r.width/PX); H = Math.ceil(r.height/PX); cv.width = W; cv.height = H;
+  ter = document.createElement('canvas'); ter.width = W; ter.height = H;
+  const t = ter.getContext('2d'), base = H*.76, hs = [];
+  for (let x = 0; x < W; x++) {
+    const h = Math.round(base + Math.sin(x*.045)*4 + Math.sin(x*.11+2)*2.5 + Math.sin(x*.021+5)*6);
+    hs[x] = h;
+    for (let y = h; y < H; y++) {
+      const d = y-h, n = rnd(x*91.7 + y*13.3);
+      t.fillStyle = d === 0 ? (rnd(x*3.1) < .3 ? '#4e8a27' : '#5da130')
+        : d < 4 ? (n < .12 ? '#7a4f33' : '#8a5a3c')
+        : n > .975 ? '#2b2b2b' : (n > .955 && d > 8) ? '#d8af93' : n < .14 ? '#6f6f6f' : '#7d7d7d';
+      t.fillRect(x, y, 1, 1);
+    }
+  }
+  for (let x = 5; x < W-5; x += 9 + Math.floor(rnd(x*1.7)*10)) {
+    const g = hs[x];
+    t.fillStyle = '#6b4a2b'; t.fillRect(x, g-5, 1, 5);
+    t.fillStyle = '#2f6b1f'; t.fillRect(x-2, g-8, 5, 3);
+    t.fillStyle = '#3b8226'; t.fillRect(x-1, g-10, 3, 2);
+  }
+  clouds = Array.from({length:5}, (_, i) => ({x: rnd(i+1)*W, y: 4 + Math.floor(rnd(i+9)*H*.3), w: 8 + Math.floor(rnd(i+5)*8), s: 1.5 + rnd(i+3)*2}));
+  stars = Array.from({length:50}, (_, i) => ({x: Math.floor(rnd(i*2+1)*W), y: Math.floor(rnd(i*3+2)*H*.55), p: rnd(i)*6}));
+}
+
+function draw(t) {
+  const a = (t/80) % 1 * Math.PI*2, s = Math.sin(a), d = Math.min(1, Math.max(0, s*1.6 + .5));
+  let c = mix(NIGHT, DAY, d); c = mix(c, DUSK, Math.max(0, 1 - Math.abs(s)*3) * .6);
+  cx.globalAlpha = 1; cx.fillStyle = `rgb(${c.map(Math.round)})`; cx.fillRect(0, 0, W, H);
+  if (1-d > .05) {
+    cx.fillStyle = '#fff';
+    stars.forEach(o => { cx.globalAlpha = (1-d) * (.5 + .5*Math.sin(t*2 + o.p)); cx.fillRect(o.x, o.y, 1, 1); });
+    cx.globalAlpha = 1;
+  }
+  const ox = W*.5, oy = H*.76, rx = W*.42, ry = H*.66;
+  cx.fillStyle = '#ffe66b'; cx.fillRect(Math.round(ox - Math.cos(a)*rx) - 3, Math.round(oy - s*ry) - 3, 7, 7);
+  cx.fillStyle = '#e8ecf5'; cx.fillRect(Math.round(ox + Math.cos(a)*rx) - 2, Math.round(oy + s*ry) - 2, 5, 5);
+  cx.fillStyle = '#fff'; cx.globalAlpha = .35 + .5*d;
+  clouds.forEach(o => { const x = Math.round(o.x); cx.fillRect(x, o.y, o.w, 2); cx.fillRect(x+2, o.y-1, o.w-5, 1); });
+  cx.globalAlpha = 1; cx.drawImage(ter, 0, 0);
+}
+
+let last = 0, running = true;
+function frame(ts) {
+  if (!running) return;
+  const dt = Math.min(.1, (ts-last)/1000); last = ts;
+  clouds.forEach(o => { o.x += o.s*dt; if (o.x > W) o.x = -o.w; });
+  draw(ts/1000 + 14);
+  requestAnimationFrame(frame);
+}
+function startSky() { build(); if (RM) draw(14); else { running = true; last = performance.now(); requestAnimationFrame(frame); } }
+startSky();
+let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { build(); if (RM) draw(14); }, 200); });
+if (!RM) new IntersectionObserver(([e]) => { const on = e.isIntersecting; if (on && !running) { running = true; last = performance.now(); requestAnimationFrame(frame); } else if (!on) running = false; }).observe(hero);
+
+/* ---------- katalog ---------- */
+const grid = $('#grid'), st = $('#st'), nEl = $('#n'), nl = $('#nl');
+let idx = 0, total = 0, busy = false, done = false, tok = 0, sort = '2', shown = 0;
+
+function countTo(n) {
+  if (RM) { nEl.textContent = n.toLocaleString('id-ID'); shown = n; return; }
+  const from = shown, t0 = performance.now();
+  (function step(now) {
+    const k = Math.min(1, (now-t0)/800), e = 1 - Math.pow(1-k, 3);
+    nEl.textContent = Math.round(from + (n-from)*e).toLocaleString('id-ID');
+    if (k < 1) requestAnimationFrame(step); else shown = n;
+  })(t0);
+}
+
+function card(m, i) {
+  const d = m.updated ? new Date(m.updated).toLocaleDateString('id-ID', {day:'numeric', month:'short', year:'numeric'}) : '';
+  const img = https(m.logo) ? `<img src="${esc(m.logo)}" alt="" loading="lazy" onerror="this.remove()">` : '';
+  const site = https(m.url) ? `<a class="bv" href="${esc(m.url)}" target="_blank" rel="noopener">Detail</a>` : '';
+  return `<article class="card" style="--i:${i}">
+    <div class="slot">${img}</div>
+    <div><h3>${esc(m.name)}</h3><p class="by">oleh ${esc(m.author || 'tanpa nama')}</p></div>
+    <p class="sum">${esc(m.summary)}</p>
+    <div class="stat"><span>${fmt(m.downloads)} unduhan</span>${d ? `<span>Diperbarui ${d}</span>` : ''}</div>
+    <div class="act"><a class="bv go" href="/api/download?id=${m.id}">Download</a>${site}</div>
+  </article>`;
 }
 
 async function load(reset) {
-  if (busy) return;
-  busy = true;
-  if (reset) { index = 0; grid.innerHTML = ''; }
-  st.textContent = 'Memuat...'; st.classList.remove('hide'); more.classList.add('hide');
+  if (reset) { tok++; idx = 0; done = false; busy = false; shown = 0; grid.innerHTML = '<div class="sk"></div>'.repeat(6); st.textContent = ''; }
+  if (busy || done) return;
+  busy = true; const my = tok;
+  if (!reset) st.textContent = 'Memuat addon...';
   try {
-    const p = new URLSearchParams({ q: $('#q').value.trim(), sort: $('#sort').value, index });
-    const r = await fetch('/api/search?' + p);
-    const j = await r.json();
-    if (!r.ok) throw new Error(j.error || 'Error');
-    total = j.total;
-    grid.insertAdjacentHTML('beforeend', j.items.map(card).join(''));
-    index += j.items.length;
-    if (!grid.children.length) st.textContent = 'Tidak ada hasil.';
-    else st.classList.add('hide');
-    if (j.items.length && index < total) more.classList.remove('hide');
+    const q = $('#q').value.trim();
+    const r = await fetch('/api/search?' + new URLSearchParams({q, sort, index: idx}));
+    const j = await r.json().catch(() => ({}));
+    if (my !== tok) return;
+    if (!r.ok) throw new Error(j.error || 'kode ' + r.status);
+    grid.querySelectorAll('.sk').forEach(e => e.remove());
+    total = j.total || 0;
+    grid.insertAdjacentHTML('beforeend', j.items.map(card).join('').replace(/--i:\d+/g, ''));
+    [...grid.querySelectorAll('.card')].slice(-j.items.length).forEach((el, i) => el.style.setProperty('--i', i));
+    idx += j.items.length;
+    done = !j.items.length || idx >= total;
+    st.textContent = '';
+    if (idx === j.items.length) { countTo(total); nl.textContent = q ? 'hasil' : 'addon tersedia'; }
+    if (!grid.children.length) st.textContent = `Tidak ada addon untuk "${q}". Coba kata kunci lain.`;
   } catch (e) {
-    st.textContent = 'Gagal memuat: ' + e.message;
+    if (my !== tok) return;
+    grid.querySelectorAll('.sk').forEach(el => el.remove());
+    st.innerHTML = `Gagal memuat addon: ${esc(e.message)}.<br>Cek CF_API_KEY di Vercel, lalu coba lagi.<br><button class="bv" id="retry">Coba lagi</button>`;
+    $('#retry').onclick = () => load(true);
+    done = true;
   }
   busy = false;
+  if (!done && $('#end').getBoundingClientRect().top < innerHeight + 400) load(false);
 }
 
+let timer;
 $('#q').addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(() => load(true), 400); });
-$('#sort').addEventListener('change', () => load(true));
-more.addEventListener('click', () => load(false));
+document.querySelectorAll('.tabs .bv').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.tabs .bv').forEach(x => x.setAttribute('aria-pressed', x === b));
+  sort = b.dataset.s; load(true);
+}));
+grid.addEventListener('click', e => {
+  const b = e.target.closest('.go'); if (!b) return;
+  b.classList.add('busy'); b.textContent = 'Mengunduh';
+  setTimeout(() => { b.classList.remove('busy'); b.textContent = 'Download'; }, 3000);
+});
+new IntersectionObserver(([e]) => { if (e.isIntersecting) load(false); }, {rootMargin: '400px'}).observe($('#end'));
 load(true);
 </script>
 </body>
