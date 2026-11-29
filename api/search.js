@@ -1,6 +1,6 @@
 const BASE = 'https://api.curseforge.com/v1';
-const GAME = process.env.CF_GAME_ID || '432';   // 432 = Minecraft di CurseForge
-const CLASS = process.env.CF_CLASS_ID || '4559'; // 4559 = kategori Addons (Bedrock)
+const GAME = process.env.CF_GAME_ID || '78022';   // 78022 = Minecraft Bedrock di CurseForge
+const CLASS = process.env.CF_CLASS_ID || '4984'; // 4984 = kategori Addons di Bedrock
 
 module.exports = async (req, res) => {
   const key = process.env.CF_API_KEY;

@@ -4,7 +4,7 @@ module.exports = async (req, res) => {
   const key = process.env.CF_API_KEY;
   if (!key) return res.status(500).json({ error: 'CF_API_KEY belum diset' });
   const h = { 'x-api-key': key, Accept: 'application/json' };
-  const gameId = req.query.gameId || process.env.CF_GAME_ID || '432';
+  const gameId = req.query.gameId || process.env.CF_GAME_ID || '78022';
   const [games, classes] = await Promise.all([
     fetch(`${BASE}/games`, { headers: h }).then(r => r.json()),
     fetch(`${BASE}/categories?gameId=${gameId}&classesOnly=true`, { headers: h }).then(r => r.json())
