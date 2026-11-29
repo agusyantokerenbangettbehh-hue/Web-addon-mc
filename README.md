@@ -10,3 +10,9 @@ Katalog addon Minecraft Bedrock otomatis dari CurseForge API.
    Setelah beres, hapus api/meta.js.
 
 Key cuma ada di server (folder `api/`), gak pernah dikirim ke browser.
+
+## Fitur tambahan
+- **Musik**: edit `music.js`. Tambah `sp: 'ID_ALBUM_SPOTIFY'` di album mana pun supaya tombol Putar muncul.
+- **Notifikasi update**: addon yang di-download dipantau otomatis (disimpan di browser). Dicek saat web dibuka dan tiap 30 menit selama terbuka.
+  Kalau web di-install ke layar utama (Chrome Android), browser juga bisa ngecek di latar belakang lewat `sw.js`.
+- Notifikasi saat web benar-benar tertutup butuh server push (database + cron). Belum ada di versi ini.

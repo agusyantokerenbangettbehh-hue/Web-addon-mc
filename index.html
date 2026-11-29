@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Addon Hub: addon Minecraft Bedrock</title>
 <meta name="description" content="Cari dan download addon Minecraft Bedrock (.mcaddon dan .mcpack) langsung dari CurseForge.">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#22252b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
@@ -66,6 +68,31 @@ h3{font:700 1.02rem/1.25 var(--f2);overflow-wrap:anywhere}
 footer{max-width:1040px;margin:auto;padding:0 16px 36px;color:#9aa0ab;font-size:.88rem}
 footer p+p{margin-top:6px}
 .hide{display:none!important}
+.bv.em{background:var(--em);color:#04210d;border-color:#9af5bb #137236 #137236 #9af5bb}
+.bv.em:active{background:#1f9a4c;border-color:#137236 #9af5bb #9af5bb #137236}
+.tools{display:flex;gap:8px}
+.bar .bv{position:relative}
+.bn{position:absolute;top:-10px;right:-10px;min-width:20px;height:20px;padding:0 4px;background:#c0392b;color:#fff;border:2px solid #14161a;font:700 12px/16px var(--f1);animation:pop .4s cubic-bezier(.3,1.8,.5,1)}
+@keyframes pop{from{transform:scale(0)}to{transform:none}}
+dialog{border:0;padding:0;background:none;max-width:560px;width:calc(100% - 24px);margin:auto auto 12px;color:var(--ink)}
+dialog[open]{animation:sheet .3s cubic-bezier(.2,1.1,.4,1)}
+@keyframes sheet{from{transform:translateY(60px);opacity:0}to{transform:none;opacity:1}}
+dialog::backdrop{background:rgba(10,12,16,.7)}
+.panel{background:var(--stone);border:4px solid;border-color:#fff #555 #555 #fff;box-shadow:0 0 0 2px #14161a;padding:14px;max-height:80vh;overflow:auto}
+.ph{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px}
+h2{font:700 1.15rem var(--f1)}
+.note{font-size:.88rem;color:var(--sub);margin:8px 0}
+.row{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:2px solid #9a9a9a;flex-wrap:wrap}
+.grow{flex:1 1 150px;min-width:0}
+.rb{display:flex;gap:6px;flex-wrap:wrap}
+.row .bv{padding:7px 10px;font-size:13px}
+.slot.sm{width:44px;height:44px;flex:none}
+#dock{position:fixed;left:12px;right:12px;bottom:12px;max-width:560px;margin:auto;z-index:20;background:var(--stone);border:4px solid;border-color:#fff #555 #555 #fff;box-shadow:0 0 0 2px #14161a;padding:8px;display:flex;gap:8px;align-items:flex-start;animation:sheet .3s}
+#dock #pl{flex:1;min-width:0}
+#dock iframe{width:100%;height:152px;border:0;display:block}
+body.docked{padding-bottom:190px}
+@media (max-width:599px){.bar{position:static}}
+
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -88,6 +115,10 @@ footer p+p{margin-top:6px}
       <button class="bv" data-s="3" aria-pressed="false">Terbaru</button>
       <button class="bv" data-s="6" aria-pressed="false">Unduhan</button>
     </div>
+    <div class="tools">
+      <button class="bv" id="mus">Musik</button>
+      <button class="bv" id="bell">Notifikasi<span id="bn" class="bn hide">0</span></button>
+    </div>
   </div>
 </div>
 
@@ -97,11 +128,23 @@ footer p+p{margin-top:6px}
   <div id="end"></div>
 </main>
 
+<dialog id="dn"><div class="panel">
+  <div class="ph"><h2>Notifikasi update</h2><form method="dialog"><button class="bv">Tutup</button></form></div>
+  <div id="nbody"></div>
+</div></dialog>
+<dialog id="dm"><div class="panel">
+  <div class="ph"><h2>Musik Minecraft</h2><form method="dialog"><button class="bv">Tutup</button></form></div>
+  <p class="note">Lagu tidak disimpan di web ini (hak cipta). Pemutar dan link memakai layanan resmi. Tanpa login Spotify, yang terputar hanya cuplikan.</p>
+  <div id="mlist"></div>
+</div></dialog>
+<div id="dock" class="hide"><div id="pl"></div><button class="bv" id="dx">Tutup</button></div>
+
 <footer>
   <p>Cara pasang: buka file .mcaddon atau .mcpack yang sudah diunduh, Minecraft akan mengimpornya otomatis.</p>
   <p>Data dari CurseForge. Setiap addon milik author masing-masing.</p>
 </footer>
 
+<script src="music.js"></script>
 <script>
 const $ = s => document.querySelector(s);
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -201,7 +244,7 @@ function card(m, i) {
     <div><h3>${esc(m.name)}</h3><p class="by">oleh ${esc(m.author || 'tanpa nama')}</p></div>
     <p class="sum">${esc(m.summary)}</p>
     <div class="stat"><span>${fmt(m.downloads)} unduhan</span>${d ? `<span>Diperbarui ${d}</span>` : ''}</div>
-    <div class="act"><a class="bv go" href="/api/download?id=${m.id}">Download</a>${site}</div>
+    <div class="act"><a class="bv go" href="/api/download?id=${m.id}" data-id="${m.id}" data-n="${esc(m.name)}" data-l="${esc(https(m.logo))}">Download</a>${site}</div>
   </article>`;
 }
 
@@ -242,12 +285,91 @@ document.querySelectorAll('.tabs .bv').forEach(b => b.addEventListener('click', 
   document.querySelectorAll('.tabs .bv').forEach(x => x.setAttribute('aria-pressed', x === b));
   sort = b.dataset.s; load(true);
 }));
-grid.addEventListener('click', e => {
+document.addEventListener('click', e => {
   const b = e.target.closest('.go'); if (!b) return;
+  track(b.dataset);
   b.classList.add('busy'); b.textContent = 'Mengunduh';
   setTimeout(() => { b.classList.remove('busy'); b.textContent = 'Download'; }, 3000);
 });
 new IntersectionObserver(([e]) => { if (e.isIntersecting) load(false); }, {rootMargin: '400px'}).observe($('#end'));
+/* ---------- pantau update addon ---------- */
+const K = 'ah:dl'; let dl = {};
+try { dl = JSON.parse(localStorage.getItem(K) || '{}'); } catch (e) {}
+const pend = () => Object.keys(dl).filter(id => dl[id].u);
+function badge() { const n = pend().length, b = $('#bn'); b.textContent = n; b.classList.toggle('hide', !n); }
+function save() {
+  try { localStorage.setItem(K, JSON.stringify(dl)); } catch (e) {}
+  try { caches.open('ah-data').then(c => c.put('/__dl', new Response(JSON.stringify(dl)))); } catch (e) {}
+  badge();
+}
+function track(d) {
+  if (!d.id) return;
+  dl[d.id] = { n: d.n, l: d.l, t: Date.now(), s: (dl[d.id] || {}).s };
+  save(); if ($('#dn').open) renderN();
+}
+function notify(id) {
+  const e = dl[id];
+  if (!('Notification' in window) || Notification.permission !== 'granted') return;
+  const o = { body: 'File baru: ' + e.u.f, icon: e.l || undefined, tag: 'addon-' + id, data: { url: '/' } };
+  (navigator.serviceWorker ? navigator.serviceWorker.ready.then(r => r.showNotification(e.n + ' diperbarui', o)) : Promise.reject())
+    .catch(() => { try { new Notification(e.n + ' diperbarui', o); } catch (_) {} });
+}
+async function check() {
+  const ids = Object.keys(dl).slice(0, 50); if (!ids.length) return;
+  try {
+    const r = await fetch('/api/updates?ids=' + ids.join(',')); if (!r.ok) return;
+    const j = await r.json();
+    for (const u of j.items || []) {
+      const e = dl[u.id];
+      if (e && new Date(u.fileDate) > e.t && u.fileId !== e.s) { e.s = u.fileId; e.u = { f: u.fileName, d: u.fileDate }; notify(u.id); }
+    }
+    save();
+  } catch (_) {}
+}
+async function sync() {
+  try {
+    const r = await (await caches.open('ah-data')).match('/__dl');
+    if (r) { const o = await r.json(); for (const id in o) if (dl[id] && o[id].t === dl[id].t && o[id].u && !dl[id].u) { dl[id].u = o[id].u; dl[id].s = o[id].s; } }
+  } catch (_) {}
+  save();
+}
+async function regSW() {
+  if (!('serviceWorker' in navigator)) return;
+  try {
+    const r = await navigator.serviceWorker.register('/sw.js');
+    if ('periodicSync' in r && 'Notification' in window && Notification.permission === 'granted') await r.periodicSync.register('check-updates', {minInterval: 6*36e5});
+  } catch (_) {}
+}
+function renderN() {
+  const p = 'Notification' in window ? Notification.permission : 'x', ids = pend(); let h = '';
+  if (p === 'default') h += '<button class="bv em" id="ask">Aktifkan notifikasi</button>';
+  else if (p === 'granted') h += '<p class="note">Notifikasi aktif. Kamu dapat pemberitahuan saat addon yang sudah di-download punya versi baru.</p>';
+  else if (p === 'denied') h += '<p class="note">Notifikasi diblokir. Aktifkan lewat pengaturan situs di browser.</p>';
+  else h += '<p class="note">Browser ini belum mendukung notifikasi.</p>';
+  h += `<p class="note">Addon yang dipantau: ${Object.keys(dl).length}</p>`;
+  h += ids.length ? ids.map(id => { const e = dl[id]; return `<div class="row"><div class="slot sm">${https(e.l) ? `<img src="${esc(e.l)}" alt="">` : ''}</div><div class="grow"><b>${esc(e.n)}</b><p class="by">Update: ${esc(e.u.f)}</p></div><a class="bv go" href="/api/download?id=${id}" data-id="${id}" data-n="${esc(e.n)}" data-l="${esc(e.l || '')}">Download</a></div>`; }).join('')
+    : '<p class="note">Belum ada update. Setiap addon yang kamu download dicek otomatis.</p>';
+  $('#nbody').innerHTML = h;
+  const ask = $('#ask'); if (ask) ask.onclick = async () => { await Notification.requestPermission(); await regSW(); renderN(); };
+}
+$('#bell').onclick = () => { renderN(); $('#dn').showModal(); };
+regSW(); sync().then(check);
+setInterval(check, 30*60*1000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) check(); });
+
+/* ---------- musik ---------- */
+const mlist = $('#mlist'), dock = $('#dock');
+mlist.innerHTML = ALBUMS.map((a, i) => `<div class="row"><div class="grow"><b>${esc(a.t)}</b>${a.by ? `<p class="by">${esc(a.by)}</p>` : ''}</div><div class="rb">${a.sp ? `<button class="bv em" data-p="${i}">Putar</button>` : ''}<a class="bv" target="_blank" rel="noopener" href="https://open.spotify.com/search/${encodeURIComponent(a.q)}">Spotify</a><a class="bv" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(a.q)}">YouTube</a></div></div>`).join('');
+mlist.addEventListener('click', e => {
+  const b = e.target.closest('[data-p]'); if (!b) return;
+  const a = ALBUMS[b.dataset.p];
+  $('#pl').innerHTML = `<iframe src="https://open.spotify.com/embed/album/${encodeURIComponent(a.sp)}?theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="${esc(a.t)}"></iframe>`;
+  dock.classList.remove('hide'); document.body.classList.add('docked'); $('#dm').close();
+});
+$('#dx').onclick = () => { $('#pl').innerHTML = ''; dock.classList.add('hide'); document.body.classList.remove('docked'); };
+$('#mus').onclick = () => $('#dm').showModal();
+document.querySelectorAll('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d) d.close(); }));
+
 load(true);
 </script>
 </body>
