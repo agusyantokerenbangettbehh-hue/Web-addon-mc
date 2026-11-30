@@ -64,6 +64,9 @@ h3{font:700 1.02rem/1.25 var(--f2);overflow-wrap:anywhere}
 .cats{max-width:1040px;margin:10px auto 0;display:flex;gap:8px;overflow-x:auto;padding:4px 4px 8px;scrollbar-width:none}
 .cats::-webkit-scrollbar{display:none}
 .cats .bv{flex:none;white-space:nowrap}
+.more{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:16px;font-size:.9rem;color:#c3c8d2}
+.more .bv{padding:6px 10px;font-size:13px}
+.src.pick{background:#ffd84a;border-color:#7a5c00}
 .sk{height:196px;background:#34373f;animation:pulse .7s steps(4) infinite alternate}
 @keyframes pulse{to{background:#41454e}}
 
@@ -136,6 +139,11 @@ body.docked{padding-bottom:190px}
 </div>
 
 <main>
+  <div class="more"><span>Cari juga di</span>
+    <a class="bv" id="m1" target="_blank" rel="noopener">MCPEDL</a>
+    <a class="bv" id="m2" target="_blank" rel="noopener">Planet Minecraft</a>
+    <a class="bv" id="m3" target="_blank" rel="noopener">Modrinth</a>
+  </div>
   <div id="grid"></div>
   <div id="st" role="status"></div>
   <div id="end"></div>
@@ -236,6 +244,15 @@ if (!RM) new IntersectionObserver(([e]) => { const on = e.isIntersecting; if (on
 
 /* ---------- katalog ---------- */
 const grid = $('#grid'), st = $('#st'), nEl = $('#n'), nl = $('#nl');
+let manual = [];
+const manualP = fetch('/addons.json').then(r => r.ok ? r.json() : []).then(j => { manual = Array.isArray(j) ? j : []; }).catch(() => {});
+function updMore() {
+  const q = encodeURIComponent($('#q').value.trim());
+  $('#m1').href = q ? `https://mcpedl.com/?s=${q}` : 'https://mcpedl.com/';
+  $('#m2').href = q ? `https://www.google.com/search?q=site%3Aplanetminecraft.com+${q}+minecraft+bedrock` : 'https://www.planetminecraft.com/';
+  $('#m3').href = q ? `https://modrinth.com/discover/mods?q=${q}` : 'https://modrinth.com/';
+}
+updMore();
 let busy = false, done = false, tok = 0, sort = '2', cat = 'addons', shown = 0;
 const cf = {name: 'curse', idx: 0, total: 0, done: false}, gh = {name: 'github', idx: 0, total: 0, done: false};
 
@@ -252,7 +269,7 @@ function countTo(n) {
 const dlHref = id => String(id).startsWith('gh:') ? '/api/gh-download?repo=' + encodeURIComponent(String(id).slice(3)) : '/api/download?id=' + id;
 
 function card(m, i) {
-  const g = m.src === 'github';
+  const g = m.src === 'github', mn = m.src === 'manual';
   const d = m.updated ? new Date(m.updated).toLocaleDateString('id-ID', {day:'numeric', month:'short', year:'numeric'}) : '';
   const img = https(m.logo) ? `<img src="${esc(m.logo)}" alt="" loading="lazy" onerror="this.remove()">` : '';
   const site = https(m.url) ? `<a class="bv" href="${esc(m.url)}" target="_blank" rel="noopener">Detail</a>` : '';
@@ -260,8 +277,8 @@ function card(m, i) {
     <div class="slot">${img}</div>
     <div><h3>${esc(m.name)}</h3><p class="by">oleh ${esc(m.author || 'tanpa nama')}</p></div>
     <p class="sum">${esc(m.summary)}</p>
-    <div class="stat"><span class="src${g ? ' gh' : ''}">${g ? 'GitHub' : 'CurseForge'}</span><span>${g ? fmt(m.stars) + ' bintang' : fmt(m.downloads) + ' unduhan'}</span>${d ? `<span>Diperbarui ${d}</span>` : ''}</div>
-    <div class="act"><a class="bv go" href="${dlHref(m.id)}" data-id="${esc(m.id)}" data-n="${esc(m.name)}" data-l="${esc(https(m.logo))}">Download</a>${site}</div>
+    <div class="stat"><span class="src${mn ? ' pick' : g ? ' gh' : ''}">${mn ? 'Pilihan' : g ? 'GitHub' : 'CurseForge'}</span>${mn ? '' : `<span>${g ? fmt(m.stars) + ' bintang' : fmt(m.downloads) + ' unduhan'}</span>`}${d ? `<span>Diperbarui ${d}</span>` : ''}</div>
+    <div class="act">${mn ? (https(m.download) ? `<a class="bv go" href="${esc(m.download)}" target="_blank" rel="noopener">Download</a>` : '') : `<a class="bv go" href="${dlHref(m.id)}" data-id="${esc(m.id)}" data-n="${esc(m.name)}" data-l="${esc(https(m.logo))}">Download</a>`}${site}</div>
   </article>`;
 }
 
@@ -287,18 +304,20 @@ async function load(reset) {
   if (busy || done) return;
   busy = true; const my = tok, first = reset;
   if (!reset) st.textContent = 'Memuat addon...';
-  const [a, b] = await Promise.all([pull('/api/search', cf), pull('/api/github', gh)]);
+  const [a, b] = await Promise.all([pull('/api/search', cf), pull('/api/github', gh), manualP]).then(r => [r[0], r[1]]);
   if (my !== tok) return;
+  const q0 = $('#q').value.trim().toLowerCase();
+  const mm = first ? manual.filter(x => (cat === 'all' || (x.cat || 'addons') === cat) && (!q0 || (x.name + ' ' + (x.summary || '') + ' ' + (x.author || '')).toLowerCase().includes(q0))).map(x => ({...x, src: 'manual'})) : [];
   grid.querySelectorAll('.sk').forEach(e => e.remove());
-  const items = [];
+  const items = [...mm];
   for (let i = 0; i < Math.max(a.length, b.length); i++) { if (a[i]) items.push(a[i]); if (b[i]) items.push(b[i]); }
   grid.insertAdjacentHTML('beforeend', items.map(card).join(''));
   done = cf.done && gh.done;
   const q = $('#q').value.trim(), errs = [cf.err && 'CurseForge: ' + cf.err, gh.err && 'GitHub: ' + gh.err].filter(Boolean);
   st.textContent = '';
-  if (first) { countTo(cf.total + gh.total); nl.textContent = q ? 'hasil' : cat === 'addons' ? 'addon tersedia' : 'item tersedia'; }
+  if (first) { countTo(cf.total + gh.total + mm.length); nl.textContent = q ? 'hasil' : cat === 'addons' ? 'addon tersedia' : 'item tersedia'; }
   if (!grid.children.length) {
-    st.innerHTML = errs.length ? `Gagal memuat addon. ${esc(errs.join('. '))}.<br>Cek pengaturan di Vercel, lalu coba lagi.<br><button class="bv" id="retry">Coba lagi</button>` : `Tidak ada addon untuk "${esc(q)}". Coba kata kunci lain.`;
+    st.innerHTML = errs.length ? `Gagal memuat addon. ${esc(errs.join('. '))}.<br>Cek pengaturan di Vercel, lalu coba lagi.<br><button class="bv" id="retry">Coba lagi</button>` : `Tidak ada hasil untuk "${esc(q)}". Coba kata kunci lain, atau cari lewat tombol MCPEDL di atas.`;
     const rt = $('#retry'); if (rt) rt.onclick = () => load(true);
   } else if (errs.length) st.textContent = 'Sebagian sumber gagal. ' + errs.join('. ');
   busy = false;
@@ -306,7 +325,7 @@ async function load(reset) {
 }
 
 let timer;
-$('#q').addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(() => load(true), 400); });
+$('#q').addEventListener('input', () => { updMore(); clearTimeout(timer); timer = setTimeout(() => load(true), 400); });
 document.querySelectorAll('.tabs .bv').forEach(b => b.addEventListener('click', () => {
   document.querySelectorAll('.tabs .bv').forEach(x => x.setAttribute('aria-pressed', x === b));
   sort = b.dataset.s; load(true);
