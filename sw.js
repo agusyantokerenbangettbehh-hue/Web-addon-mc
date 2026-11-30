@@ -4,9 +4,10 @@ self.addEventListener('activate', e => e.waitUntil(clients.claim()));
 async function check() {
   const c = await caches.open('ah-data'), r = await c.match('/__dl');
   if (!r) return;
-  const dl = await r.json(), ids = Object.keys(dl).slice(0, 50);
-  if (!ids.length) return;
-  const res = await fetch('/api/updates?ids=' + ids.join(','));
+  const dl = await r.json(), keys = Object.keys(dl);
+  const ids = keys.filter(k => !k.startsWith('gh:')).slice(0, 50), gh = keys.filter(k => k.startsWith('gh:')).slice(0, 10).map(k => k.slice(3));
+  if (!ids.length && !gh.length) return;
+  const res = await fetch('/api/updates?ids=' + ids.join(',') + '&gh=' + gh.join(','));
   if (!res.ok) return;
   const j = await res.json();
   for (const u of j.items || []) {

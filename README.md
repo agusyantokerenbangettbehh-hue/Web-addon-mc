@@ -16,3 +16,12 @@ Key cuma ada di server (folder `api/`), gak pernah dikirim ke browser.
 - **Notifikasi update**: addon yang di-download dipantau otomatis (disimpan di browser). Dicek saat web dibuka dan tiap 30 menit selama terbuka.
   Kalau web di-install ke layar utama (Chrome Android), browser juga bisa ngecek di latar belakang lewat `sw.js`.
 - Notifikasi saat web benar-benar tertutup butuh server push (database + cron). Belum ada di versi ini.
+
+## Sumber GitHub
+- Katalog menggabungkan CurseForge dan repo GitHub berlabel topic Bedrock (`minecraft-bedrock-addon`, `mcaddon`, dll). Ubah daftar topic lewat env `GH_TOPICS` (pisahkan koma).
+- Tambah env `GITHUB_TOKEN` (token GitHub gratis, tanpa izin khusus) biar kuota pencarian tidak cepat habis.
+- Tombol Download GitHub mengambil file `.mcaddon`/`.mcpack` dari rilis terbaru. Kalau repo tidak punya, otomatis dibuka halaman rilisnya.
+- Tes: buka `/api/github?q=` di browser, harus keluar daftar repo.
+
+## Kategori
+Chip kategori di bawah kolom cari: Addon, Texture Pack dan Shader, Map, Skin, Script, Semua. Sumber GitHub hanya aktif di Addon dan Semua.

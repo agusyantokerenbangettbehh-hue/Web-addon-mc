@@ -59,6 +59,11 @@ h3{font:700 1.02rem/1.25 var(--f2);overflow-wrap:anywhere}
 .stat{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:2px 16px;font-size:.84rem;color:var(--sub)}
 .act{grid-column:1/-1;display:flex;gap:10px;margin-top:6px}
 .act .bv{flex:1}
+.src{font:700 12px/1 var(--f1);padding:3px 6px;background:#a9a9a9;border:2px solid #555;color:#2b2b2b}
+.src.gh{background:#2b2b2b;border-color:#14161a;color:#fff}
+.cats{max-width:1040px;margin:10px auto 0;display:flex;gap:8px;overflow-x:auto;padding:4px 4px 8px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cats .bv{flex:none;white-space:nowrap}
 .sk{height:196px;background:#34373f;animation:pulse .7s steps(4) infinite alternate}
 @keyframes pulse{to{background:#41454e}}
 
@@ -119,6 +124,14 @@ body.docked{padding-bottom:190px}
       <button class="bv" id="mus">Musik</button>
       <button class="bv" id="bell">Notifikasi<span id="bn" class="bn hide">0</span></button>
     </div>
+  </div>
+  <div class="cats" role="group" aria-label="Kategori">
+    <button class="bv" data-c="addons" aria-pressed="true">Addon</button>
+    <button class="bv" data-c="textures" aria-pressed="false">Texture Pack dan Shader</button>
+    <button class="bv" data-c="maps" aria-pressed="false">Map</button>
+    <button class="bv" data-c="skins" aria-pressed="false">Skin</button>
+    <button class="bv" data-c="scripts" aria-pressed="false">Script</button>
+    <button class="bv" data-c="all" aria-pressed="false">Semua</button>
   </div>
 </div>
 
@@ -223,7 +236,8 @@ if (!RM) new IntersectionObserver(([e]) => { const on = e.isIntersecting; if (on
 
 /* ---------- katalog ---------- */
 const grid = $('#grid'), st = $('#st'), nEl = $('#n'), nl = $('#nl');
-let idx = 0, total = 0, busy = false, done = false, tok = 0, sort = '2', shown = 0;
+let busy = false, done = false, tok = 0, sort = '2', cat = 'addons', shown = 0;
+const cf = {name: 'curse', idx: 0, total: 0, done: false}, gh = {name: 'github', idx: 0, total: 0, done: false};
 
 function countTo(n) {
   if (RM) { nEl.textContent = n.toLocaleString('id-ID'); shown = n; return; }
@@ -235,7 +249,10 @@ function countTo(n) {
   })(t0);
 }
 
+const dlHref = id => String(id).startsWith('gh:') ? '/api/gh-download?repo=' + encodeURIComponent(String(id).slice(3)) : '/api/download?id=' + id;
+
 function card(m, i) {
+  const g = m.src === 'github';
   const d = m.updated ? new Date(m.updated).toLocaleDateString('id-ID', {day:'numeric', month:'short', year:'numeric'}) : '';
   const img = https(m.logo) ? `<img src="${esc(m.logo)}" alt="" loading="lazy" onerror="this.remove()">` : '';
   const site = https(m.url) ? `<a class="bv" href="${esc(m.url)}" target="_blank" rel="noopener">Detail</a>` : '';
@@ -243,38 +260,47 @@ function card(m, i) {
     <div class="slot">${img}</div>
     <div><h3>${esc(m.name)}</h3><p class="by">oleh ${esc(m.author || 'tanpa nama')}</p></div>
     <p class="sum">${esc(m.summary)}</p>
-    <div class="stat"><span>${fmt(m.downloads)} unduhan</span>${d ? `<span>Diperbarui ${d}</span>` : ''}</div>
-    <div class="act"><a class="bv go" href="/api/download?id=${m.id}" data-id="${m.id}" data-n="${esc(m.name)}" data-l="${esc(https(m.logo))}">Download</a>${site}</div>
+    <div class="stat"><span class="src${g ? ' gh' : ''}">${g ? 'GitHub' : 'CurseForge'}</span><span>${g ? fmt(m.stars) + ' bintang' : fmt(m.downloads) + ' unduhan'}</span>${d ? `<span>Diperbarui ${d}</span>` : ''}</div>
+    <div class="act"><a class="bv go" href="${dlHref(m.id)}" data-id="${esc(m.id)}" data-n="${esc(m.name)}" data-l="${esc(https(m.logo))}">Download</a>${site}</div>
   </article>`;
 }
 
-async function load(reset) {
-  if (reset) { tok++; idx = 0; done = false; busy = false; shown = 0; grid.innerHTML = '<div class="sk"></div>'.repeat(6); st.textContent = ''; }
-  if (busy || done) return;
-  busy = true; const my = tok;
-  if (!reset) st.textContent = 'Memuat addon...';
+async function pull(url, s) {
+  if (s.done) return [];
   try {
-    const q = $('#q').value.trim();
-    const r = await fetch('/api/search?' + new URLSearchParams({q, sort, index: idx}));
+    const r = await fetch(url + '?' + new URLSearchParams({q: $('#q').value.trim(), sort, cat, index: s.idx}));
     const j = await r.json().catch(() => ({}));
-    if (my !== tok) return;
     if (!r.ok) throw new Error(j.error || 'kode ' + r.status);
-    grid.querySelectorAll('.sk').forEach(e => e.remove());
-    total = j.total || 0;
-    grid.insertAdjacentHTML('beforeend', j.items.map(card).join('').replace(/--i:\d+/g, ''));
-    [...grid.querySelectorAll('.card')].slice(-j.items.length).forEach((el, i) => el.style.setProperty('--i', i));
-    idx += j.items.length;
-    done = !j.items.length || idx >= total;
-    st.textContent = '';
-    if (idx === j.items.length) { countTo(total); nl.textContent = q ? 'hasil' : 'addon tersedia'; }
-    if (!grid.children.length) st.textContent = `Tidak ada addon untuk "${q}". Coba kata kunci lain.`;
-  } catch (e) {
-    if (my !== tok) return;
-    grid.querySelectorAll('.sk').forEach(el => el.remove());
-    st.innerHTML = `Gagal memuat addon: ${esc(e.message)}.<br>Cek CF_API_KEY di Vercel, lalu coba lagi.<br><button class="bv" id="retry">Coba lagi</button>`;
-    $('#retry').onclick = () => load(true);
-    done = true;
+    s.total = j.total || 0; s.idx += j.items.length;
+    s.done = !j.items.length || s.idx >= s.total;
+    return j.items.map(x => ({...x, src: s.name}));
+  } catch (e) { s.done = true; s.err = e.message; return []; }
+}
+
+async function load(reset) {
+  if (reset) {
+    tok++; busy = false; done = false; shown = 0;
+    [cf, gh].forEach(s => { s.idx = 0; s.total = 0; s.done = false; s.err = ''; });
+    gh.done = !(cat === 'addons' || cat === 'all');
+    grid.innerHTML = '<div class="sk"></div>'.repeat(6); st.textContent = '';
   }
+  if (busy || done) return;
+  busy = true; const my = tok, first = reset;
+  if (!reset) st.textContent = 'Memuat addon...';
+  const [a, b] = await Promise.all([pull('/api/search', cf), pull('/api/github', gh)]);
+  if (my !== tok) return;
+  grid.querySelectorAll('.sk').forEach(e => e.remove());
+  const items = [];
+  for (let i = 0; i < Math.max(a.length, b.length); i++) { if (a[i]) items.push(a[i]); if (b[i]) items.push(b[i]); }
+  grid.insertAdjacentHTML('beforeend', items.map(card).join(''));
+  done = cf.done && gh.done;
+  const q = $('#q').value.trim(), errs = [cf.err && 'CurseForge: ' + cf.err, gh.err && 'GitHub: ' + gh.err].filter(Boolean);
+  st.textContent = '';
+  if (first) { countTo(cf.total + gh.total); nl.textContent = q ? 'hasil' : cat === 'addons' ? 'addon tersedia' : 'item tersedia'; }
+  if (!grid.children.length) {
+    st.innerHTML = errs.length ? `Gagal memuat addon. ${esc(errs.join('. '))}.<br>Cek pengaturan di Vercel, lalu coba lagi.<br><button class="bv" id="retry">Coba lagi</button>` : `Tidak ada addon untuk "${esc(q)}". Coba kata kunci lain.`;
+    const rt = $('#retry'); if (rt) rt.onclick = () => load(true);
+  } else if (errs.length) st.textContent = 'Sebagian sumber gagal. ' + errs.join('. ');
   busy = false;
   if (!done && $('#end').getBoundingClientRect().top < innerHeight + 400) load(false);
 }
@@ -284,6 +310,10 @@ $('#q').addEventListener('input', () => { clearTimeout(timer); timer = setTimeou
 document.querySelectorAll('.tabs .bv').forEach(b => b.addEventListener('click', () => {
   document.querySelectorAll('.tabs .bv').forEach(x => x.setAttribute('aria-pressed', x === b));
   sort = b.dataset.s; load(true);
+}));
+document.querySelectorAll('.cats .bv').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.cats .bv').forEach(x => x.setAttribute('aria-pressed', x === b));
+  cat = b.dataset.c; load(true);
 }));
 document.addEventListener('click', e => {
   const b = e.target.closest('.go'); if (!b) return;
@@ -315,9 +345,11 @@ function notify(id) {
     .catch(() => { try { new Notification(e.n + ' diperbarui', o); } catch (_) {} });
 }
 async function check() {
-  const ids = Object.keys(dl).slice(0, 50); if (!ids.length) return;
+  const keys = Object.keys(dl), ids = keys.filter(k => !k.startsWith('gh:')).slice(0, 50);
+  const repos = keys.filter(k => k.startsWith('gh:')).slice(0, 10).map(k => k.slice(3));
+  if (!ids.length && !repos.length) return;
   try {
-    const r = await fetch('/api/updates?ids=' + ids.join(',')); if (!r.ok) return;
+    const r = await fetch('/api/updates?ids=' + ids.join(',') + '&gh=' + repos.join(',')); if (!r.ok) return;
     const j = await r.json();
     for (const u of j.items || []) {
       const e = dl[u.id];
@@ -347,7 +379,7 @@ function renderN() {
   else if (p === 'denied') h += '<p class="note">Notifikasi diblokir. Aktifkan lewat pengaturan situs di browser.</p>';
   else h += '<p class="note">Browser ini belum mendukung notifikasi.</p>';
   h += `<p class="note">Addon yang dipantau: ${Object.keys(dl).length}</p>`;
-  h += ids.length ? ids.map(id => { const e = dl[id]; return `<div class="row"><div class="slot sm">${https(e.l) ? `<img src="${esc(e.l)}" alt="">` : ''}</div><div class="grow"><b>${esc(e.n)}</b><p class="by">Update: ${esc(e.u.f)}</p></div><a class="bv go" href="/api/download?id=${id}" data-id="${id}" data-n="${esc(e.n)}" data-l="${esc(e.l || '')}">Download</a></div>`; }).join('')
+  h += ids.length ? ids.map(id => { const e = dl[id]; return `<div class="row"><div class="slot sm">${https(e.l) ? `<img src="${esc(e.l)}" alt="">` : ''}</div><div class="grow"><b>${esc(e.n)}</b><p class="by">Update: ${esc(e.u.f)}</p></div><a class="bv go" href="${dlHref(id)}" data-id="${esc(id)}" data-n="${esc(e.n)}" data-l="${esc(e.l || '')}">Download</a></div>`; }).join('')
     : '<p class="note">Belum ada update. Setiap addon yang kamu download dicek otomatis.</p>';
   $('#nbody').innerHTML = h;
   const ask = $('#ask'); if (ask) ask.onclick = async () => { await Notification.requestPermission(); await regSW(); renderN(); };
