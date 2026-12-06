@@ -67,6 +67,21 @@ h3{font:700 1.02rem/1.25 var(--f2);overflow-wrap:anywhere}
 .more{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:16px;font-size:.9rem;color:#c3c8d2}
 .more .bv{padding:6px 10px;font-size:13px}
 .src.pick{background:#ffd84a;border-color:#7a5c00}
+.nav{background:#1a1c21;border-bottom:3px solid #14161a;padding:10px 16px}
+.nav-in{max-width:1040px;margin:auto;display:flex;gap:8px;overflow-x:auto;padding:4px;scrollbar-width:none}
+.nav .bv{flex:none}
+.tool{max-width:1040px;margin:auto;padding:22px 16px 56px;animation:fade .35s}
+.tool .box{background:var(--stone);color:var(--ink);border:4px solid;border-color:#fff #555 #555 #fff;box-shadow:0 0 0 2px #14161a;padding:16px;max-width:620px}
+.lb{display:block;margin:12px 0 4px;font-weight:700;font-size:.92rem}
+.lb input,.lb select{display:block;width:100%;margin-top:6px;background:#000;color:#fff;border:2px solid #a0a0a0;padding:10px;font:500 1rem var(--f2);border-radius:0}
+.skout{display:flex;gap:18px;flex-wrap:wrap;margin:14px 0}
+.skout canvas{image-rendering:pixelated;background:#8b8b8b;border:3px solid;border-color:#373737 #fff #fff #373737;display:block}
+#sc{width:192px;height:192px}#sp{width:96px;height:192px}
+.res{font:700 1.1rem var(--f1);margin:14px 0 8px}
+.srow{display:flex;gap:8px;align-items:center;padding:8px 0;border-top:2px solid #9a9a9a}
+.xyz{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.cats .eds,.cats .cl{display:flex;gap:8px;flex:none}
+.cats .eds{padding-right:12px;margin-right:4px;border-right:3px solid #14161a}
 .sk{height:196px;background:#34373f;animation:pulse .7s steps(4) infinite alternate}
 @keyframes pulse{to{background:#41454e}}
 
@@ -110,11 +125,18 @@ body.docked{padding-bottom:190px}
   <div class="hero-in">
     <div class="brand"><span class="cube"></span>Addon Hub</div>
     <h1 data-t="Addon Bedrock">Addon Bedrock</h1>
-    <p class="sub">Cari addon Minecraft, lihat detailnya, lalu download file .mcaddon atau .mcpack.</p>
+    <p class="sub">Addon, skin dari gambar, seed, dan alat Bedrock lain dalam satu tempat.</p>
     <p class="meta"><span id="n">0</span> <span id="nl">addon tersedia</span></p>
   </div>
 </section>
 
+<nav class="nav" id="nav"><div class="nav-in">
+  <button class="bv" data-v="cat" aria-pressed="true">Katalog</button>
+  <button class="bv" data-v="skin" aria-pressed="false">Skin dari gambar</button>
+  <button class="bv" data-v="seed" aria-pressed="false">Seed</button>
+  <button class="bv" data-v="portal" aria-pressed="false">Koordinat Portal</button>
+</div></nav>
+<div id="v-cat">
 <div class="bar">
   <div class="bar-in">
     <label class="field"><input id="q" type="search" placeholder="Cari nama addon" autocomplete="off" aria-label="Cari addon"></label>
@@ -128,13 +150,9 @@ body.docked{padding-bottom:190px}
       <button class="bv" id="bell">Notifikasi<span id="bn" class="bn hide">0</span></button>
     </div>
   </div>
-  <div class="cats" role="group" aria-label="Kategori">
-    <button class="bv" data-c="addons" aria-pressed="true">Addon</button>
-    <button class="bv" data-c="textures" aria-pressed="false">Texture Pack dan Shader</button>
-    <button class="bv" data-c="maps" aria-pressed="false">Map</button>
-    <button class="bv" data-c="skins" aria-pressed="false">Skin</button>
-    <button class="bv" data-c="scripts" aria-pressed="false">Script</button>
-    <button class="bv" data-c="all" aria-pressed="false">Semua</button>
+  <div class="cats" id="cats" role="group" aria-label="Edisi dan kategori">
+    <span class="eds"><button class="bv" data-e="bedrock" aria-pressed="true">Bedrock</button><button class="bv" data-e="java" aria-pressed="false">Java</button></span>
+    <span class="cl" id="cl"></span>
   </div>
 </div>
 
@@ -148,6 +166,53 @@ body.docked{padding-bottom:190px}
   <div id="st" role="status"></div>
   <div id="end"></div>
 </main>
+</div>
+
+<main class="tool hide" id="v-skin"><div class="box">
+  <h2>Skin dari gambar</h2>
+  <p class="note">Unggah gambar, hasilnya skin 64x64 siap pakai di Minecraft. Semua diproses di perangkat lu, gambar tidak diunggah ke mana pun.</p>
+  <label class="lb">Gambar<input type="file" id="sf" accept="image/*"></label>
+  <label class="lb">Mode<select id="sm">
+    <option value="body">Gambar jadi seluruh badan (tampak depan)</option>
+    <option value="skin">Gambar sudah berupa skin (rapikan jadi 64x64)</option>
+  </select></label>
+  <div class="skout">
+    <div><p class="note">Skin 64x64</p><canvas id="sc" width="64" height="64"></canvas></div>
+    <div><p class="note">Tampak depan</p><canvas id="sp" width="16" height="32"></canvas></div>
+  </div>
+  <div class="act"><button class="bv em" id="sd">Download skin.png</button></div>
+  <p class="note" id="smsg">Pilih gambar dulu. Gambar tegak (tinggi lebih besar dari lebar) hasilnya paling pas.</p>
+  <p class="note">Cara pakai di Bedrock: Profil, Ubah Karakter, Skin Kustom, lalu pilih file skin.png.</p>
+</div></main>
+
+<main class="tool hide" id="v-seed"><div class="box">
+  <h2>Seed dunia</h2>
+  <p class="note">Simpan seed dunia lu, lalu lihat desa, biome, dan struktur lain di peta seed Chunkbase atau MCseedmap. Seed disalin otomatis saat peta dibuka, tinggal ditempel.</p>
+  <label class="lb">Seed<input type="text" id="sdv" placeholder="contoh: 123456789" maxlength="40"></label>
+  <label class="lb">Nama (opsional)<input type="text" id="sdn" placeholder="Dunia survival" maxlength="40"></label>
+  <label class="lb">Edisi<select id="sde"><option value="Bedrock">Bedrock</option><option value="Java">Java</option></select></label>
+  <p class="note">Seed Bedrock dan Java menghasilkan dunia yang berbeda, jadi pilih edisi yang sama di peta.</p>
+  <div class="act"><button class="bv" id="sdr">Seed acak</button><button class="bv em" id="sds">Simpan</button></div>
+  <div class="act"><button class="bv" id="sdc">Buka Chunkbase</button><button class="bv" id="sdm">Buka MCseedmap</button></div>
+  <div id="sdl"></div>
+</div></main>
+
+<main class="tool hide" id="v-portal"><div class="box">
+  <h2>Koordinat portal Nether</h2>
+  <p class="note">Hitung titik portal supaya portal Nether nyambung ke tempat yang pas.</p>
+  <label class="lb">Arah<select id="pd">
+    <option value="n">Overworld ke Nether (dibagi 8)</option>
+    <option value="o">Nether ke Overworld (dikali 8)</option>
+  </select></label>
+  <div class="xyz">
+    <label class="lb">X<input type="number" id="px" placeholder="0"></label>
+    <label class="lb">Y<input type="number" id="py" placeholder="64"></label>
+    <label class="lb">Z<input type="number" id="pz" placeholder="0"></label>
+  </div>
+  <p class="res" id="pr">Isi koordinat di atas.</p>
+  <div class="act"><button class="bv" id="pc">Salin hasil</button></div>
+  <p class="note">Y tidak berubah. Portal yang dibuat bisa bergeser beberapa blok dari titik hitungan, tergantung ruang yang tersedia.</p>
+</div></main>
 
 <dialog id="dn"><div class="panel">
   <div class="ph"><h2>Notifikasi update</h2><form method="dialog"><button class="bv">Tutup</button></form></div>
@@ -174,9 +239,12 @@ const fmt = n => n >= 1e6 ? (n/1e6).toFixed(1).replace('.',',')+' jt' : n >= 1e3
 const https = u => /^https:\/\//.test(u || '') ? u : '';
 
 /* ---------- judul: huruf jatuh satu per satu ---------- */
-const h1 = $('h1'), title = h1.dataset.t;
-h1.setAttribute('aria-label', title);
-h1.innerHTML = [...title].map((c, i) => `<span class="l" aria-hidden="true" style="--d:${i}">${c === ' ' ? '&nbsp;' : c}</span>`).join('');
+const h1 = $('h1');
+function setTitle(title) {
+  h1.setAttribute('aria-label', title);
+  h1.innerHTML = [...title].map((c, i) => `<span class="l" aria-hidden="true" style="--d:${i}">${c === ' ' ? '&nbsp;' : c}</span>`).join('');
+}
+setTitle(h1.dataset.t);
 
 /* ---------- langit & medan piksel ---------- */
 const hero = $('#hero'), cv = $('#sky'), cx = cv.getContext('2d');
@@ -246,15 +314,25 @@ if (!RM) new IntersectionObserver(([e]) => { const on = e.isIntersecting; if (on
 const grid = $('#grid'), st = $('#st'), nEl = $('#n'), nl = $('#nl');
 let manual = [];
 const manualP = fetch('/addons.json').then(r => r.ok ? r.json() : []).then(j => { manual = Array.isArray(j) ? j : []; }).catch(() => {});
+const MR = {mods: 'mods', modpacks: 'modpacks', resourcepacks: 'resourcepacks', shaders: 'shaders', datapacks: 'datapacks', plugins: 'plugins'};
 function updMore() {
-  const q = encodeURIComponent($('#q').value.trim());
-  $('#m1').href = q ? `https://mcpedl.com/?s=${q}` : 'https://mcpedl.com/';
-  $('#m2').href = q ? `https://www.google.com/search?q=site%3Aplanetminecraft.com+${q}+minecraft+bedrock` : 'https://www.planetminecraft.com/';
-  $('#m3').href = q ? `https://modrinth.com/discover/mods?q=${q}` : 'https://modrinth.com/';
+  const q = encodeURIComponent($('#q').value.trim()), b = ed === 'bedrock';
+  const mr = 'https://modrinth.com/discover/' + (MR[cat] || 'mods') + (q ? '?q=' + q : '');
+  const pm = q ? `https://www.google.com/search?q=site%3Aplanetminecraft.com+${q}+minecraft+${b ? 'bedrock' : 'java'}` : 'https://www.planetminecraft.com/';
+  const L = b ? [['MCPEDL', q ? `https://mcpedl.com/?s=${q}` : 'https://mcpedl.com/'], ['Planet Minecraft', pm], ['Modrinth', mr]] : [['Modrinth', mr], ['Planet Minecraft', pm], null];
+  L.forEach((v, i) => { const a = $('#m' + (i + 1)); a.classList.toggle('hide', !v); if (v) { a.textContent = v[0]; a.href = v[1]; } });
 }
-updMore();
-let busy = false, done = false, tok = 0, sort = '2', cat = 'addons', shown = 0;
+let busy = false, done = false, tok = 0, sort = '2', cat = 'addons', ed = 'bedrock', shown = 0;
 const cf = {name: 'curse', idx: 0, total: 0, done: false}, gh = {name: 'github', idx: 0, total: 0, done: false};
+
+const ED = {
+  bedrock: {title: 'Addon Bedrock', cats: [['addons', 'Addon'], ['textures', 'Texture Pack dan Shader'], ['maps', 'Map'], ['skins', 'Skin'], ['scripts', 'Script'], ['all', 'Semua']]},
+  java: {title: 'Mod Java', cats: [['mods', 'Mod'], ['modpacks', 'Modpack'], ['resourcepacks', 'Resource Pack'], ['shaders', 'Shader'], ['datapacks', 'Data Pack'], ['worlds', 'Map'], ['plugins', 'Plugin'], ['all', 'Semua']]}
+};
+function renderCats() {
+  $('#cl').innerHTML = ED[ed].cats.map(([k, l]) => `<button class="bv" data-c="${k}" aria-pressed="${k === cat}">${l}</button>`).join('');
+}
+renderCats(); updMore();
 
 function countTo(n) {
   if (RM) { nEl.textContent = n.toLocaleString('id-ID'); shown = n; return; }
@@ -285,7 +363,7 @@ function card(m, i) {
 async function pull(url, s) {
   if (s.done) return [];
   try {
-    const r = await fetch(url + '?' + new URLSearchParams({q: $('#q').value.trim(), sort, cat, index: s.idx}));
+    const r = await fetch(url + '?' + new URLSearchParams({q: $('#q').value.trim(), sort, ed, cat, index: s.idx}));
     const j = await r.json().catch(() => ({}));
     if (!r.ok) throw new Error(j.error || 'kode ' + r.status);
     s.total = j.total || 0; s.idx += j.items.length;
@@ -298,7 +376,7 @@ async function load(reset) {
   if (reset) {
     tok++; busy = false; done = false; shown = 0;
     [cf, gh].forEach(s => { s.idx = 0; s.total = 0; s.done = false; s.err = ''; });
-    gh.done = !(cat === 'addons' || cat === 'all');
+    gh.done = ed !== 'bedrock' || !(cat === 'addons' || cat === 'all');
     grid.innerHTML = '<div class="sk"></div>'.repeat(6); st.textContent = '';
   }
   if (busy || done) return;
@@ -307,7 +385,7 @@ async function load(reset) {
   const [a, b] = await Promise.all([pull('/api/search', cf), pull('/api/github', gh), manualP]).then(r => [r[0], r[1]]);
   if (my !== tok) return;
   const q0 = $('#q').value.trim().toLowerCase();
-  const mm = first ? manual.filter(x => (cat === 'all' || (x.cat || 'addons') === cat) && (!q0 || (x.name + ' ' + (x.summary || '') + ' ' + (x.author || '')).toLowerCase().includes(q0))).map(x => ({...x, src: 'manual'})) : [];
+  const mm = first ? manual.filter(x => (x.ed || 'bedrock') === ed && (cat === 'all' || (x.cat || 'addons') === cat) && (!q0 || (x.name + ' ' + (x.summary || '') + ' ' + (x.author || '')).toLowerCase().includes(q0))).map(x => ({...x, src: 'manual'})) : [];
   grid.querySelectorAll('.sk').forEach(e => e.remove());
   const items = [...mm];
   for (let i = 0; i < Math.max(a.length, b.length); i++) { if (a[i]) items.push(a[i]); if (b[i]) items.push(b[i]); }
@@ -330,10 +408,19 @@ document.querySelectorAll('.tabs .bv').forEach(b => b.addEventListener('click', 
   document.querySelectorAll('.tabs .bv').forEach(x => x.setAttribute('aria-pressed', x === b));
   sort = b.dataset.s; load(true);
 }));
-document.querySelectorAll('.cats .bv').forEach(b => b.addEventListener('click', () => {
-  document.querySelectorAll('.cats .bv').forEach(x => x.setAttribute('aria-pressed', x === b));
-  cat = b.dataset.c; load(true);
-}));
+$('#cats').addEventListener('click', e => {
+  const b = e.target.closest('.bv'); if (!b) return;
+  if (b.dataset.e) {
+    if (b.dataset.e === ed) return;
+    ed = b.dataset.e; cat = ED[ed].cats[0][0];
+    document.querySelectorAll('#cats [data-e]').forEach(x => x.setAttribute('aria-pressed', x === b));
+    renderCats(); setTitle(ED[ed].title);
+  } else if (b.dataset.c) {
+    cat = b.dataset.c;
+    document.querySelectorAll('#cl .bv').forEach(x => x.setAttribute('aria-pressed', x === b));
+  } else return;
+  updMore(); load(true);
+});
 document.addEventListener('click', e => {
   const b = e.target.closest('.go'); if (!b) return;
   track(b.dataset);
@@ -420,6 +507,105 @@ mlist.addEventListener('click', e => {
 $('#dx').onclick = () => { $('#pl').innerHTML = ''; dock.classList.add('hide'); document.body.classList.remove('docked'); };
 $('#mus').onclick = () => $('#dm').showModal();
 document.querySelectorAll('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d) d.close(); }));
+
+/* ---------- navigasi alat ---------- */
+document.querySelectorAll('.nav .bv').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.nav .bv').forEach(x => x.setAttribute('aria-pressed', x === b));
+  ['cat', 'skin', 'seed', 'portal'].forEach(k => $('#v-' + k).classList.toggle('hide', k !== b.dataset.v));
+  scrollTo({top: $('#nav').offsetTop, behavior: RM ? 'auto' : 'smooth'});
+}));
+
+/* ---------- skin dari gambar ---------- */
+const sc = $('#sc'), sx = sc.getContext('2d'), sp = $('#sp'), spx = sp.getContext('2d'), smsg = $('#smsg');
+let simg = null;
+function skinFromBody(img) {
+  const t = document.createElement('canvas'); t.width = 16; t.height = 32;
+  const c = t.getContext('2d'), r = Math.max(16 / img.width, 32 / img.height), w = img.width * r, h = img.height * r;
+  c.imageSmoothingQuality = 'high'; c.drawImage(img, (16 - w) / 2, (32 - h) / 2, w, h);
+  const d = c.getImageData(0, 0, 16, 32).data;
+  // [x,y,w,h di gambar 16x32, x,y muka depan di skin, x,y,w,h area bagian di skin]
+  const P = [[4,0,8,8,8,8,0,0,32,16],[4,8,8,12,20,20,16,16,24,16],[0,8,4,12,44,20,40,16,16,16],[12,8,4,12,36,52,32,48,16,16],[4,20,4,12,4,20,0,16,16,16],[8,20,4,12,20,52,16,48,16,16]];
+  sx.imageSmoothingEnabled = false;
+  for (const [a, b, w2, h2, fx, fy, rx, ry, rw, rh] of P) {
+    let R = 0, G = 0, B = 0, A = 0;
+    for (let y = 0; y < h2; y++) for (let x = 0; x < w2; x++) { const i = ((b + y) * 16 + a + x) * 4, al = d[i + 3]; R += d[i] * al; G += d[i + 1] * al; B += d[i + 2] * al; A += al; }
+    sx.fillStyle = A ? `rgb(${Math.round(R / A)},${Math.round(G / A)},${Math.round(B / A)})` : 'rgb(120,120,120)';
+    sx.fillRect(rx, ry, rw, rh);
+    sx.drawImage(t, a, b, w2, h2, fx, fy, w2, h2);
+  }
+  smsg.textContent = 'Gambar dipetakan ke tampak depan badan. Sisi dan punggung diisi warna rata-rata tiap bagian.';
+}
+function skinFromFile(img) {
+  const ratio = img.height / img.width;
+  if (Math.abs(ratio - 1) > .01 && Math.abs(ratio - .5) > .01) { smsg.textContent = 'Ukuran skin harus 64x64 atau 64x32. Coba mode "Gambar jadi seluruh badan".'; return; }
+  sx.imageSmoothingEnabled = false;
+  sx.drawImage(img, 0, 0, 64, Math.round(64 * ratio));
+  if (ratio < .75) { // skin lama 64x32: salin lengan dan kaki kiri dengan cermin
+    const F = (a, b, w, h, c, e) => { sx.save(); sx.translate(c + w, e); sx.scale(-1, 1); sx.drawImage(sc, a, b, w, h, 0, 0, w, h); sx.restore(); };
+    const mir = (ox, oy, nx, ny, w, h, d) => { F(ox + d, oy, w, d, nx + d, ny); F(ox + d + w, oy, w, d, nx + d + w, ny); F(ox, oy + d, d, h, nx + d + w, ny + d); F(ox + d + w, oy + d, d, h, nx, ny + d); F(ox + d, oy + d, w, h, nx + d, ny + d); F(ox + 2 * d + w, oy + d, w, h, nx + 2 * d + w, ny + d); };
+    mir(0, 16, 16, 48, 4, 12, 4); mir(40, 16, 32, 48, 4, 12, 4);
+  }
+  smsg.textContent = 'Skin dirapikan jadi 64x64.';
+}
+function drawFront() {
+  spx.clearRect(0, 0, 16, 32);
+  const D = (a, b, w, h, x, y) => spx.drawImage(sc, a, b, w, h, x, y, w, h);
+  D(8,8,8,8,4,0); D(20,20,8,12,4,8); D(44,20,4,12,0,8); D(36,52,4,12,12,8); D(4,20,4,12,4,20); D(20,52,4,12,8,20);
+}
+function renderSkin() {
+  if (!simg) return;
+  sx.clearRect(0, 0, 64, 64);
+  ($('#sm').value === 'body' ? skinFromBody : skinFromFile)(simg);
+  drawFront();
+}
+$('#sf').addEventListener('change', e => {
+  const f = e.target.files[0]; if (!f) return;
+  const url = URL.createObjectURL(f), im = new Image();
+  im.onload = () => { simg = im; renderSkin(); URL.revokeObjectURL(url); };
+  im.onerror = () => { smsg.textContent = 'File ini tidak bisa dibaca sebagai gambar.'; };
+  im.src = url;
+});
+$('#sm').addEventListener('change', renderSkin);
+$('#sd').addEventListener('click', () => {
+  if (!simg) { smsg.textContent = 'Pilih gambar dulu.'; return; }
+  sc.toBlob(b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'skin.png'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); });
+});
+
+/* ---------- seed ---------- */
+const SK = 'ah:seeds'; let seeds = [];
+try { seeds = JSON.parse(localStorage.getItem(SK) || '[]'); } catch (e) {}
+const saveSeeds = () => { try { localStorage.setItem(SK, JSON.stringify(seeds)); } catch (e) {} renderSeeds(); };
+function openSeed(url, v) {
+  if (v && navigator.clipboard) navigator.clipboard.writeText(String(v)).catch(() => {});
+  window.open(url, '_blank', 'noopener');
+}
+const CB = 'https://www.chunkbase.com/apps/seed-map', MS = 'https://mcseedmap.net/';
+function renderSeeds() {
+  $('#sdl').innerHTML = seeds.length ? seeds.map((s, i) => `<div class="srow"><div class="grow"><b>${esc(s.n || 'Tanpa nama')}</b><p class="by">${esc(s.e)}, seed ${esc(s.v)}</p></div><button class="bv em" data-o="${i}">Buka</button><button class="bv" data-x="${i}">Hapus</button></div>`).join('') : '<p class="note">Belum ada seed tersimpan.</p>';
+}
+$('#sdr').onclick = () => { $('#sdv').value = String(Math.floor(Math.random() * 4294967296) - 2147483648); };
+$('#sds').onclick = () => {
+  const v = $('#sdv').value.trim(); if (!v) return;
+  seeds.unshift({v, n: $('#sdn').value.trim(), e: $('#sde').value}); seeds = seeds.slice(0, 30); saveSeeds();
+};
+$('#sdc').onclick = () => openSeed(CB, $('#sdv').value.trim());
+$('#sdm').onclick = () => openSeed(MS, $('#sdv').value.trim());
+$('#sdl').addEventListener('click', e => {
+  const o = e.target.closest('[data-o]'), x = e.target.closest('[data-x]');
+  if (o) openSeed(CB, seeds[o.dataset.o].v);
+  if (x) { seeds.splice(x.dataset.x, 1); saveSeeds(); }
+});
+renderSeeds();
+
+/* ---------- koordinat portal ---------- */
+function calcPortal() {
+  const v = ['#px', '#py', '#pz'].map(i => $(i).value), n = $('#pd').value === 'n';
+  if (v[0] === '' || v[2] === '') { $('#pr').textContent = 'Isi koordinat di atas.'; return; }
+  const f = z => n ? Math.floor(z / 8) : z * 8;
+  $('#pr').textContent = `${n ? 'Nether' : 'Overworld'}: ${f(+v[0])} ${v[1] === '' ? '~' : +v[1]} ${f(+v[2])}`;
+}
+['#px', '#py', '#pz', '#pd'].forEach(i => $(i).addEventListener('input', calcPortal));
+$('#pc').onclick = () => { const t = $('#pr').textContent.split(': ')[1]; if (t && navigator.clipboard) navigator.clipboard.writeText(t).catch(() => {}); };
 
 load(true);
 </script>

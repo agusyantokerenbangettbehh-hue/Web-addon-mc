@@ -46,3 +46,11 @@ Contoh isi:
 
 ## Cari juga di
 Tombol MCPEDL, Planet Minecraft, dan Modrinth di atas daftar membuka pencarian situs itu dengan kata yang sama.
+
+## Alat (menu atas)
+- **Skin dari gambar**: gambar jadi skin 64x64 (tampak depan), atau rapikan skin 64x32 lama jadi 64x64. Diproses di browser.
+- **Seed**: simpan seed, buka Chunkbase/MCseedmap (seed otomatis disalin).
+- **Koordinat Portal**: konversi Overworld dan Nether.
+
+## Edisi Java
+Tombol Bedrock/Java di baris kategori. Java memakai game CurseForge 432 (env `CF_JAVA_GAME_ID` kalau mau ganti) dengan kategori Mod, Modpack, Resource Pack, Shader, Data Pack, Map, Plugin. Sumber GitHub dan addons.json hanya untuk Bedrock (di addons.json boleh tambah `"ed": "java"` biar tampil di Java).
