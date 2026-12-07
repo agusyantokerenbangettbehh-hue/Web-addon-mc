@@ -3,140 +3,126 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Addon Hub: addon Minecraft Bedrock</title>
-<meta name="description" content="Cari dan download addon Minecraft Bedrock (.mcaddon dan .mcpack) langsung dari CurseForge.">
+<title>Addon Hub: addon, map, skin, dan texture Minecraft Bedrock</title>
+<meta name="description" content="Cari dan download addon, map, skin, texture pack, shader, dan script Minecraft Bedrock (.mcaddon, .mcpack, .mcworld).">
 <link rel="manifest" href="/manifest.webmanifest">
-<meta name="theme-color" content="#22252b">
+<meta name="theme-color" content="#0e0b14">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{--deep:#22252b;--stone:#c6c6c6;--slot:#8b8b8b;--ink:#2b2b2b;--sub:#464646;--em:#2fbf63;--f1:'Pixelify Sans','Courier New',monospace;--f2:'Hanken Grotesk',system-ui,sans-serif}
+:root{--bg:#0e0b14;--bg2:#17111f;--tip:#100010;--edge:#2d0a63;--line:#2d2440;--stone:#8a8a8a;--em:#2fbf63;--gold:#ffaa00;--txt:#e9e6f2;--mut:#b9b3c9;--ac:#b388ff;--f1:'Pixelify Sans','Courier New',monospace;--f2:'Hanken Grotesk',system-ui,sans-serif}
+body[data-cat=addons]{--ac:#b388ff}body[data-cat=textures]{--ac:#4fd8ff}body[data-cat=maps]{--ac:#7ed957}body[data-cat=skins]{--ac:#ffb62e}body[data-cat=scripts]{--ac:#ff6b6b}body[data-cat=all]{--ac:#f2f0f8}
 *{box-sizing:border-box;margin:0}
-body{background:var(--deep);color:#e9e9ec;font:16px/1.5 var(--f2)}
+body{background:var(--bg) 0 0/32px 32px;background-image:conic-gradient(#120e19 25%,transparent 0 50%,#120e19 0 75%,transparent 0);color:var(--txt);font:16px/1.5 var(--f2);transition:--ac .3s}
 :focus-visible{outline:3px solid #ffd84a;outline-offset:2px}
 
-/* hero */
-.hero{position:relative;height:clamp(380px,64vh,580px);overflow:hidden;background:#4a90d9}
+/* hero: jendela langit piksel */
+.hero{position:relative;height:clamp(320px,52vh,480px);overflow:hidden;background:#4a90d9;border-bottom:6px solid #14161a}
 #sky{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
-.hero-in{position:relative;max-width:1040px;margin:auto;padding:20px 16px;height:100%}
+.hero-in{position:relative;max-width:1040px;margin:auto;padding:20px 16px;height:100%;display:flex;flex-direction:column}
 .brand{display:flex;align-items:center;gap:10px;font:700 20px var(--f1);color:#fff;text-shadow:2px 2px 0 #3a3a3a}
 .cube{width:22px;height:22px;border:2px solid #2b2b2b;background:linear-gradient(#5da130 0 38%,#8a5a3c 38%)}
-h1{margin-top:clamp(36px,9vh,84px);font:700 clamp(2.4rem,10.5vw,5.4rem)/1.02 var(--f1);color:#fff;text-shadow:.06em .06em 0 #3a3a3a}
-h1 .l{display:inline-block;animation:drop .75s cubic-bezier(.3,1.5,.5,1) both;animation-delay:calc(var(--d)*55ms + 120ms)}
+h1{margin-top:auto;font:700 clamp(2.2rem,9.5vw,4.8rem)/1 var(--f1);color:#fff;text-shadow:.06em .06em 0 #3a3a3a}
+h1 .l{display:inline-block;animation:drop .75s cubic-bezier(.3,1.5,.5,1) both;animation-delay:calc(var(--d)*45ms + 80ms)}
 @keyframes drop{0%{transform:translateY(-150%);opacity:0}55%{opacity:1}100%{transform:none;opacity:1}}
-.sub{margin-top:14px;max-width:36ch;font-weight:500;font-size:1.08rem;color:#fff;text-shadow:1px 1px 0 #333;animation:fade .6s 1s both}
-.meta{margin-top:10px;font:500 1rem var(--f1);color:#fff;text-shadow:2px 2px 0 #3a3a3a;animation:fade .6s 1.2s both}
+.sub{margin-top:12px;max-width:44ch;font-weight:500;font-size:1.05rem;color:#fff;text-shadow:1px 1px 0 #333;animation:fade .6s .8s both}
+.meta{margin:10px 0 18px;align-self:flex-start;font:700 1rem var(--f1);color:var(--gold);background:rgba(16,0,16,.78);border:3px solid var(--edge);padding:3px 12px;animation:fade .6s 1s both}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 
 /* toolbar */
-.bar{position:sticky;top:0;z-index:10;background:var(--deep);padding:10px 16px;border-bottom:3px solid #14161a}
-.bar-in{max-width:1040px;margin:auto;display:flex;gap:10px;flex-wrap:wrap}
-.field{flex:1 1 240px;background:#000;border:2px solid #a0a0a0}
-.field:focus-within{border-color:#fff}
-.field input{width:100%;background:none;border:0;outline:0;color:#fff;font:500 1rem var(--f2);padding:11px 12px}
-.field input::placeholder{color:#9aa0ab}
-.tabs{display:flex;gap:8px}
+.bar{position:sticky;top:0;z-index:10;background:rgba(14,11,20,.96);backdrop-filter:blur(6px);padding:12px 16px 8px;border-bottom:3px solid #000}
+.bar-in{max-width:1040px;margin:auto;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.field{flex:1 1 240px;display:flex;align-items:center;background:#000;border:2px solid #555;box-shadow:inset 2px 2px 0 #1b1b1b}
+.field::before{content:">";padding-left:12px;font:700 16px var(--f1);color:var(--ac)}
+.field:focus-within{border-color:var(--ac)}
+.field input{width:100%;background:none;border:0;outline:0;color:#fff;font:500 1rem var(--f2);padding:11px 12px 11px 8px}
+.field input::placeholder{color:#8b86a0}
+.tabs{display:flex;border:3px solid #000;background:#000;gap:3px}
+.tools{display:flex;gap:8px}
 
-/* bevel controls */
-.bv{background:var(--stone);color:var(--ink);border:3px solid;border-color:#fff #555 #555 #fff;box-shadow:0 0 0 2px #14161a;font:700 14px var(--f1);padding:9px 14px;cursor:pointer;text-decoration:none;text-align:center;transition:transform .08s}
-.bv:hover{filter:brightness(1.07)}
-.bv:active,.bv[aria-pressed=true],.bv.busy{border-color:#555 #fff #fff #555;background:#a9a9a9;transform:translateY(2px)}
-.bv.go{background:var(--em);color:#04210d;border-color:#9af5bb #137236 #137236 #9af5bb}
-.bv.go:active,.bv.go.busy{background:#1f9a4c;border-color:#137236 #9af5bb #9af5bb #137236}
+/* tombol gaya Minecraft */
+.bv{background:#6b6b6b;color:#fff;border:0;box-shadow:inset 3px 3px 0 #a6a6a6,inset -3px -3px 0 #3d3d3d,0 0 0 3px #000;font:700 14px var(--f1);padding:9px 14px;margin:3px;cursor:pointer;text-decoration:none;text-align:center;text-shadow:2px 2px 0 #2a2a2a;transition:transform .08s}
+.bv:hover{background:#7d86c4;color:#ffffa0}
+.bv:active,.bv[aria-pressed=true],.bv.busy{background:#4a4a4a;box-shadow:inset 3px 3px 0 #2a2a2a,inset -3px -3px 0 #747474,0 0 0 3px #000;transform:translateY(1px)}
+.tabs .bv{margin:0;box-shadow:inset 2px 2px 0 #a6a6a6,inset -2px -2px 0 #3d3d3d}
+.tabs .bv[aria-pressed=true]{background:var(--ac);color:#10101a;text-shadow:none;box-shadow:inset 2px 2px 0 #ffffff88,inset -2px -2px 0 #00000055}
+.bv.go,.bv.em{background:var(--em);color:#04210d;text-shadow:none;box-shadow:inset 3px 3px 0 #9af5bb,inset -3px -3px 0 #137236,0 0 0 3px #000}
+.bv.go:hover,.bv.em:hover{background:#3fd673;color:#04210d}
+.bv.go:active,.bv.go.busy,.bv.em:active{background:#1f9a4c;box-shadow:inset 3px 3px 0 #137236,inset -3px -3px 0 #6fe39a,0 0 0 3px #000}
 .bv.busy{pointer-events:none}
 
-/* grid */
-main{max-width:1040px;margin:auto;padding:22px 16px 56px}
-#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
-.card{background:var(--stone);color:var(--ink);border:4px solid;border-color:#fff #555 #555 #fff;box-shadow:0 0 0 2px #14161a;padding:12px;display:grid;grid-template-columns:64px 1fr;gap:6px 12px;align-content:start;animation:place .4s cubic-bezier(.3,1.7,.5,1) both;animation-delay:calc(var(--i)*45ms)}
-@keyframes place{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
-.slot{grid-row:span 2;width:64px;height:64px;background:var(--slot);border:3px solid;border-color:#373737 #fff #fff #373737;overflow:hidden}
-.slot img{width:100%;height:100%;object-fit:cover;display:block}
-h3{font:700 1.02rem/1.25 var(--f2);overflow-wrap:anywhere}
-.by{font-size:.86rem;color:var(--sub);align-self:start}
-.sum{grid-column:1/-1;font-size:.92rem;color:#383838;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.stat{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:2px 16px;font-size:.84rem;color:var(--sub)}
-.act{grid-column:1/-1;display:flex;gap:10px;margin-top:6px}
-.act .bv{flex:1}
-.src{font:700 12px/1 var(--f1);padding:3px 6px;background:#a9a9a9;border:2px solid #555;color:#2b2b2b}
-.src.gh{background:#2b2b2b;border-color:#14161a;color:#fff}
-.cats{max-width:1040px;margin:10px auto 0;display:flex;gap:8px;overflow-x:auto;padding:4px 4px 8px;scrollbar-width:none}
+/* kategori: hotbar */
+.cats{max-width:1040px;margin:10px auto 0;display:flex;gap:6px;overflow-x:auto;padding:6px 6px 10px;scrollbar-width:none}
 .cats::-webkit-scrollbar{display:none}
-.cats .bv{flex:none;white-space:nowrap}
-.more{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:16px;font-size:.9rem;color:#c3c8d2}
-.more .bv{padding:6px 10px;font-size:13px}
-.src.pick{background:#ffd84a;border-color:#7a5c00}
-.nav{background:#1a1c21;border-bottom:3px solid #14161a;padding:10px 16px}
-.nav-in{max-width:1040px;margin:auto;display:flex;gap:8px;overflow-x:auto;padding:4px;scrollbar-width:none}
-.nav .bv{flex:none}
-.tool{max-width:1040px;margin:auto;padding:22px 16px 56px;animation:fade .35s}
-.tool .box{background:var(--stone);color:var(--ink);border:4px solid;border-color:#fff #555 #555 #fff;box-shadow:0 0 0 2px #14161a;padding:16px;max-width:620px}
-.lb{display:block;margin:12px 0 4px;font-weight:700;font-size:.92rem}
-.lb input,.lb select{display:block;width:100%;margin-top:6px;background:#000;color:#fff;border:2px solid #a0a0a0;padding:10px;font:500 1rem var(--f2);border-radius:0}
-.skout{display:flex;gap:18px;flex-wrap:wrap;margin:14px 0}
-.skout canvas{image-rendering:pixelated;background:#8b8b8b;border:3px solid;border-color:#373737 #fff #fff #373737;display:block}
-#sc{width:192px;height:192px}#sp{width:96px;height:192px}
-.res{font:700 1.1rem var(--f1);margin:14px 0 8px}
-.srow{display:flex;gap:8px;align-items:center;padding:8px 0;border-top:2px solid #9a9a9a}
-.xyz{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.cats .eds,.cats .cl{display:flex;gap:8px;flex:none}
-.cats .eds{padding-right:12px;margin-right:4px;border-right:3px solid #14161a}
-.sk{height:196px;background:#34373f;animation:pulse .7s steps(4) infinite alternate}
-@keyframes pulse{to{background:#41454e}}
+.cats .bv{flex:none;white-space:nowrap;display:flex;align-items:center;gap:8px;margin:3px;padding:9px 14px 9px 10px;background:#8b8b8b;color:#1b1b1b;text-shadow:none;box-shadow:inset 3px 3px 0 #373737,inset -3px -3px 0 #fff,0 0 0 3px #000}
+.cats .bv:hover{background:#9c9cb4;color:#1b1b1b}
+.cats .bv[aria-pressed=true]{background:#c6c6c6;transform:none;box-shadow:inset 3px 3px 0 #373737,inset -3px -3px 0 #fff,0 0 0 3px #fff,0 0 0 6px #000}
+.ic{width:16px;height:16px;border:2px solid #1b1b1b;background:var(--k,#fff);box-shadow:inset -3px -3px 0 #0003,inset 3px 3px 0 #fff5}
+[data-c=addons] .ic{--k:#b388ff}[data-c=textures] .ic{--k:#4fd8ff}[data-c=maps] .ic{--k:#7ed957}[data-c=skins] .ic{--k:#ffb62e}[data-c=scripts] .ic{--k:#ff6b6b}[data-c=all] .ic{--k:#f2f0f8}
 
-#st{text-align:center;color:#c3c8d2;padding:28px 0}
+/* grid + kartu tooltip */
+main{max-width:1040px;margin:auto;padding:26px 16px 56px}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px}
+.card{position:relative;background:var(--tip);color:var(--txt);border:3px solid var(--edge);box-shadow:0 0 0 3px #000,inset 0 0 0 3px #1c0a3f;padding:14px;display:grid;grid-template-columns:64px 1fr;gap:6px 12px;align-content:start;animation:place .4s cubic-bezier(.3,1.7,.5,1) both;animation-delay:calc(var(--i)*40ms);transition:transform .15s,border-color .15s}
+.card:hover{transform:translateY(-4px);border-color:var(--ac)}
+@keyframes place{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+.slot{grid-row:span 2;width:64px;height:64px;background:#8b8b8b;border:3px solid;border-color:#373737 #fff #fff #373737;overflow:hidden}
+.slot img{width:100%;height:100%;object-fit:cover;display:block}
+h3{font:700 1.05rem/1.25 var(--f1);color:var(--ac);overflow-wrap:anywhere}
+.by{font-size:.86rem;color:var(--mut);align-self:start}
+.sum{grid-column:1/-1;font-size:.92rem;color:#d6d2e0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.stat{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;font-size:.84rem;color:var(--mut)}
+.act{grid-column:1/-1;display:flex;gap:10px;margin-top:8px}
+.act .bv{flex:1}
+.src{font:700 12px/1 var(--f1);padding:4px 6px;background:var(--gold);color:#2a1a00;border:2px solid #000}
+.src.gh{background:#2b2b2b;color:#fff}
+.sk{height:210px;background:#1c1626;border:3px solid #000;animation:pulse .7s steps(4) infinite alternate}
+@keyframes pulse{to{background:#272034}}
+
+#st{text-align:center;color:var(--mut);padding:28px 0}
 #st button{margin-top:12px}
 #end{height:1px}
-footer{max-width:1040px;margin:auto;padding:0 16px 36px;color:#9aa0ab;font-size:.88rem}
+footer{max-width:1040px;margin:auto;padding:0 16px 36px;color:#8b86a0;font-size:.88rem}
 footer p+p{margin-top:6px}
 .hide{display:none!important}
-.bv.em{background:var(--em);color:#04210d;border-color:#9af5bb #137236 #137236 #9af5bb}
-.bv.em:active{background:#1f9a4c;border-color:#137236 #9af5bb #9af5bb #137236}
-.tools{display:flex;gap:8px}
 .bar .bv{position:relative}
-.bn{position:absolute;top:-10px;right:-10px;min-width:20px;height:20px;padding:0 4px;background:#c0392b;color:#fff;border:2px solid #14161a;font:700 12px/16px var(--f1);animation:pop .4s cubic-bezier(.3,1.8,.5,1)}
+.bn{position:absolute;top:-10px;right:-10px;min-width:20px;height:20px;padding:0 4px;background:#c0392b;color:#fff;border:2px solid #000;font:700 12px/16px var(--f1);animation:pop .4s cubic-bezier(.3,1.8,.5,1)}
 @keyframes pop{from{transform:scale(0)}to{transform:none}}
-dialog{border:0;padding:0;background:none;max-width:560px;width:calc(100% - 24px);margin:auto auto 12px;color:var(--ink)}
+
+/* dialog + dock */
+dialog{border:0;padding:0;background:none;max-width:560px;width:calc(100% - 24px);margin:auto auto 12px;color:var(--txt)}
 dialog[open]{animation:sheet .3s cubic-bezier(.2,1.1,.4,1)}
 @keyframes sheet{from{transform:translateY(60px);opacity:0}to{transform:none;opacity:1}}
-dialog::backdrop{background:rgba(10,12,16,.7)}
-.panel{background:var(--stone);border:4px solid;border-color:#fff #555 #555 #fff;box-shadow:0 0 0 2px #14161a;padding:14px;max-height:80vh;overflow:auto}
+dialog::backdrop{background:rgba(5,4,10,.78)}
+.panel{background:var(--tip);border:3px solid var(--edge);box-shadow:0 0 0 3px #000,inset 0 0 0 3px #1c0a3f;padding:16px;max-height:80vh;overflow:auto}
 .ph{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px}
-h2{font:700 1.15rem var(--f1)}
-.note{font-size:.88rem;color:var(--sub);margin:8px 0}
-.row{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:2px solid #9a9a9a;flex-wrap:wrap}
+h2{font:700 1.15rem var(--f1);color:var(--gold)}
+.note{font-size:.88rem;color:var(--mut);margin:8px 0}
+.row{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:2px solid var(--line);flex-wrap:wrap}
 .grow{flex:1 1 150px;min-width:0}
 .rb{display:flex;gap:6px;flex-wrap:wrap}
 .row .bv{padding:7px 10px;font-size:13px}
 .slot.sm{width:44px;height:44px;flex:none}
-#dock{position:fixed;left:12px;right:12px;bottom:12px;max-width:560px;margin:auto;z-index:20;background:var(--stone);border:4px solid;border-color:#fff #555 #555 #fff;box-shadow:0 0 0 2px #14161a;padding:8px;display:flex;gap:8px;align-items:flex-start;animation:sheet .3s}
+#dock{position:fixed;left:12px;right:12px;bottom:12px;max-width:560px;margin:auto;z-index:20;background:var(--tip);border:3px solid var(--edge);box-shadow:0 0 0 3px #000;padding:8px;display:flex;gap:8px;align-items:flex-start;animation:sheet .3s}
 #dock #pl{flex:1;min-width:0}
 #dock iframe{width:100%;height:152px;border:0;display:block}
 body.docked{padding-bottom:190px}
-@media (max-width:599px){.bar{position:static}}
-
+@media (max-width:599px){.bar{position:static}.hero{height:clamp(300px,56vh,420px)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body>
+<body data-cat="addons">
 <section class="hero" id="hero">
   <canvas id="sky" aria-hidden="true"></canvas>
   <div class="hero-in">
     <div class="brand"><span class="cube"></span>Addon Hub</div>
     <h1 data-t="Addon Bedrock">Addon Bedrock</h1>
-    <p class="sub">Addon, skin dari gambar, seed, dan alat Bedrock lain dalam satu tempat.</p>
+    <p class="sub" id="subt">Cari addon Minecraft, lihat detailnya, lalu download file .mcaddon atau .mcpack.</p>
     <p class="meta"><span id="n">0</span> <span id="nl">addon tersedia</span></p>
   </div>
 </section>
 
-<nav class="nav" id="nav"><div class="nav-in">
-  <button class="bv" data-v="cat" aria-pressed="true">Katalog</button>
-  <button class="bv" data-v="skin" aria-pressed="false">Skin dari gambar</button>
-  <button class="bv" data-v="seed" aria-pressed="false">Seed</button>
-  <button class="bv" data-v="portal" aria-pressed="false">Koordinat Portal</button>
-</div></nav>
-<div id="v-cat">
 <div class="bar">
   <div class="bar-in">
     <label class="field"><input id="q" type="search" placeholder="Cari nama addon" autocomplete="off" aria-label="Cari addon"></label>
@@ -150,69 +136,21 @@ body.docked{padding-bottom:190px}
       <button class="bv" id="bell">Notifikasi<span id="bn" class="bn hide">0</span></button>
     </div>
   </div>
-  <div class="cats" id="cats" role="group" aria-label="Edisi dan kategori">
-    <span class="eds"><button class="bv" data-e="bedrock" aria-pressed="true">Bedrock</button><button class="bv" data-e="java" aria-pressed="false">Java</button></span>
-    <span class="cl" id="cl"></span>
+  <div class="cats" role="group" aria-label="Kategori">
+    <button class="bv" data-c="addons" aria-pressed="true"><i class="ic"></i>Addon</button>
+    <button class="bv" data-c="textures" aria-pressed="false"><i class="ic"></i>Texture &amp; Shader</button>
+    <button class="bv" data-c="maps" aria-pressed="false"><i class="ic"></i>Map</button>
+    <button class="bv" data-c="skins" aria-pressed="false"><i class="ic"></i>Skin</button>
+    <button class="bv" data-c="scripts" aria-pressed="false"><i class="ic"></i>Script</button>
+    <button class="bv" data-c="all" aria-pressed="false"><i class="ic"></i>Semua</button>
   </div>
 </div>
 
 <main>
-  <div class="more"><span>Cari juga di</span>
-    <a class="bv" id="m1" target="_blank" rel="noopener">MCPEDL</a>
-    <a class="bv" id="m2" target="_blank" rel="noopener">Planet Minecraft</a>
-    <a class="bv" id="m3" target="_blank" rel="noopener">Modrinth</a>
-  </div>
   <div id="grid"></div>
   <div id="st" role="status"></div>
   <div id="end"></div>
 </main>
-</div>
-
-<main class="tool hide" id="v-skin"><div class="box">
-  <h2>Skin dari gambar</h2>
-  <p class="note">Unggah gambar, hasilnya skin 64x64 siap pakai di Minecraft. Semua diproses di perangkat lu, gambar tidak diunggah ke mana pun.</p>
-  <label class="lb">Gambar<input type="file" id="sf" accept="image/*"></label>
-  <label class="lb">Mode<select id="sm">
-    <option value="body">Gambar jadi seluruh badan (tampak depan)</option>
-    <option value="skin">Gambar sudah berupa skin (rapikan jadi 64x64)</option>
-  </select></label>
-  <div class="skout">
-    <div><p class="note">Skin 64x64</p><canvas id="sc" width="64" height="64"></canvas></div>
-    <div><p class="note">Tampak depan</p><canvas id="sp" width="16" height="32"></canvas></div>
-  </div>
-  <div class="act"><button class="bv em" id="sd">Download skin.png</button></div>
-  <p class="note" id="smsg">Pilih gambar dulu. Gambar tegak (tinggi lebih besar dari lebar) hasilnya paling pas.</p>
-  <p class="note">Cara pakai di Bedrock: Profil, Ubah Karakter, Skin Kustom, lalu pilih file skin.png.</p>
-</div></main>
-
-<main class="tool hide" id="v-seed"><div class="box">
-  <h2>Seed dunia</h2>
-  <p class="note">Simpan seed dunia lu, lalu lihat desa, biome, dan struktur lain di peta seed Chunkbase atau MCseedmap. Seed disalin otomatis saat peta dibuka, tinggal ditempel.</p>
-  <label class="lb">Seed<input type="text" id="sdv" placeholder="contoh: 123456789" maxlength="40"></label>
-  <label class="lb">Nama (opsional)<input type="text" id="sdn" placeholder="Dunia survival" maxlength="40"></label>
-  <label class="lb">Edisi<select id="sde"><option value="Bedrock">Bedrock</option><option value="Java">Java</option></select></label>
-  <p class="note">Seed Bedrock dan Java menghasilkan dunia yang berbeda, jadi pilih edisi yang sama di peta.</p>
-  <div class="act"><button class="bv" id="sdr">Seed acak</button><button class="bv em" id="sds">Simpan</button></div>
-  <div class="act"><button class="bv" id="sdc">Buka Chunkbase</button><button class="bv" id="sdm">Buka MCseedmap</button></div>
-  <div id="sdl"></div>
-</div></main>
-
-<main class="tool hide" id="v-portal"><div class="box">
-  <h2>Koordinat portal Nether</h2>
-  <p class="note">Hitung titik portal supaya portal Nether nyambung ke tempat yang pas.</p>
-  <label class="lb">Arah<select id="pd">
-    <option value="n">Overworld ke Nether (dibagi 8)</option>
-    <option value="o">Nether ke Overworld (dikali 8)</option>
-  </select></label>
-  <div class="xyz">
-    <label class="lb">X<input type="number" id="px" placeholder="0"></label>
-    <label class="lb">Y<input type="number" id="py" placeholder="64"></label>
-    <label class="lb">Z<input type="number" id="pz" placeholder="0"></label>
-  </div>
-  <p class="res" id="pr">Isi koordinat di atas.</p>
-  <div class="act"><button class="bv" id="pc">Salin hasil</button></div>
-  <p class="note">Y tidak berubah. Portal yang dibuat bisa bergeser beberapa blok dari titik hitungan, tergantung ruang yang tersedia.</p>
-</div></main>
 
 <dialog id="dn"><div class="panel">
   <div class="ph"><h2>Notifikasi update</h2><form method="dialog"><button class="bv">Tutup</button></form></div>
@@ -226,8 +164,8 @@ body.docked{padding-bottom:190px}
 <div id="dock" class="hide"><div id="pl"></div><button class="bv" id="dx">Tutup</button></div>
 
 <footer>
-  <p>Cara pasang: buka file .mcaddon atau .mcpack yang sudah diunduh, Minecraft akan mengimpornya otomatis.</p>
-  <p>Data dari CurseForge. Setiap addon milik author masing-masing.</p>
+  <p id="how">Cara pasang: buka file .mcaddon atau .mcpack yang sudah diunduh, Minecraft akan mengimpornya otomatis.</p>
+  <p>Data dari CurseForge dan GitHub. Setiap konten milik author masing-masing.</p>
 </footer>
 
 <script src="music.js"></script>
@@ -245,6 +183,17 @@ function setTitle(title) {
   h1.innerHTML = [...title].map((c, i) => `<span class="l" aria-hidden="true" style="--d:${i}">${c === ' ' ? '&nbsp;' : c}</span>`).join('');
 }
 setTitle(h1.dataset.t);
+
+/* ---------- teks per kategori ---------- */
+const CFG = {
+  addons:   {h: 'Addon Bedrock',    sub: 'Cari addon Minecraft, lihat detailnya, lalu download file .mcaddon atau .mcpack.', ph: 'Cari nama addon', unit: 'addon', dl: 'Download Addon', how: 'Cara pasang: buka file .mcaddon atau .mcpack yang sudah diunduh, Minecraft akan mengimpornya otomatis.'},
+  textures: {h: 'Texture & Shader', sub: 'Ubah tampilan dunia Minecraft dengan texture pack dan shader, lalu download file .mcpack.', ph: 'Cari texture pack atau shader', unit: 'pack', dl: 'Download Pack', how: 'Cara pasang: buka file .mcpack yang sudah diunduh, lalu aktifkan di Pengaturan > Global Resources. Shader butuh perangkat yang mendukung.'},
+  maps:     {h: 'Map Bedrock',      sub: 'Jelajahi map buatan komunitas, lalu download file .mcworld.', ph: 'Cari nama map', unit: 'map', dl: 'Download Map', how: 'Cara pasang: buka file .mcworld yang sudah diunduh, map akan masuk ke daftar dunia kamu.'},
+  skins:    {h: 'Skin Minecraft',   sub: 'Pilih skin baru untuk karaktermu, lalu download file .mcpack.', ph: 'Cari nama skin', unit: 'skin', dl: 'Download Skin', how: 'Cara pasang: buka file .mcpack yang sudah diunduh, lalu pilih skin di menu karakter (Character Creator).'},
+  scripts:  {h: 'Script Bedrock',   sub: 'Temukan script untuk menambah fitur gameplay, lalu download filenya.', ph: 'Cari nama script', unit: 'script', dl: 'Download Script', how: 'Cara pasang: baca syarat dan langkahnya di halaman Detail, karena tiap script bisa berbeda.'},
+  all:      {h: 'Semua Konten',     sub: 'Addon, map, skin, texture pack, dan script dalam satu katalog.', ph: 'Cari nama konten', unit: 'item', dl: 'Download', how: 'Cara pasang: buka file yang sudah diunduh (.mcaddon, .mcpack, atau .mcworld), Minecraft akan mengimpornya otomatis.'}
+};
+const C = () => CFG[cat] || CFG.addons;
 
 /* ---------- langit & medan piksel ---------- */
 const hero = $('#hero'), cv = $('#sky'), cx = cv.getContext('2d');
@@ -312,27 +261,17 @@ if (!RM) new IntersectionObserver(([e]) => { const on = e.isIntersecting; if (on
 
 /* ---------- katalog ---------- */
 const grid = $('#grid'), st = $('#st'), nEl = $('#n'), nl = $('#nl');
-let manual = [];
-const manualP = fetch('/addons.json').then(r => r.ok ? r.json() : []).then(j => { manual = Array.isArray(j) ? j : []; }).catch(() => {});
-const MR = {mods: 'mods', modpacks: 'modpacks', resourcepacks: 'resourcepacks', shaders: 'shaders', datapacks: 'datapacks', plugins: 'plugins'};
-function updMore() {
-  const q = encodeURIComponent($('#q').value.trim()), b = ed === 'bedrock';
-  const mr = 'https://modrinth.com/discover/' + (MR[cat] || 'mods') + (q ? '?q=' + q : '');
-  const pm = q ? `https://www.google.com/search?q=site%3Aplanetminecraft.com+${q}+minecraft+${b ? 'bedrock' : 'java'}` : 'https://www.planetminecraft.com/';
-  const L = b ? [['MCPEDL', q ? `https://mcpedl.com/?s=${q}` : 'https://mcpedl.com/'], ['Planet Minecraft', pm], ['Modrinth', mr]] : [['Modrinth', mr], ['Planet Minecraft', pm], null];
-  L.forEach((v, i) => { const a = $('#m' + (i + 1)); a.classList.toggle('hide', !v); if (v) { a.textContent = v[0]; a.href = v[1]; } });
+let busy = false, done = false, tok = 0, sort = '2', cat = 'addons', shown = 0;
+function applyCat() {
+  const c = C();
+  document.body.dataset.cat = cat;
+  setTitle(c.h);
+  $('#subt').textContent = c.sub;
+  $('#q').placeholder = c.ph;
+  $('#q').setAttribute('aria-label', c.ph);
+  $('#how').textContent = c.how;
 }
-let busy = false, done = false, tok = 0, sort = '2', cat = 'addons', ed = 'bedrock', shown = 0;
 const cf = {name: 'curse', idx: 0, total: 0, done: false}, gh = {name: 'github', idx: 0, total: 0, done: false};
-
-const ED = {
-  bedrock: {title: 'Addon Bedrock', cats: [['addons', 'Addon'], ['textures', 'Texture Pack dan Shader'], ['maps', 'Map'], ['skins', 'Skin'], ['scripts', 'Script'], ['all', 'Semua']]},
-  java: {title: 'Mod Java', cats: [['mods', 'Mod'], ['modpacks', 'Modpack'], ['resourcepacks', 'Resource Pack'], ['shaders', 'Shader'], ['datapacks', 'Data Pack'], ['worlds', 'Map'], ['plugins', 'Plugin'], ['all', 'Semua']]}
-};
-function renderCats() {
-  $('#cl').innerHTML = ED[ed].cats.map(([k, l]) => `<button class="bv" data-c="${k}" aria-pressed="${k === cat}">${l}</button>`).join('');
-}
-renderCats(); updMore();
 
 function countTo(n) {
   if (RM) { nEl.textContent = n.toLocaleString('id-ID'); shown = n; return; }
@@ -347,23 +286,23 @@ function countTo(n) {
 const dlHref = id => String(id).startsWith('gh:') ? '/api/gh-download?repo=' + encodeURIComponent(String(id).slice(3)) : '/api/download?id=' + id;
 
 function card(m, i) {
-  const g = m.src === 'github', mn = m.src === 'manual';
+  const g = m.src === 'github';
   const d = m.updated ? new Date(m.updated).toLocaleDateString('id-ID', {day:'numeric', month:'short', year:'numeric'}) : '';
   const img = https(m.logo) ? `<img src="${esc(m.logo)}" alt="" loading="lazy" onerror="this.remove()">` : '';
-  const site = https(m.url) ? `<a class="bv" href="${esc(m.url)}" target="_blank" rel="noopener">Detail</a>` : '';
+  const site = https(m.url) ? `<a class="bv" href="${esc(m.url)}" target="_blank" rel="noopener">Lihat Detail</a>` : '';
   return `<article class="card" style="--i:${i}">
     <div class="slot">${img}</div>
     <div><h3>${esc(m.name)}</h3><p class="by">oleh ${esc(m.author || 'tanpa nama')}</p></div>
     <p class="sum">${esc(m.summary)}</p>
-    <div class="stat"><span class="src${mn ? ' pick' : g ? ' gh' : ''}">${mn ? 'Pilihan' : g ? 'GitHub' : 'CurseForge'}</span>${mn ? '' : `<span>${g ? fmt(m.stars) + ' bintang' : fmt(m.downloads) + ' unduhan'}</span>`}${d ? `<span>Diperbarui ${d}</span>` : ''}</div>
-    <div class="act">${mn ? (https(m.download) ? `<a class="bv go" href="${esc(m.download)}" target="_blank" rel="noopener">Download</a>` : '') : `<a class="bv go" href="${dlHref(m.id)}" data-id="${esc(m.id)}" data-n="${esc(m.name)}" data-l="${esc(https(m.logo))}">Download</a>`}${site}</div>
+    <div class="stat"><span class="src${g ? ' gh' : ''}">${g ? 'GitHub' : 'CurseForge'}</span><span>${g ? fmt(m.stars) + ' bintang' : fmt(m.downloads) + ' unduhan'}</span>${d ? `<span>Diperbarui ${d}</span>` : ''}</div>
+    <div class="act"><a class="bv go" href="${dlHref(m.id)}" data-id="${esc(m.id)}" data-n="${esc(m.name)}" data-l="${esc(https(m.logo))}" data-d="${esc(C().dl)}">${esc(C().dl)}</a>${site}</div>
   </article>`;
 }
 
 async function pull(url, s) {
   if (s.done) return [];
   try {
-    const r = await fetch(url + '?' + new URLSearchParams({q: $('#q').value.trim(), sort, ed, cat, index: s.idx}));
+    const r = await fetch(url + '?' + new URLSearchParams({q: $('#q').value.trim(), sort, cat, index: s.idx}));
     const j = await r.json().catch(() => ({}));
     if (!r.ok) throw new Error(j.error || 'kode ' + r.status);
     s.total = j.total || 0; s.idx += j.items.length;
@@ -376,26 +315,24 @@ async function load(reset) {
   if (reset) {
     tok++; busy = false; done = false; shown = 0;
     [cf, gh].forEach(s => { s.idx = 0; s.total = 0; s.done = false; s.err = ''; });
-    gh.done = ed !== 'bedrock' || !(cat === 'addons' || cat === 'all');
+    gh.done = !(cat === 'addons' || cat === 'all');
     grid.innerHTML = '<div class="sk"></div>'.repeat(6); st.textContent = '';
   }
   if (busy || done) return;
   busy = true; const my = tok, first = reset;
-  if (!reset) st.textContent = 'Memuat addon...';
-  const [a, b] = await Promise.all([pull('/api/search', cf), pull('/api/github', gh), manualP]).then(r => [r[0], r[1]]);
+  if (!reset) st.textContent = 'Memuat ' + C().unit + '...';
+  const [a, b] = await Promise.all([pull('/api/search', cf), pull('/api/github', gh)]);
   if (my !== tok) return;
-  const q0 = $('#q').value.trim().toLowerCase();
-  const mm = first ? manual.filter(x => (x.ed || 'bedrock') === ed && (cat === 'all' || (x.cat || 'addons') === cat) && (!q0 || (x.name + ' ' + (x.summary || '') + ' ' + (x.author || '')).toLowerCase().includes(q0))).map(x => ({...x, src: 'manual'})) : [];
   grid.querySelectorAll('.sk').forEach(e => e.remove());
-  const items = [...mm];
+  const items = [];
   for (let i = 0; i < Math.max(a.length, b.length); i++) { if (a[i]) items.push(a[i]); if (b[i]) items.push(b[i]); }
   grid.insertAdjacentHTML('beforeend', items.map(card).join(''));
   done = cf.done && gh.done;
   const q = $('#q').value.trim(), errs = [cf.err && 'CurseForge: ' + cf.err, gh.err && 'GitHub: ' + gh.err].filter(Boolean);
   st.textContent = '';
-  if (first) { countTo(cf.total + gh.total + mm.length); nl.textContent = q ? 'hasil' : cat === 'addons' ? 'addon tersedia' : 'item tersedia'; }
+  if (first) { countTo(cf.total + gh.total); nl.textContent = q ? 'hasil' : C().unit + ' tersedia'; }
   if (!grid.children.length) {
-    st.innerHTML = errs.length ? `Gagal memuat addon. ${esc(errs.join('. '))}.<br>Cek pengaturan di Vercel, lalu coba lagi.<br><button class="bv" id="retry">Coba lagi</button>` : `Tidak ada hasil untuk "${esc(q)}". Coba kata kunci lain, atau cari lewat tombol MCPEDL di atas.`;
+    st.innerHTML = errs.length ? `Gagal memuat ${C().unit}. ${esc(errs.join('. '))}.<br>Cek pengaturan di Vercel, lalu coba lagi.<br><button class="bv" id="retry">Coba lagi</button>` : `Tidak ada ${C().unit} untuk "${esc(q)}". Coba kata kunci lain.`;
     const rt = $('#retry'); if (rt) rt.onclick = () => load(true);
   } else if (errs.length) st.textContent = 'Sebagian sumber gagal. ' + errs.join('. ');
   busy = false;
@@ -403,29 +340,20 @@ async function load(reset) {
 }
 
 let timer;
-$('#q').addEventListener('input', () => { updMore(); clearTimeout(timer); timer = setTimeout(() => load(true), 400); });
+$('#q').addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(() => load(true), 400); });
 document.querySelectorAll('.tabs .bv').forEach(b => b.addEventListener('click', () => {
   document.querySelectorAll('.tabs .bv').forEach(x => x.setAttribute('aria-pressed', x === b));
   sort = b.dataset.s; load(true);
 }));
-$('#cats').addEventListener('click', e => {
-  const b = e.target.closest('.bv'); if (!b) return;
-  if (b.dataset.e) {
-    if (b.dataset.e === ed) return;
-    ed = b.dataset.e; cat = ED[ed].cats[0][0];
-    document.querySelectorAll('#cats [data-e]').forEach(x => x.setAttribute('aria-pressed', x === b));
-    renderCats(); setTitle(ED[ed].title);
-  } else if (b.dataset.c) {
-    cat = b.dataset.c;
-    document.querySelectorAll('#cl .bv').forEach(x => x.setAttribute('aria-pressed', x === b));
-  } else return;
-  updMore(); load(true);
-});
+document.querySelectorAll('.cats .bv').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.cats .bv').forEach(x => x.setAttribute('aria-pressed', x === b));
+  cat = b.dataset.c; applyCat(); load(true);
+}));
 document.addEventListener('click', e => {
   const b = e.target.closest('.go'); if (!b) return;
   track(b.dataset);
   b.classList.add('busy'); b.textContent = 'Mengunduh';
-  setTimeout(() => { b.classList.remove('busy'); b.textContent = 'Download'; }, 3000);
+  setTimeout(() => { b.classList.remove('busy'); b.textContent = b.dataset.d || 'Download'; }, 3000);
 });
 new IntersectionObserver(([e]) => { if (e.isIntersecting) load(false); }, {rootMargin: '400px'}).observe($('#end'));
 /* ---------- pantau update addon ---------- */
@@ -481,12 +409,12 @@ async function regSW() {
 function renderN() {
   const p = 'Notification' in window ? Notification.permission : 'x', ids = pend(); let h = '';
   if (p === 'default') h += '<button class="bv em" id="ask">Aktifkan notifikasi</button>';
-  else if (p === 'granted') h += '<p class="note">Notifikasi aktif. Kamu dapat pemberitahuan saat addon yang sudah di-download punya versi baru.</p>';
+  else if (p === 'granted') h += '<p class="note">Notifikasi aktif. Kamu dapat pemberitahuan saat konten yang sudah di-download punya versi baru.</p>';
   else if (p === 'denied') h += '<p class="note">Notifikasi diblokir. Aktifkan lewat pengaturan situs di browser.</p>';
   else h += '<p class="note">Browser ini belum mendukung notifikasi.</p>';
-  h += `<p class="note">Addon yang dipantau: ${Object.keys(dl).length}</p>`;
+  h += `<p class="note">Konten yang dipantau: ${Object.keys(dl).length}</p>`;
   h += ids.length ? ids.map(id => { const e = dl[id]; return `<div class="row"><div class="slot sm">${https(e.l) ? `<img src="${esc(e.l)}" alt="">` : ''}</div><div class="grow"><b>${esc(e.n)}</b><p class="by">Update: ${esc(e.u.f)}</p></div><a class="bv go" href="${dlHref(id)}" data-id="${esc(id)}" data-n="${esc(e.n)}" data-l="${esc(e.l || '')}">Download</a></div>`; }).join('')
-    : '<p class="note">Belum ada update. Setiap addon yang kamu download dicek otomatis.</p>';
+    : '<p class="note">Belum ada update. Setiap konten yang kamu download dicek otomatis.</p>';
   $('#nbody').innerHTML = h;
   const ask = $('#ask'); if (ask) ask.onclick = async () => { await Notification.requestPermission(); await regSW(); renderN(); };
 }
@@ -507,105 +435,6 @@ mlist.addEventListener('click', e => {
 $('#dx').onclick = () => { $('#pl').innerHTML = ''; dock.classList.add('hide'); document.body.classList.remove('docked'); };
 $('#mus').onclick = () => $('#dm').showModal();
 document.querySelectorAll('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d) d.close(); }));
-
-/* ---------- navigasi alat ---------- */
-document.querySelectorAll('.nav .bv').forEach(b => b.addEventListener('click', () => {
-  document.querySelectorAll('.nav .bv').forEach(x => x.setAttribute('aria-pressed', x === b));
-  ['cat', 'skin', 'seed', 'portal'].forEach(k => $('#v-' + k).classList.toggle('hide', k !== b.dataset.v));
-  scrollTo({top: $('#nav').offsetTop, behavior: RM ? 'auto' : 'smooth'});
-}));
-
-/* ---------- skin dari gambar ---------- */
-const sc = $('#sc'), sx = sc.getContext('2d'), sp = $('#sp'), spx = sp.getContext('2d'), smsg = $('#smsg');
-let simg = null;
-function skinFromBody(img) {
-  const t = document.createElement('canvas'); t.width = 16; t.height = 32;
-  const c = t.getContext('2d'), r = Math.max(16 / img.width, 32 / img.height), w = img.width * r, h = img.height * r;
-  c.imageSmoothingQuality = 'high'; c.drawImage(img, (16 - w) / 2, (32 - h) / 2, w, h);
-  const d = c.getImageData(0, 0, 16, 32).data;
-  // [x,y,w,h di gambar 16x32, x,y muka depan di skin, x,y,w,h area bagian di skin]
-  const P = [[4,0,8,8,8,8,0,0,32,16],[4,8,8,12,20,20,16,16,24,16],[0,8,4,12,44,20,40,16,16,16],[12,8,4,12,36,52,32,48,16,16],[4,20,4,12,4,20,0,16,16,16],[8,20,4,12,20,52,16,48,16,16]];
-  sx.imageSmoothingEnabled = false;
-  for (const [a, b, w2, h2, fx, fy, rx, ry, rw, rh] of P) {
-    let R = 0, G = 0, B = 0, A = 0;
-    for (let y = 0; y < h2; y++) for (let x = 0; x < w2; x++) { const i = ((b + y) * 16 + a + x) * 4, al = d[i + 3]; R += d[i] * al; G += d[i + 1] * al; B += d[i + 2] * al; A += al; }
-    sx.fillStyle = A ? `rgb(${Math.round(R / A)},${Math.round(G / A)},${Math.round(B / A)})` : 'rgb(120,120,120)';
-    sx.fillRect(rx, ry, rw, rh);
-    sx.drawImage(t, a, b, w2, h2, fx, fy, w2, h2);
-  }
-  smsg.textContent = 'Gambar dipetakan ke tampak depan badan. Sisi dan punggung diisi warna rata-rata tiap bagian.';
-}
-function skinFromFile(img) {
-  const ratio = img.height / img.width;
-  if (Math.abs(ratio - 1) > .01 && Math.abs(ratio - .5) > .01) { smsg.textContent = 'Ukuran skin harus 64x64 atau 64x32. Coba mode "Gambar jadi seluruh badan".'; return; }
-  sx.imageSmoothingEnabled = false;
-  sx.drawImage(img, 0, 0, 64, Math.round(64 * ratio));
-  if (ratio < .75) { // skin lama 64x32: salin lengan dan kaki kiri dengan cermin
-    const F = (a, b, w, h, c, e) => { sx.save(); sx.translate(c + w, e); sx.scale(-1, 1); sx.drawImage(sc, a, b, w, h, 0, 0, w, h); sx.restore(); };
-    const mir = (ox, oy, nx, ny, w, h, d) => { F(ox + d, oy, w, d, nx + d, ny); F(ox + d + w, oy, w, d, nx + d + w, ny); F(ox, oy + d, d, h, nx + d + w, ny + d); F(ox + d + w, oy + d, d, h, nx, ny + d); F(ox + d, oy + d, w, h, nx + d, ny + d); F(ox + 2 * d + w, oy + d, w, h, nx + 2 * d + w, ny + d); };
-    mir(0, 16, 16, 48, 4, 12, 4); mir(40, 16, 32, 48, 4, 12, 4);
-  }
-  smsg.textContent = 'Skin dirapikan jadi 64x64.';
-}
-function drawFront() {
-  spx.clearRect(0, 0, 16, 32);
-  const D = (a, b, w, h, x, y) => spx.drawImage(sc, a, b, w, h, x, y, w, h);
-  D(8,8,8,8,4,0); D(20,20,8,12,4,8); D(44,20,4,12,0,8); D(36,52,4,12,12,8); D(4,20,4,12,4,20); D(20,52,4,12,8,20);
-}
-function renderSkin() {
-  if (!simg) return;
-  sx.clearRect(0, 0, 64, 64);
-  ($('#sm').value === 'body' ? skinFromBody : skinFromFile)(simg);
-  drawFront();
-}
-$('#sf').addEventListener('change', e => {
-  const f = e.target.files[0]; if (!f) return;
-  const url = URL.createObjectURL(f), im = new Image();
-  im.onload = () => { simg = im; renderSkin(); URL.revokeObjectURL(url); };
-  im.onerror = () => { smsg.textContent = 'File ini tidak bisa dibaca sebagai gambar.'; };
-  im.src = url;
-});
-$('#sm').addEventListener('change', renderSkin);
-$('#sd').addEventListener('click', () => {
-  if (!simg) { smsg.textContent = 'Pilih gambar dulu.'; return; }
-  sc.toBlob(b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'skin.png'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); });
-});
-
-/* ---------- seed ---------- */
-const SK = 'ah:seeds'; let seeds = [];
-try { seeds = JSON.parse(localStorage.getItem(SK) || '[]'); } catch (e) {}
-const saveSeeds = () => { try { localStorage.setItem(SK, JSON.stringify(seeds)); } catch (e) {} renderSeeds(); };
-function openSeed(url, v) {
-  if (v && navigator.clipboard) navigator.clipboard.writeText(String(v)).catch(() => {});
-  window.open(url, '_blank', 'noopener');
-}
-const CB = 'https://www.chunkbase.com/apps/seed-map', MS = 'https://mcseedmap.net/';
-function renderSeeds() {
-  $('#sdl').innerHTML = seeds.length ? seeds.map((s, i) => `<div class="srow"><div class="grow"><b>${esc(s.n || 'Tanpa nama')}</b><p class="by">${esc(s.e)}, seed ${esc(s.v)}</p></div><button class="bv em" data-o="${i}">Buka</button><button class="bv" data-x="${i}">Hapus</button></div>`).join('') : '<p class="note">Belum ada seed tersimpan.</p>';
-}
-$('#sdr').onclick = () => { $('#sdv').value = String(Math.floor(Math.random() * 4294967296) - 2147483648); };
-$('#sds').onclick = () => {
-  const v = $('#sdv').value.trim(); if (!v) return;
-  seeds.unshift({v, n: $('#sdn').value.trim(), e: $('#sde').value}); seeds = seeds.slice(0, 30); saveSeeds();
-};
-$('#sdc').onclick = () => openSeed(CB, $('#sdv').value.trim());
-$('#sdm').onclick = () => openSeed(MS, $('#sdv').value.trim());
-$('#sdl').addEventListener('click', e => {
-  const o = e.target.closest('[data-o]'), x = e.target.closest('[data-x]');
-  if (o) openSeed(CB, seeds[o.dataset.o].v);
-  if (x) { seeds.splice(x.dataset.x, 1); saveSeeds(); }
-});
-renderSeeds();
-
-/* ---------- koordinat portal ---------- */
-function calcPortal() {
-  const v = ['#px', '#py', '#pz'].map(i => $(i).value), n = $('#pd').value === 'n';
-  if (v[0] === '' || v[2] === '') { $('#pr').textContent = 'Isi koordinat di atas.'; return; }
-  const f = z => n ? Math.floor(z / 8) : z * 8;
-  $('#pr').textContent = `${n ? 'Nether' : 'Overworld'}: ${f(+v[0])} ${v[1] === '' ? '~' : +v[1]} ${f(+v[2])}`;
-}
-['#px', '#py', '#pz', '#pd'].forEach(i => $(i).addEventListener('input', calcPortal));
-$('#pc').onclick = () => { const t = $('#pr').textContent.split(': ')[1]; if (t && navigator.clipboard) navigator.clipboard.writeText(t).catch(() => {}); };
 
 load(true);
 </script>

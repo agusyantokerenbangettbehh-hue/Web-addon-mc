@@ -26,31 +26,6 @@ Key cuma ada di server (folder `api/`), gak pernah dikirim ke browser.
 ## Kategori
 Chip kategori di bawah kolom cari: Addon, Texture Pack dan Shader, Map, Skin, Script, Semua. Sumber GitHub hanya aktif di Addon dan Semua.
 
-## Daftar manual (addons.json)
-Isi `addons.json` dengan addon pilihan sendiri. Tampil paling atas dengan label "Pilihan", ikut kena pencarian dan kategori.
-Contoh isi:
-```json
-[
-  {
-    "name": "Offhand Torch",
-    "summary": "Torch di offhand memancarkan cahaya.",
-    "author": "namamu",
-    "logo": "https://alamat-gambar.png",
-    "download": "https://alamat-file.mcaddon",
-    "url": "https://halaman-detail",
-    "cat": "addons"
-  }
-]
-```
-`cat` boleh: addons, textures, maps, skins, scripts. Semua link harus diawali https://.
-
-## Cari juga di
-Tombol MCPEDL, Planet Minecraft, dan Modrinth di atas daftar membuka pencarian situs itu dengan kata yang sama.
-
-## Alat (menu atas)
-- **Skin dari gambar**: gambar jadi skin 64x64 (tampak depan), atau rapikan skin 64x32 lama jadi 64x64. Diproses di browser.
-- **Seed**: simpan seed, buka Chunkbase/MCseedmap (seed otomatis disalin).
-- **Koordinat Portal**: konversi Overworld dan Nether.
-
-## Edisi Java
-Tombol Bedrock/Java di baris kategori. Java memakai game CurseForge 432 (env `CF_JAVA_GAME_ID` kalau mau ganti) dengan kategori Mod, Modpack, Resource Pack, Shader, Data Pack, Map, Plugin. Sumber GitHub dan addons.json hanya untuk Bedrock (di addons.json boleh tambah `"ed": "java"` biar tampil di Java).
+## Desain dan teks per kategori
+- Tema Minecraft dipertahankan: kartu bergaya tooltip item, kategori bergaya hotbar, tombol gaya Minecraft, langit piksel di hero.
+- Judul, deskripsi, placeholder pencarian, label tombol Download (Download Addon / Pack / Map / Skin / Script), jumlah, dan cara pasang berubah otomatis sesuai kategori. Edit teksnya di objek `CFG` di dalam `index.html`.
