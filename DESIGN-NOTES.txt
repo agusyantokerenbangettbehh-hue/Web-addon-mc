@@ -1,0 +1,3 @@
+Addon Hub — Monochrome Liquid Glass
+
+Visual refresh only: existing CurseForge/GitHub search, filters, pagination, downloads, update notifications, music player, service worker, and API routes are retained.
