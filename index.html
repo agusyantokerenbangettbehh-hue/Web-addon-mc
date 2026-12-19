@@ -3,793 +3,1972 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Addon Hub: addon, map, skin, dan texture Minecraft Bedrock</title>
-<meta name="description" content="Cari dan download addon, map, skin, texture pack, shader, dan script Minecraft Bedrock (.mcaddon, .mcpack, .mcworld).">
+<title>Addmod: Addon, Mod, Map, Texture Minecraft Bedrock &amp; Java</title>
+<meta name="description" content="Cari dan unduh addon, mod, map, skin, texture pack, shader, dan datapack untuk Minecraft Bedrock dan Java dari CurseForge dan GitHub.">
 <link rel="manifest" href="/manifest.webmanifest">
-<meta name="theme-color" content="#0e0b14">
+<meta name="theme-color" content="#141a24" id="meta-theme">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Pixelify+Sans:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0e0b14;--bg2:#17111f;--tip:#100010;--edge:#2d0a63;--line:#2d2440;--stone:#8a8a8a;--em:#2fbf63;--gold:#ffaa00;--txt:#e9e6f2;--mut:#b9b3c9;--ac:#b388ff;--f1:'Pixelify Sans','Courier New',monospace;--f2:'Hanken Grotesk',system-ui,sans-serif}
-body[data-cat=addons]{--ac:#b388ff}body[data-cat=textures]{--ac:#4fd8ff}body[data-cat=maps]{--ac:#7ed957}body[data-cat=skins]{--ac:#ffb62e}body[data-cat=scripts]{--ac:#ff6b6b}body[data-cat=all]{--ac:#f2f0f8}
-*{box-sizing:border-box;margin:0}
-body{background:var(--bg) 0 0/32px 32px;background-image:conic-gradient(#120e19 25%,transparent 0 50%,#120e19 0 75%,transparent 0);color:var(--txt);font:16px/1.5 var(--f2);transition:--ac .3s}
-:focus-visible{outline:3px solid #ffd84a;outline-offset:2px}
-
-/* hero: jendela langit piksel */
-.hero{position:relative;height:clamp(320px,52vh,480px);overflow:hidden;background:#4a90d9;border-bottom:6px solid #14161a}
-#sky{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
-.hero-in{position:relative;max-width:1040px;margin:auto;padding:20px 16px;height:100%;display:flex;flex-direction:column}
-.brand{display:flex;align-items:center;gap:10px;font:700 20px var(--f1);color:#fff;text-shadow:2px 2px 0 #3a3a3a}
-.cube{width:22px;height:22px;border:2px solid #2b2b2b;background:linear-gradient(#5da130 0 38%,#8a5a3c 38%)}
-h1{margin-top:auto;font:700 clamp(2.2rem,9.5vw,4.8rem)/1 var(--f1);color:#fff;text-shadow:.06em .06em 0 #3a3a3a}
-h1 .l{display:inline-block;animation:drop .75s cubic-bezier(.3,1.5,.5,1) both;animation-delay:calc(var(--d)*45ms + 80ms)}
-@keyframes drop{0%{transform:translateY(-150%);opacity:0}55%{opacity:1}100%{transform:none;opacity:1}}
-.sub{margin-top:12px;max-width:44ch;font-weight:500;font-size:1.05rem;color:#fff;text-shadow:1px 1px 0 #333;animation:fade .6s .8s both}
-.meta{margin:10px 0 18px;align-self:flex-start;font:700 1rem var(--f1);color:var(--gold);background:rgba(16,0,16,.78);border:3px solid var(--edge);padding:3px 12px;animation:fade .6s 1s both}
-@keyframes fade{from{opacity:0}to{opacity:1}}
-
-/* toolbar */
-.bar{position:sticky;top:0;z-index:10;background:rgba(14,11,20,.96);backdrop-filter:blur(6px);padding:12px 16px 8px;border-bottom:3px solid #000}
-.bar-in{max-width:1040px;margin:auto;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.field{flex:1 1 240px;display:flex;align-items:center;background:#000;border:2px solid #555;box-shadow:inset 2px 2px 0 #1b1b1b}
-.field::before{content:">";padding-left:12px;font:700 16px var(--f1);color:var(--ac)}
-.field:focus-within{border-color:var(--ac)}
-.field input{width:100%;background:none;border:0;outline:0;color:#fff;font:500 1rem var(--f2);padding:11px 12px 11px 8px}
-.field input::placeholder{color:#8b86a0}
-.tabs{display:flex;border:3px solid #000;background:#000;gap:3px}
-.tools{display:flex;gap:8px}
-
-/* tombol gaya Minecraft */
-.bv{background:#6b6b6b;color:#fff;border:0;box-shadow:inset 3px 3px 0 #a6a6a6,inset -3px -3px 0 #3d3d3d,0 0 0 3px #000;font:700 14px var(--f1);padding:9px 14px;margin:3px;cursor:pointer;text-decoration:none;text-align:center;text-shadow:2px 2px 0 #2a2a2a;transition:transform .08s}
-.bv:hover{background:#7d86c4;color:#ffffa0}
-.bv:active,.bv[aria-pressed=true],.bv.busy{background:#4a4a4a;box-shadow:inset 3px 3px 0 #2a2a2a,inset -3px -3px 0 #747474,0 0 0 3px #000;transform:translateY(1px)}
-.tabs .bv{margin:0;box-shadow:inset 2px 2px 0 #a6a6a6,inset -2px -2px 0 #3d3d3d}
-.tabs .bv[aria-pressed=true]{background:var(--ac);color:#10101a;text-shadow:none;box-shadow:inset 2px 2px 0 #ffffff88,inset -2px -2px 0 #00000055}
-.bv.go,.bv.em{background:var(--em);color:#04210d;text-shadow:none;box-shadow:inset 3px 3px 0 #9af5bb,inset -3px -3px 0 #137236,0 0 0 3px #000}
-.bv.go:hover,.bv.em:hover{background:#3fd673;color:#04210d}
-.bv.go:active,.bv.go.busy,.bv.em:active{background:#1f9a4c;box-shadow:inset 3px 3px 0 #137236,inset -3px -3px 0 #6fe39a,0 0 0 3px #000}
-.bv.busy{pointer-events:none}
-
-/* kategori: hotbar */
-.cats{max-width:1040px;margin:10px auto 0;display:flex;gap:6px;overflow-x:auto;padding:6px 6px 10px;scrollbar-width:none}
-.cats::-webkit-scrollbar{display:none}
-.cats .bv{flex:none;white-space:nowrap;display:flex;align-items:center;gap:8px;margin:3px;padding:9px 14px 9px 10px;background:#8b8b8b;color:#1b1b1b;text-shadow:none;box-shadow:inset 3px 3px 0 #373737,inset -3px -3px 0 #fff,0 0 0 3px #000}
-.cats .bv:hover{background:#9c9cb4;color:#1b1b1b}
-.cats .bv[aria-pressed=true]{background:#c6c6c6;transform:none;box-shadow:inset 3px 3px 0 #373737,inset -3px -3px 0 #fff,0 0 0 3px #fff,0 0 0 6px #000}
-.ic{width:16px;height:16px;border:2px solid #1b1b1b;background:var(--k,#fff);box-shadow:inset -3px -3px 0 #0003,inset 3px 3px 0 #fff5}
-[data-c=addons] .ic{--k:#b388ff}[data-c=textures] .ic{--k:#4fd8ff}[data-c=maps] .ic{--k:#7ed957}[data-c=skins] .ic{--k:#ffb62e}[data-c=scripts] .ic{--k:#ff6b6b}[data-c=all] .ic{--k:#f2f0f8}
-
-/* grid + kartu tooltip */
-main{max-width:1040px;margin:auto;padding:26px 16px 56px}
-#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px}
-.card{position:relative;background:var(--tip);color:var(--txt);border:3px solid var(--edge);box-shadow:0 0 0 3px #000,inset 0 0 0 3px #1c0a3f;padding:14px;display:grid;grid-template-columns:64px 1fr;gap:6px 12px;align-content:start;animation:place .4s cubic-bezier(.3,1.7,.5,1) both;animation-delay:calc(var(--i)*40ms);transition:transform .15s,border-color .15s}
-.card:hover{transform:translateY(-4px);border-color:var(--ac)}
-@keyframes place{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
-.slot{grid-row:span 2;width:64px;height:64px;background:#8b8b8b;border:3px solid;border-color:#373737 #fff #fff #373737;overflow:hidden}
-.slot img{width:100%;height:100%;object-fit:cover;display:block}
-h3{font:700 1.05rem/1.25 var(--f1);color:var(--ac);overflow-wrap:anywhere}
-.by{font-size:.86rem;color:var(--mut);align-self:start}
-.sum{grid-column:1/-1;font-size:.92rem;color:#d6d2e0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.stat{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;font-size:.84rem;color:var(--mut)}
-.act{grid-column:1/-1;display:flex;gap:10px;margin-top:8px}
-.act .bv{flex:1}
-.src{font:700 12px/1 var(--f1);padding:4px 6px;background:var(--gold);color:#2a1a00;border:2px solid #000}
-.src.gh{background:#2b2b2b;color:#fff}
-.sk{height:210px;background:#1c1626;border:3px solid #000;animation:pulse .7s steps(4) infinite alternate}
-@keyframes pulse{to{background:#272034}}
-
-#st{text-align:center;color:var(--mut);padding:28px 0}
-#st button{margin-top:12px}
-#end{height:1px}
-footer{max-width:1040px;margin:auto;padding:0 16px 36px;color:#8b86a0;font-size:.88rem}
-footer p+p{margin-top:6px}
-.hide{display:none!important}
-.bar .bv{position:relative}
-.bn{position:absolute;top:-10px;right:-10px;min-width:20px;height:20px;padding:0 4px;background:#c0392b;color:#fff;border:2px solid #000;font:700 12px/16px var(--f1);animation:pop .4s cubic-bezier(.3,1.8,.5,1)}
-@keyframes pop{from{transform:scale(0)}to{transform:none}}
-
-/* dialog + dock */
-dialog{border:0;padding:0;background:none;max-width:560px;width:calc(100% - 24px);margin:auto auto 12px;color:var(--txt)}
-dialog[open]{animation:sheet .3s cubic-bezier(.2,1.1,.4,1)}
-@keyframes sheet{from{transform:translateY(60px);opacity:0}to{transform:none;opacity:1}}
-dialog::backdrop{background:rgba(5,4,10,.78)}
-.panel{background:var(--tip);border:3px solid var(--edge);box-shadow:0 0 0 3px #000,inset 0 0 0 3px #1c0a3f;padding:16px;max-height:80vh;overflow:auto}
-.ph{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px}
-h2{font:700 1.15rem var(--f1);color:var(--gold)}
-.note{font-size:.88rem;color:var(--mut);margin:8px 0}
-.row{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:2px solid var(--line);flex-wrap:wrap}
-.grow{flex:1 1 150px;min-width:0}
-.rb{display:flex;gap:6px;flex-wrap:wrap}
-.row .bv{padding:7px 10px;font-size:13px}
-.slot.sm{width:44px;height:44px;flex:none}
-#dock{position:fixed;left:12px;right:12px;bottom:12px;max-width:560px;margin:auto;z-index:20;background:var(--tip);border:3px solid var(--edge);box-shadow:0 0 0 3px #000;padding:8px;display:flex;gap:8px;align-items:flex-start;animation:sheet .3s}
-#dock #pl{flex:1;min-width:0}
-#dock iframe{width:100%;height:152px;border:0;display:block}
-body.docked{padding-bottom:190px}
-@media (max-width:599px){.bar{position:static}.hero{height:clamp(300px,56vh,420px)}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-
-
-/* MONOCHROME LIQUID GLASS — Addon Hub */
+/* ---------- Dasar tema per waktu dunia ---------- */
 :root {
-  --bg:#070707; --bg2:#111; --tip:rgba(14,14,14,.9);
-  --edge:rgba(255,255,255,.18); --line:rgba(0,0,0,.1);
-  --stone:#777; --em:#111; --gold:#111;
-  --txt:#f5f5f5; --mut:#777; --ac:#fff;
-  --f1:Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --f2:Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --f-px: 'Pixelify Sans', 'Courier New', monospace;
+  --f-body: 'Hanken Grotesk', system-ui, -apple-system, sans-serif;
+
+  --ac: #2fa854;
+  --ac-dark: #1d7036;
+  --ac-hi: #7be098;
+  --ac-ink: #07220f;
+
+  --bg: #11161d;
+  --bg-pattern: #161d26;
+  --surface: #1b222c;
+  --surface-2: #242d3b;
+  --ink: #eef2f6;
+  --mut: #a9b5c4;
+  --border: #0a0e14;
+  --bevel-hi: #344154;
+  --bevel-lo: #0f141c;
+  --bar-bg: #161c25;
+  --input-bg: #0f141b;
+  --gold: #f2c14e;
+  --gold-ink: #241900;
+  --focus: #ffd84a;
+  --hero-scrim: rgba(9, 13, 20, 0.56);
+  --danger: #d94a3d;
+  --radius: 2px;
 }
-body[data-cat=addons], body[data-cat=textures], body[data-cat=maps],
-body[data-cat=skins], body[data-cat=scripts], body[data-cat=all] { --ac:#fff; }
+
+body[data-edition="java"] {
+  --ac: #33a3e8;
+  --ac-dark: #1b6594;
+  --ac-hi: #8cd1fb;
+  --ac-ink: #041d2e;
+}
+
+body[data-time="pagi"] {
+  --bg: #dfe6da;
+  --bg-pattern: #d5decb;
+  --surface: #f4f6f0;
+  --surface-2: #e7ece0;
+  --ink: #1b2219;
+  --mut: #485443;
+  --border: #2c3529;
+  --bevel-hi: #ffffff;
+  --bevel-lo: #c4ccb9;
+  --bar-bg: #edf1e8;
+  --input-bg: #ffffff;
+  --gold: #9a6500;
+  --gold-ink: #fff8e6;
+  --hero-scrim: rgba(24, 30, 22, 0.42);
+}
+
+body[data-time="siang"] {
+  --bg: #dde5df;
+  --bg-pattern: #d2dcd5;
+  --surface: #f6f8f5;
+  --surface-2: #e8eee9;
+  --ink: #18201b;
+  --mut: #46534b;
+  --border: #29332d;
+  --bevel-hi: #ffffff;
+  --bevel-lo: #c2cdc5;
+  --bar-bg: #eef2ef;
+  --input-bg: #ffffff;
+  --gold: #8c5c00;
+  --gold-ink: #fff8e6;
+  --hero-scrim: rgba(15, 29, 44, 0.36);
+}
+
+body[data-time="sore"] {
+  --bg: #1e1815;
+  --bg-pattern: #261e1a;
+  --surface: #2a221d;
+  --surface-2: #362c25;
+  --ink: #f7efe8;
+  --mut: #c9b7a7;
+  --border: #100c0a;
+  --bevel-hi: #4f4036;
+  --bevel-lo: #181310;
+  --bar-bg: #231c18;
+  --input-bg: #15110e;
+  --gold: #f5b951;
+  --gold-ink: #241600;
+  --hero-scrim: rgba(28, 16, 12, 0.48);
+}
+
+body[data-time="malam"] {
+  --bg: #11161d;
+  --bg-pattern: #161d26;
+  --surface: #1b222c;
+  --surface-2: #242d3b;
+  --ink: #eef2f6;
+  --mut: #a9b5c4;
+  --border: #0a0e14;
+  --bevel-hi: #344154;
+  --bevel-lo: #0f141c;
+  --bar-bg: #161c25;
+  --input-bg: #0f141b;
+  --gold: #f2c14e;
+  --gold-ink: #241900;
+  --hero-scrim: rgba(9, 13, 20, 0.56);
+}
+
+/* ---------- Reset & base ---------- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; }
 body {
-  background: #080808;
-  background-image: radial-gradient(ellipse at 50% 0%, #222 0, #101010 30%, #070707 72%);
-  color: #f4f4f4;
-  font: 15px/1.55 var(--f2);
-  transition: background-color .4s ease;
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(45deg, var(--bg-pattern) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--bg-pattern) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--bg-pattern) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--bg-pattern) 75%);
+  background-size: 32px 32px;
+  background-position: 0 0, 0 16px, 16px -16px, -16px 0;
+  color: var(--ink);
+  font: 16px/1.55 var(--f-body);
+  min-height: 100vh;
+  transition: background-color 0.6s ease, color 0.4s ease;
 }
-:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+
+a[href], button, summary, select, input[type="search"], label[for] {
+  cursor: pointer;
+}
+button:disabled { cursor: not-allowed; opacity: 0.6; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+.skip {
+  position: absolute; left: -9999px; top: 8px; z-index: 100;
+  background: var(--focus); color: #111; font: 700 14px var(--f-px);
+  padding: 10px 16px; border: 2px solid #000; text-decoration: none;
+}
+.skip:focus { left: 12px; }
+
+/* ---------- Tombol bevel gaya Minecraft ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 8px 14px;
+  background: var(--surface-2);
+  color: var(--ink);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: inset 2px 2px 0 var(--bevel-hi), inset -2px -2px 0 var(--bevel-lo);
+  font: 600 14px/1.2 var(--f-px);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.08s ease, background-color 0.15s ease, color 0.15s ease;
+}
+.btn:hover {
+  background: var(--surface);
+  transform: translateY(-1px);
+}
+.btn:active,
+.btn[aria-pressed="true"],
+.btn.busy {
+  transform: translateY(1px);
+  box-shadow: inset 2px 2px 0 var(--bevel-lo), inset -2px -2px 0 var(--bevel-hi);
+}
+.btn[aria-pressed="true"] {
+  background: var(--ac);
+  color: var(--ac-ink);
+  box-shadow: inset 2px 2px 0 var(--ac-hi), inset -2px -2px 0 var(--ac-dark);
+}
+.btn.primary {
+  background: var(--ac);
+  color: var(--ac-ink);
+  box-shadow: inset 2px 2px 0 var(--ac-hi), inset -2px -2px 0 var(--ac-dark);
+}
+.btn.primary:hover { filter: brightness(1.06); }
+.btn.primary:active, .btn.primary.busy {
+  filter: brightness(0.95);
+  box-shadow: inset 2px 2px 0 var(--ac-dark), inset -2px -2px 0 var(--ac-hi);
+}
+.btn.busy { pointer-events: none; }
+
+/* ---------- Hero langit Minecraft ---------- */
 .hero {
   position: relative;
-  height: clamp(340px, 58vh, 540px);
-  min-height: 340px;
+  min-height: clamp(340px, 54vh, 470px);
   overflow: hidden;
-  isolation: isolate;
-  background: #080808;
-  border: 0;
-}
-.hero::before {
-  content:""; position:absolute; inset:0; z-index:0; pointer-events:none;
-  background: linear-gradient(90deg,rgba(0,0,0,.62),rgba(0,0,0,.16) 65%,rgba(0,0,0,.38)), linear-gradient(0deg,#080808 0%,transparent 58%);
-}
-.hero::after {
-  content:""; position:absolute; inset:12px; z-index:0; pointer-events:none;
-  border:1px solid rgba(255,255,255,.065); border-radius:24px;
+  border-bottom: 6px solid var(--border);
+  background: #14223a;
+  display: flex;
+  flex-direction: column;
 }
 #sky {
-  opacity:.24;
-  filter:grayscale(1) brightness(.45) contrast(.9);
-  image-rendering:auto;
-  transform:scale(1.015);
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+.hero-scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.25) 0%, transparent 45%, var(--hero-scrim) 100%);
 }
 .hero-in {
-  z-index:2;
-  max-width:1160px;
-  padding:clamp(22px,4vw,42px) 22px 34px;
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 18px 20px 26px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
 }
+
+.hero-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
 .brand {
-  font:650 14px/1 var(--f1);
-  color:#eee;
-  letter-spacing:.16em;
-  text-transform:uppercase;
-  text-shadow:none;
-  gap:13px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font: 700 20px/1 var(--f-px);
+  color: #ffffff;
+  text-shadow: 2px 2px 0 #1b1b1b;
+  text-decoration: none;
 }
-.cube {
-  width:27px; height:27px; border:1px solid #fff;
-  border-radius:8px;
-  background:linear-gradient(145deg,#fff,#777);
-  box-shadow:inset 0 1px #fff,0 7px 24px #fff2;
-  transform:rotate(-12deg);
-  animation:brandCube 8s ease-in-out infinite;
+.brand-block {
+  width: 26px;
+  height: 26px;
+  border: 2px solid #151515;
+  background: linear-gradient(#5ea834 0 38%, #8c5c3e 38% 100%);
+  box-shadow: inset 2px 2px 0 #8bd160, inset -2px -2px 0 #5b3b27;
+  flex: none;
 }
-@keyframes brandCube { 0%,100%{transform:rotate(-12deg) translateY(0)} 50%{transform:rotate(8deg) translateY(-4px)} }
+
+/* Switcher edisi Bedrock / Java */
+.edition-switch {
+  display: inline-flex;
+  background: rgba(12, 16, 22, 0.85);
+  border: 2px solid #000;
+  padding: 3px;
+  gap: 3px;
+}
+.ed-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 6px 14px;
+  border: 2px solid transparent;
+  background: transparent;
+  color: #e4eaf0;
+  font: 700 14px/1 var(--f-px);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.ed-btn:hover { background: rgba(255, 255, 255, 0.12); }
+.ed-btn[aria-pressed="true"][data-ed="bedrock"] {
+  background: #2fa854;
+  color: #07220f;
+  border-color: #000;
+  box-shadow: inset 2px 2px 0 #7be098, inset -2px -2px 0 #1d7036;
+}
+.ed-btn[aria-pressed="true"][data-ed="java"] {
+  background: #33a3e8;
+  color: #041d2e;
+  border-color: #000;
+  box-shadow: inset 2px 2px 0 #8cd1fb, inset -2px -2px 0 #1b6594;
+}
+.ed-icon { width: 14px; height: 14px; display: block; flex: none; }
+
+.hero-main {
+  margin-top: auto;
+  display: flex;
+  align-items: flex-end;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.hero-emblem {
+  width: 72px;
+  height: 72px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(14, 18, 24, 0.78);
+  border: 3px solid #000;
+  box-shadow: inset 2px 2px 0 rgba(255, 255, 255, 0.18), inset -2px -2px 0 rgba(0, 0, 0, 0.5);
+  animation: emblemBob 3.6s ease-in-out infinite;
+}
+body.sky-paused .hero-emblem { animation-play-state: paused; }
+@keyframes emblemBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+.hero-emblem svg { width: 48px; height: 48px; display: block; }
+.hero-copy { max-width: 660px; flex: 1 1 280px; }
+
 h1 {
-  position:relative;
-  max-width:760px;
-  margin-top:auto;
-  font:720 clamp(3rem,8vw,6.8rem)/.94 var(--f1);
-  letter-spacing:-.075em;
-  color:#f6f6f6;
-  text-shadow:0 10px 50px rgba(0,0,0,.42);
-  text-wrap:balance;
+  font: 700 clamp(2.3rem, 6.8vw, 4.3rem)/1.02 var(--f-px);
+  color: #ffffff;
+  text-shadow: 4px 4px 0 #171717;
+  letter-spacing: -0.01em;
 }
 h1 .l {
-  animation:heroLetter .8s cubic-bezier(.18,.78,.22,1) both;
-  animation-delay:calc(var(--d)*28ms + 100ms);
+  display: inline-block;
+  animation: blockDrop 0.45s cubic-bezier(0.2, 1.3, 0.4, 1) both;
+  animation-delay: calc(var(--d) * 24ms);
 }
-@keyframes heroLetter {
-  from { opacity:0; transform:translate3d(0,32px,-36px) rotateX(-26deg); filter:blur(7px); }
-  to { opacity:1; transform:translate3d(0,0,0) rotateX(0); filter:blur(0); }
+@keyframes blockDrop {
+  0% { transform: translateY(-28px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
 }
 .sub {
-  max-width:45ch;
-  margin-top:18px;
-  color:rgba(245,245,245,.7);
-  font-size:clamp(.92rem,1.6vw,1.08rem);
-  line-height:1.65;
-  text-shadow:none;
-  animation:subRise .8s .25s both;
+  margin-top: 10px;
+  max-width: 52ch;
+  font-size: clamp(0.96rem, 1.8vw, 1.08rem);
+  font-weight: 500;
+  color: #f4f7f5;
+  text-shadow: 2px 2px 0 #181818;
 }
-@keyframes subRise { from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none} }
-.meta {
-  align-self:flex-start;
-  margin:18px 0 2px;
-  padding:7px 12px;
-  color:#111;
-  background:#f1f1f1;
-  border:1px solid #fff;
-  border-radius:999px;
-  font:650 11px/1 var(--f1);
-  letter-spacing:.08em;
-  text-transform:uppercase;
-  text-shadow:none;
-  animation:subRise .8s .4s both;
+
+.hero-bottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
 }
-.hero-3d {
-  position:absolute; z-index:1;
-  --cube-half:clamp(46px,6.82vw,83px);
-  width:clamp(150px,22vw,270px); aspect-ratio:1;
-  right:clamp(20px,10vw,160px); top:48%;
-  transform:translateY(-50%);
-  perspective:1000px;
-  pointer-events:none;
-  filter:drop-shadow(0 25px 55px rgba(255,255,255,.09));
+.count-box {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  background: rgba(14, 18, 24, 0.86);
+  border: 2px solid #000;
+  box-shadow: inset 2px 2px 0 rgba(255, 255, 255, 0.12);
+  padding: 6px 12px;
+  color: #ffd84a;
+  font: 700 15px/1.2 var(--f-px);
 }
-.hero-cube {
-  position:absolute;
-  width:calc(var(--cube-half) + var(--cube-half));
-  height:calc(var(--cube-half) + var(--cube-half));
-  left:calc(50% - var(--cube-half)); top:calc(50% - var(--cube-half));
-  transform-style:preserve-3d;
-  animation:heroCubeRotate 19s linear infinite, heroCubeFloat 7s ease-in-out infinite;
+
+.time-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  background: rgba(14, 18, 24, 0.86);
+  border: 2px solid #000;
+  padding: 4px 6px;
+  box-shadow: inset 2px 2px 0 rgba(255, 255, 255, 0.1);
 }
-.hero-face {
-  position:absolute; inset:0;
-  border:1px solid rgba(255,255,255,.64);
-  background:linear-gradient(145deg,rgba(255,255,255,.18),rgba(255,255,255,.025));
-  box-shadow:inset 0 1px rgba(255,255,255,.24), inset 0 -18px 30px rgba(255,255,255,.018), 0 0 28px rgba(255,255,255,.035);
-  backface-visibility:visible;
+.clock-readout {
+  font: 700 13px/1 var(--f-px);
+  color: #fff;
+  padding: 0 8px 0 6px;
+  border-right: 2px solid #3c4654;
+  white-space: nowrap;
 }
-.hero-face::after {
-  content:""; position:absolute; inset:12%;
-  border:1px solid rgba(255,255,255,.16);
-  background:linear-gradient(90deg,transparent 49.5%,rgba(255,255,255,.13) 50%,transparent 50.5%),linear-gradient(0deg,transparent 49.5%,rgba(255,255,255,.13) 50%,transparent 50.5%);
+.time-btn {
+  min-height: 36px;
+  padding: 4px 9px;
+  border: 2px solid transparent;
+  background: transparent;
+  color: #d6dde6;
+  font: 600 12px/1 var(--f-px);
 }
-.face-front { transform:translateZ(var(--cube-half)); }
-.face-back { transform:rotateY(180deg) translateZ(var(--cube-half)); }
-.face-right { transform:rotateY(90deg) translateZ(var(--cube-half)); }
-.face-left { transform:rotateY(-90deg) translateZ(var(--cube-half)); }
-.face-top { transform:rotateX(90deg) translateZ(var(--cube-half)); }
-.face-bottom { transform:rotateX(-90deg) translateZ(var(--cube-half)); }
-@keyframes heroCubeRotate { from{transform:rotateX(-24deg) rotateY(0deg) rotateZ(4deg)}to{transform:rotateX(336deg) rotateY(360deg) rotateZ(364deg)} }
-@keyframes heroCubeFloat { 0%,100%{translate:0 0}50%{translate:0 -12px} }
-.hero-cube-shadow {
-  position:absolute; width:60%; height:12%; left:20%; bottom:4%;
-  border-radius:50%; background:#fff; filter:blur(28px); opacity:.12;
-  animation:shadowBreath 7s ease-in-out infinite;
+.time-btn:hover { background: rgba(255, 255, 255, 0.12); color: #fff; }
+.time-btn[aria-pressed="true"] {
+  background: #f2c14e;
+  color: #241900;
+  border-color: #000;
 }
-@keyframes shadowBreath { 0%,100%{transform:scale(.78);opacity:.07}50%{transform:scale(1.12);opacity:.16} }
+.time-btn.pause-btn {
+  border-left: 2px solid #3c4654;
+  margin-left: 2px;
+  padding-left: 10px;
+}
+
+/* ---------- Toolbar pencarian, filter & kategori ---------- */
 .bar {
-  position:sticky; top:0; z-index:10;
-  padding:13px 18px 9px;
-  background:rgba(11,11,11,.72);
-  border:0; border-bottom:1px solid rgba(255,255,255,.13);
-  box-shadow:0 15px 45px rgba(0,0,0,.24);
-  backdrop-filter:blur(28px) saturate(135%);
-  -webkit-backdrop-filter:blur(28px) saturate(135%);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--bar-bg);
+  border-bottom: 4px solid var(--border);
+  padding: 12px 20px 10px;
+  transition: background-color 0.5s ease;
 }
-.bar-in { max-width:1160px; gap:10px; }
+.bar-in {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
 .field {
-  min-height:44px;
-  background:rgba(255,255,255,.065);
-  border:1px solid rgba(255,255,255,.16);
-  border-radius:14px;
-  box-shadow:inset 0 1px rgba(255,255,255,.07);
-  transition:border-color .25s,background .25s,box-shadow .25s;
+  flex: 1 1 240px;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  background: var(--input-bg);
+  border: 2px solid var(--border);
+  box-shadow: inset 2px 2px 0 var(--bevel-lo);
 }
-.field::before { color:#888; font:600 15px var(--f1); }
-.field:focus-within { border-color:rgba(255,255,255,.55); background:rgba(255,255,255,.09); box-shadow:0 0 0 3px rgba(255,255,255,.07); }
-.field input { color:#fff; font:500 14px var(--f2); padding:11px 12px 11px 8px; }
-.field input::placeholder { color:#818181; }
-.tabs { gap:3px; padding:3px; background:rgba(255,255,255,.045); border:1px solid rgba(255,255,255,.1); border-radius:13px; }
-.tools { gap:7px; }
-.bv {
-  position:relative;
-  margin:0; padding:9px 13px;
-  color:#eee; background:rgba(255,255,255,.065);
-  border:1px solid rgba(255,255,255,.16); border-radius:11px;
-  box-shadow:inset 0 1px rgba(255,255,255,.09);
-  font:600 12px/1.2 var(--f2);
-  letter-spacing:-.01em; text-shadow:none;
-  transition:transform .35s cubic-bezier(.2,.8,.2,1),background .22s,color .22s,border-color .22s,box-shadow .22s;
+.field:focus-within { border-color: var(--ac); }
+.field-prompt {
+  padding-left: 12px;
+  color: var(--ac);
+  font: 700 16px/1 var(--f-px);
+  user-select: none;
 }
-.bv:hover { color:#080808; background:#f1f1f1; border-color:#fff; transform:translateY(-2px); box-shadow:0 8px 20px rgba(255,255,255,.09); }
-.bv:active,.bv.busy { color:#090909; background:#bbb; transform:scale(.97); }
-.tabs .bv { background:transparent; border:0; box-shadow:none; }
-.tabs .bv:hover { background:rgba(255,255,255,.12); color:#fff; transform:none; }
-.tabs .bv[aria-pressed=true] { color:#090909; background:#eee; box-shadow:inset 0 1px #fff; }
-.bv.go,.bv.em { color:#090909; background:linear-gradient(145deg,#fff,#cfcfcf); border:1px solid #fff; box-shadow:0 8px 22px rgba(0,0,0,.12),inset 0 1px #fff; }
-.bv.go:hover,.bv.em:hover { color:#000; background:#fff; }
-.bv.go:active,.bv.go.busy,.bv.em:active { background:#aaa; }
-.cats { max-width:1160px; gap:7px; padding:9px 2px 4px; }
-.cats .bv { flex:none; margin:0; padding:8px 13px; color:#bbb; background:rgba(255,255,255,.035); border:1px solid rgba(255,255,255,.1); border-radius:999px; box-shadow:none; }
-.cats .bv:hover { color:#fff; background:rgba(255,255,255,.1); }
-.cats .bv[aria-pressed=true] { color:#090909; background:#eee; border-color:#fff; box-shadow:0 4px 20px rgba(255,255,255,.09); }
-.ic { width:7px; height:7px; border:0; border-radius:50%; background:#aaa; box-shadow:none; }
-[data-c=addons] .ic,[data-c=textures] .ic,[data-c=maps] .ic,[data-c=skins] .ic,[data-c=scripts] .ic,[data-c=all] .ic { --k:#888; background:#888; }
-main { max-width:1160px; padding:34px 18px 64px; }
-#grid { grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr)); gap:18px; perspective:1300px; }
+.field input {
+  width: 100%;
+  background: none;
+  border: 0;
+  outline: 0;
+  color: var(--ink);
+  font: 500 15px/1.2 var(--f-body);
+  padding: 10px 12px 10px 8px;
+}
+.field input::placeholder { color: var(--mut); }
+
+.tabs {
+  display: inline-flex;
+  border: 2px solid var(--border);
+  background: var(--input-bg);
+  padding: 2px;
+  gap: 2px;
+}
+.tabs .btn {
+  min-height: 38px;
+  padding: 6px 12px;
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+  font-size: 13px;
+}
+.tabs .btn:hover { background: var(--surface-2); transform: none; }
+.tabs .btn[aria-pressed="true"] {
+  background: var(--ac);
+  color: var(--ac-ink);
+  box-shadow: inset 2px 2px 0 var(--ac-hi), inset -2px -2px 0 var(--ac-dark);
+}
+
+.tools { display: flex; gap: 8px; }
+.tools .btn { position: relative; font-size: 13px; padding: 6px 12px; }
+.badge-num {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  background: var(--danger);
+  color: #fff;
+  border: 2px solid #000;
+  font: 700 11px/16px var(--f-px);
+  text-align: center;
+}
+
+/* Filter Versi & Loader */
+.filters {
+  max-width: 1120px;
+  margin: 10px auto 0;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.sel-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--input-bg);
+  border: 2px solid var(--border);
+  box-shadow: inset 2px 2px 0 var(--bevel-lo);
+  padding: 0 10px 0 12px;
+  min-height: 44px;
+}
+.sel-wrap label {
+  font: 600 12px/1 var(--f-px);
+  color: var(--mut);
+  white-space: nowrap;
+}
+.sel-wrap select {
+  background: transparent;
+  border: 0;
+  outline: 0;
+  color: var(--ink);
+  font: 600 13px/1.2 var(--f-px);
+  min-height: 40px;
+  padding-right: 6px;
+}
+.sel-wrap select option {
+  background: var(--surface);
+  color: var(--ink);
+}
+.sel-wrap:focus-within { border-color: var(--ac); }
+.reset-btn {
+  min-height: 44px;
+  padding: 6px 12px;
+  font-size: 13px;
+}
+
+/* Hotbar kategori */
+.cats {
+  max-width: 1120px;
+  margin: 10px auto 0;
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 4px 2px 4px;
+  scrollbar-width: none;
+}
+.cats::-webkit-scrollbar { display: none; }
+.cat-btn {
+  flex: none;
+  min-height: 44px;
+  padding: 7px 13px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface-2);
+  color: var(--ink);
+  border: 2px solid var(--border);
+  box-shadow: inset 2px 2px 0 var(--bevel-hi), inset -2px -2px 0 var(--bevel-lo);
+  font: 600 13px/1 var(--f-px);
+  white-space: nowrap;
+  transition: background-color 0.15s ease, transform 0.08s ease;
+}
+.cat-btn:hover { background: var(--surface); }
+.cat-btn[aria-pressed="true"] {
+  background: var(--ac);
+  color: var(--ac-ink);
+  box-shadow: inset 2px 2px 0 var(--ac-hi), inset -2px -2px 0 var(--ac-dark), 0 0 0 2px var(--border);
+}
+.cat-svg { width: 16px; height: 16px; display: block; flex: none; }
+
+/* ---------- Grid & Kartu Item Minecraft ---------- */
+main {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 28px 20px 56px;
+}
+
+.list-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.list-head h2 {
+  font: 700 1.25rem/1.2 var(--f-px);
+  color: var(--ink);
+}
+.active-meta {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.ed-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  background: var(--surface-2);
+  border: 2px solid var(--border);
+  color: var(--ink);
+  font: 600 12px/1 var(--f-px);
+}
+.ed-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--ac);
+  border: 1px solid var(--border);
+}
+
+#grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr));
+  gap: 18px;
+}
 .card {
-  position:relative; overflow:hidden; isolation:isolate;
-  padding:19px; gap:8px 14px;
-  color:#101010;
-  background:linear-gradient(145deg,rgba(250,250,250,.98),rgba(222,222,222,.94));
-  border:1px solid rgba(255,255,255,.88);
-  border-radius:20px;
-  box-shadow:0 18px 45px rgba(0,0,0,.25),inset 0 1px #fff;
-  transform-style:preserve-3d;
-  transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(0);
-  transition:transform .38s cubic-bezier(.2,.8,.2,1),box-shadow .38s,border-color .25s;
-  animation:cardEntrance .7s cubic-bezier(.2,.8,.2,1) both;
-  animation-delay:calc(var(--i,0)*35ms);
-  will-change:transform;
-}
-.card::before {
-  content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
-  background:radial-gradient(240px circle at var(--spot-x,50%) var(--spot-y,0%),rgba(255,255,255,.95),transparent 58%);
-  opacity:.28; transition:opacity .3s;
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: 8px 14px;
+  align-content: start;
+  padding: 16px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 2px solid var(--border);
+  box-shadow: inset 2px 2px 0 var(--bevel-hi), inset -2px -2px 0 var(--bevel-lo);
+  animation: cardIn 0.28s ease both;
+  animation-delay: calc(min(var(--i, 0), 8) * 30ms);
+  transition: transform 0.14s ease, border-color 0.14s ease;
 }
 .card:hover {
-  transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-5px) scale(1.006);
-  box-shadow:0 28px 65px rgba(0,0,0,.34),inset 0 1px #fff;
-  border-color:#fff;
+  transform: translateY(-2px);
+  border-color: var(--ac);
 }
-.card:hover::before { opacity:.65; }
-@keyframes cardEntrance { from{opacity:0;transform:perspective(1100px) translateY(22px) rotateX(5deg) scale(.985);filter:blur(4px)} to{opacity:1;transform:perspective(1100px) translateY(0) rotateX(0) scale(1);filter:blur(0)} }
-.card > * { position:relative; z-index:1; }
-.slot {
-  grid-row:span 2; width:68px; height:68px;
-  border:1px solid #bbb; border-radius:13px;
-  background:linear-gradient(145deg,#f8f8f8,#c8c8c8);
-  box-shadow:inset 0 1px #fff,0 8px 18px rgba(0,0,0,.08);
-  transform:translateZ(14px);
-}
-.slot img { border-radius:12px; filter:saturate(.72); transition:filter .35s,transform .5s; }
-.card:hover .slot img { filter:saturate(1); transform:scale(1.045); }
-h3 { color:#101010; font:720 1.08rem/1.25 var(--f1); letter-spacing:-.035em; }
-.by { color:#696969; font-size:.82rem; }
-.sum { color:#333; font-size:.9rem; line-height:1.55; }
-.stat { color:#666; font-size:.76rem; gap:6px 12px; }
-.src { color:#fff; background:#151515; border:1px solid #151515; border-radius:5px; font:650 10px/1 var(--f2); letter-spacing:.04em; padding:5px 7px; }
-.src.gh { color:#111; background:#eee; border:1px solid #bbb; }
-.act { gap:8px; margin-top:9px; }
-.act .bv { flex:1; min-height:38px; display:flex; align-items:center; justify-content:center; }
-.card .bv { color:#111; background:rgba(255,255,255,.65); border:1px solid #bcbcbc; box-shadow:inset 0 1px #fff; }
-.card .bv:hover { color:#fff; background:#222; border-color:#222; }
-.card .bv.go { color:#fff; background:#101010; border:1px solid #101010; box-shadow:inset 0 1px rgba(255,255,255,.2); }
-.card .bv.go:hover { color:#090909; background:#fff; border-color:#111; }
-.sk { height:210px; border:1px solid rgba(255,255,255,.1); border-radius:18px; background:linear-gradient(100deg,#171717,#292929,#171717); background-size:220% 100%; animation:shimmer 1.5s linear infinite; }
-@keyframes shimmer { to { background-position:-220% 0; } }
-#st { color:#999; padding:34px 0; }
-footer { max-width:1160px; padding:0 18px 42px; color:#777; font-size:.82rem; }
-.bn { color:#111; background:#fff; border:2px solid #111; border-radius:999px; font:700 11px/16px var(--f2); }
-dialog { color:#f4f4f4; }
-dialog::backdrop { background:rgba(0,0,0,.7); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); }
-.panel {
-  padding:20px;
-  color:#f3f3f3;
-  background:linear-gradient(145deg,rgba(40,40,40,.94),rgba(12,12,12,.96));
-  border:1px solid rgba(255,255,255,.2); border-radius:22px;
-  box-shadow:0 26px 90px rgba(0,0,0,.65),inset 0 1px rgba(255,255,255,.12);
-  backdrop-filter:blur(28px); -webkit-backdrop-filter:blur(28px);
-}
-h2 { color:#fff; font:680 1.08rem var(--f1); letter-spacing:-.035em; }
-.note { color:#aaa; }
-.row { border-top:1px solid rgba(255,255,255,.13); }
-.row .bv { color:#111; background:#eee; border:1px solid #fff; }
-.row .bv:hover { color:#fff; background:#333; border-color:#777; }
-#dock {
-  left:14px; right:14px; bottom:14px; max-width:580px;
-  padding:10px; gap:9px;
-  background:rgba(15,15,15,.82);
-  border:1px solid rgba(255,255,255,.2); border-radius:18px;
-  box-shadow:0 22px 60px rgba(0,0,0,.55),inset 0 1px rgba(255,255,255,.1);
-  backdrop-filter:blur(28px); -webkit-backdrop-filter:blur(28px);
-}
-#dock .bv { color:#111; background:#eee; border-color:#fff; }
-#dock iframe { border-radius:12px; }
-body.docked { padding-bottom:190px; }
-@media(max-width:760px) {
-  .hero { height:clamp(340px,54vh,460px); }
-  .hero-3d { right:-20px; top:43%; width:170px; opacity:.44; }
-  .hero-in { padding-left:20px; padding-right:20px; }
-  h1 { max-width:94%; font-size:clamp(2.8rem,12vw,5.1rem); }
-  .bar { position:sticky; top:0; padding:10px 12px 8px; }
-  .bar-in { gap:8px; }
-  .field { flex-basis:100%; }
-  .tabs { flex:1; }
-  .tabs .bv { flex:1; padding:9px 7px; }
-  .tools { gap:6px; }
-  .tools .bv { padding:9px 10px; }
-  .cats { flex-wrap:nowrap; overflow-x:auto; padding:10px 2px 5px; scrollbar-width:none; }
-  .cats::-webkit-scrollbar { display:none; }
-  main { padding:24px 13px 48px; }
-  #grid { grid-template-columns:1fr; gap:13px; }
-  .card { border-radius:18px; padding:16px; }
-  footer { padding:0 14px 36px; }
-}
-@media(max-width:380px) {
-  .tabs .bv { font-size:11px; }
-  .tools .bv { font-size:11px; }
-  .hero-3d { width:135px; right:-25px; opacity:.34; }
-}
-@media(prefers-reduced-motion:reduce) {
-  .cube,.hero-cube,.hero-cube-shadow,.hero-cube-shadow,.l,.sub,.meta,.card,.sk { animation:none!important; }
-  .card,.bv,.slot img { transition:none!important; }
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
+.slot {
+  grid-row: span 2;
+  width: 64px;
+  height: 64px;
+  background: var(--surface-2);
+  border: 2px solid var(--border);
+  box-shadow: inset 2px 2px 0 var(--bevel-lo), inset -2px -2px 0 var(--bevel-hi);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 700 20px var(--f-px);
+  color: var(--mut);
+}
+.slot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.card h3 {
+  font: 700 1.04rem/1.25 var(--f-px);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.by { font-size: 0.85rem; color: var(--mut); }
+.sum {
+  grid-column: 1 / -1;
+  font-size: 0.92rem;
+  color: var(--ink);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.stat {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  font-size: 0.82rem;
+  color: var(--mut);
+}
+.src {
+  font: 700 11px/1 var(--f-px);
+  padding: 4px 7px;
+  background: var(--gold);
+  color: var(--gold-ink);
+  border: 2px solid var(--border);
+}
+.src.gh { background: var(--surface-2); color: var(--ink); }
+.act {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 8px;
+  margin-top: 6px;
+}
+.act .btn { flex: 1; font-size: 13px; }
+
+.sk {
+  height: 210px;
+  background: var(--surface);
+  border: 2px solid var(--border);
+  box-shadow: inset 2px 2px 0 var(--bevel-hi), inset -2px -2px 0 var(--bevel-lo);
+  position: relative;
+  overflow: hidden;
+}
+.sk::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), transparent);
+  animation: skSweep 1.2s linear infinite;
+}
+@keyframes skSweep {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
+}
+
+.status-box {
+  margin-top: 8px;
+  padding: 28px 20px;
+  text-align: center;
+  color: var(--ink);
+  background: var(--surface);
+  border: 2px solid var(--border);
+  box-shadow: inset 2px 2px 0 var(--bevel-hi), inset -2px -2px 0 var(--bevel-lo);
+}
+.status-box p { color: var(--mut); max-width: 58ch; margin: 6px auto 0; }
+.status-box .btn { margin-top: 14px; }
+#st:empty { display: none; }
+#end { height: 1px; }
+
+footer {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 22px 20px 44px;
+  border-top: 3px solid var(--border);
+  color: var(--mut);
+  font-size: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+footer strong { color: var(--ink); font-weight: 600; }
+
+dialog {
+  border: 0;
+  padding: 0;
+  background: none;
+  max-width: 560px;
+  width: calc(100% - 24px);
+  margin: auto;
+  color: var(--ink);
+}
+dialog::backdrop { background: rgba(0, 0, 0, 0.72); }
+.panel {
+  background: var(--surface);
+  border: 3px solid var(--border);
+  box-shadow: inset 2px 2px 0 var(--bevel-hi), inset -2px -2px 0 var(--bevel-lo);
+  padding: 18px;
+  max-height: 82vh;
+  overflow: auto;
+}
+.ph {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.ph h2 { font: 700 1.2rem var(--f-px); color: var(--ink); }
+.note { font-size: 0.88rem; color: var(--mut); margin: 8px 0; }
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 2px solid var(--surface-2);
+  flex-wrap: wrap;
+}
+.grow { flex: 1 1 160px; min-width: 0; }
+.rb { display: flex; gap: 6px; flex-wrap: wrap; }
+.row .btn { min-height: 40px; padding: 6px 11px; font-size: 13px; }
+.slot.sm { width: 44px; height: 44px; flex: none; font-size: 14px; }
+
+#dock {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  max-width: 560px;
+  margin: 0 auto;
+  z-index: 30;
+  background: var(--surface);
+  border: 3px solid var(--border);
+  box-shadow: inset 2px 2px 0 var(--bevel-hi), inset -2px -2px 0 var(--bevel-lo);
+  padding: 8px;
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+#dock #pl { flex: 1; min-width: 0; }
+#dock iframe { width: 100%; height: 152px; border: 0; display: block; }
+body.docked { padding-bottom: 190px; }
+
+.hide { display: none !important; }
+
+@media (max-width: 680px) {
+  .hero { min-height: 360px; }
+  .hero-in { padding: 14px 14px 20px; }
+  .hero-emblem { width: 58px; height: 58px; }
+  .hero-emblem svg { width: 38px; height: 38px; }
+  .time-bar { width: 100%; justify-content: flex-start; }
+  .clock-readout { border-right: 0; width: 100%; padding: 4px 6px; }
+  .time-btn.pause-btn { border-left: 0; margin-left: 0; padding-left: 9px; }
+  .bar { position: static; padding: 10px 14px; }
+  .field { flex-basis: 100%; }
+  .tabs { flex: 1 1 auto; }
+  .tabs .btn { flex: 1; min-height: 44px; padding: 6px 8px; }
+  .tools { width: 100%; }
+  .tools .btn { flex: 1; }
+  .sel-wrap { flex: 1 1 140px; justify-content: space-between; }
+  main { padding: 20px 14px 48px; }
+  #grid { grid-template-columns: 1fr; }
+  .act { flex-direction: column; }
+  footer { padding: 18px 14px 36px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
 </style>
 </head>
-<body data-cat="addons">
-<section class="hero" id="hero">
+<body data-edition="bedrock" data-cat="addons" data-time="malam">
+<a class="skip" href="#main">Loncat ke katalog</a>
+
+<header class="hero" id="hero">
   <canvas id="sky" aria-hidden="true"></canvas>
-  <div class="hero-3d" aria-hidden="true">
-    <div class="hero-cube">
-      <span class="hero-face face-front"></span>
-      <span class="hero-face face-back"></span>
-      <span class="hero-face face-right"></span>
-      <span class="hero-face face-left"></span>
-      <span class="hero-face face-top"></span>
-      <span class="hero-face face-bottom"></span>
-    </div>
-    <div class="hero-cube-shadow"></div>
-  </div>
+  <div class="hero-scrim" aria-hidden="true"></div>
+
   <div class="hero-in">
-    <div class="brand"><span class="cube"></span>Addon Hub</div>
-    <h1 data-t="Addon Bedrock">Addon Bedrock</h1>
-    <p class="sub" id="subt">Cari addon Minecraft, lihat detailnya, lalu download file .mcaddon atau .mcpack.</p>
-    <p class="meta"><span id="n">0</span> <span id="nl">addon tersedia</span></p>
-  </div>
-</section>
+    <div class="hero-top">
+      <a class="brand" href="#main">
+        <span class="brand-block" aria-hidden="true"></span>
+        <span>Addmod</span>
+      </a>
 
-<div class="bar">
+      <div class="edition-switch" role="group" aria-label="Pilih edisi Minecraft">
+        <button type="button" class="ed-btn" data-ed="bedrock" aria-pressed="true">
+          <svg class="ed-icon" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true">
+            <rect x="0" y="0" width="8" height="3" fill="#5ea834"/>
+            <rect x="0" y="2" width="2" height="2" fill="#5ea834"/>
+            <rect x="5" y="2" width="2" height="2" fill="#5ea834"/>
+            <rect x="0" y="3" width="8" height="5" fill="#8a5b3b"/>
+            <rect x="2" y="5" width="2" height="1" fill="#6b442a"/>
+            <rect x="5" y="6" width="2" height="1" fill="#6b442a"/>
+          </svg>
+          Bedrock
+        </button>
+        <button type="button" class="ed-btn" data-ed="java" aria-pressed="false">
+          <svg class="ed-icon" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true">
+            <rect x="1" y="0" width="6" height="1" fill="#8cd1fb"/>
+            <rect x="5" y="1" width="2" height="2" fill="#33a3e8"/>
+            <rect x="6" y="3" width="1" height="2" fill="#33a3e8"/>
+            <rect x="4" y="2" width="1" height="1" fill="#8a5b3b"/>
+            <rect x="3" y="3" width="1" height="1" fill="#8a5b3b"/>
+            <rect x="2" y="4" width="1" height="1" fill="#8a5b3b"/>
+            <rect x="1" y="5" width="1" height="2" fill="#6b442a"/>
+          </svg>
+          Java
+        </button>
+      </div>
+    </div>
+
+    <div class="hero-main">
+      <div class="hero-emblem" id="hero-emblem" aria-hidden="true"></div>
+      <div class="hero-copy">
+        <h1 id="title" data-t="Addon Bedrock">Addon Bedrock</h1>
+        <p class="sub" id="subt">Cari addon Minecraft Bedrock, lihat detailnya, lalu unduh file .mcaddon atau .mcpack.</p>
+      </div>
+    </div>
+
+    <div class="hero-bottom">
+      <p class="count-box" aria-live="polite">
+        <span id="n">0</span>
+        <span id="nl">addon tersedia</span>
+      </p>
+
+      <div class="time-bar" role="group" aria-label="Siklus waktu langit Minecraft">
+        <span class="clock-readout" id="clock-readout">Malam · 00:00</span>
+        <button type="button" class="time-btn" data-tmode="auto" aria-pressed="true">Otomatis</button>
+        <button type="button" class="time-btn" data-tmode="pagi" aria-pressed="false">Pagi</button>
+        <button type="button" class="time-btn" data-tmode="siang" aria-pressed="false">Siang</button>
+        <button type="button" class="time-btn" data-tmode="sore" aria-pressed="false">Sore</button>
+        <button type="button" class="time-btn" data-tmode="malam" aria-pressed="false">Malam</button>
+        <button type="button" class="time-btn pause-btn" id="sky-toggle" aria-pressed="false">Jeda</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="bar" aria-label="Pencarian, filter, dan kategori">
   <div class="bar-in">
-    <label class="field"><input id="q" type="search" placeholder="Cari nama addon" autocomplete="off" aria-label="Cari addon"></label>
-    <div class="tabs" role="group" aria-label="Urutkan">
-      <button class="bv" data-s="2" aria-pressed="true">Populer</button>
-      <button class="bv" data-s="3" aria-pressed="false">Terbaru</button>
-      <button class="bv" data-s="6" aria-pressed="false">Unduhan</button>
-    </div>
-    <div class="tools">
-      <button class="bv" id="mus">Musik</button>
-      <button class="bv" id="bell">Notifikasi<span id="bn" class="bn hide">0</span></button>
-    </div>
-  </div>
-  <div class="cats" role="group" aria-label="Kategori">
-    <button class="bv" data-c="addons" aria-pressed="true"><i class="ic"></i>Addon</button>
-    <button class="bv" data-c="textures" aria-pressed="false"><i class="ic"></i>Texture &amp; Shader</button>
-    <button class="bv" data-c="maps" aria-pressed="false"><i class="ic"></i>Map</button>
-    <button class="bv" data-c="skins" aria-pressed="false"><i class="ic"></i>Skin</button>
-    <button class="bv" data-c="scripts" aria-pressed="false"><i class="ic"></i>Script</button>
-    <button class="bv" data-c="all" aria-pressed="false"><i class="ic"></i>Semua</button>
-  </div>
-</div>
+    <label class="field" for="q">
+      <span class="sr-only" id="q-lbl">Cari nama addon Bedrock</span>
+      <span class="field-prompt" aria-hidden="true">&gt;</span>
+      <input id="q" type="search" placeholder="Cari nama addon Bedrock" autocomplete="off">
+    </label>
 
-<main>
+    <div class="tabs" role="group" aria-label="Urutkan">
+      <button type="button" class="btn" data-s="2" aria-pressed="true">Populer</button>
+      <button type="button" class="btn" data-s="3" aria-pressed="false">Terbaru</button>
+      <button type="button" class="btn" data-s="6" aria-pressed="false">Unduhan</button>
+    </div>
+
+    <div class="tools">
+      <button type="button" class="btn" id="mus">Musik</button>
+      <button type="button" class="btn" id="bell">Notifikasi<span id="bn" class="badge-num hide">0</span></button>
+    </div>
+  </div>
+
+  <div class="filters">
+    <div class="sel-wrap">
+      <label for="ver">Versi</label>
+      <select id="ver"></select>
+    </div>
+
+    <div class="sel-wrap hide" id="ldr-wrap">
+      <label for="ldr">Loader</label>
+      <select id="ldr">
+        <option value="">Semua loader</option>
+        <option value="fabric">Fabric</option>
+        <option value="forge">Forge</option>
+        <option value="neoforge">NeoForge</option>
+        <option value="quilt">Quilt</option>
+      </select>
+    </div>
+
+    <button type="button" class="btn reset-btn hide" id="reset-filters">Reset filter</button>
+  </div>
+
+  <div class="cats" id="cats" role="group" aria-label="Kategori"></div>
+</nav>
+
+<main id="main">
+  <div class="list-head">
+    <h2 id="list-title">Katalog Addon Bedrock</h2>
+    <div class="active-meta" id="active-meta">
+      <span class="ed-tag"><span class="ed-dot" aria-hidden="true"></span><span id="ed-label">Minecraft Bedrock</span></span>
+    </div>
+  </div>
   <div id="grid"></div>
-  <div id="st" role="status"></div>
+  <div id="st" role="status" aria-live="polite"></div>
   <div id="end"></div>
 </main>
 
-<dialog id="dn"><div class="panel">
-  <div class="ph"><h2>Notifikasi update</h2><form method="dialog"><button class="bv">Tutup</button></form></div>
-  <div id="nbody"></div>
-</div></dialog>
-<dialog id="dm"><div class="panel">
-  <div class="ph"><h2>Musik Minecraft</h2><form method="dialog"><button class="bv">Tutup</button></form></div>
-  <p class="note">Lagu tidak disimpan di web ini (hak cipta). Pemutar dan link memakai layanan resmi. Tanpa login Spotify, yang terputar hanya cuplikan.</p>
-  <div id="mlist"></div>
-</div></dialog>
-<div id="dock" class="hide"><div id="pl"></div><button class="bv" id="dx">Tutup</button></div>
+<dialog id="dn" aria-labelledby="dn-title">
+  <div class="panel">
+    <div class="ph">
+      <h2 id="dn-title">Notifikasi Update</h2>
+      <form method="dialog"><button type="submit" class="btn">Tutup</button></form>
+    </div>
+    <div id="nbody"></div>
+  </div>
+</dialog>
+
+<dialog id="dm" aria-labelledby="dm-title">
+  <div class="panel">
+    <div class="ph">
+      <h2 id="dm-title">Musik Minecraft</h2>
+      <form method="dialog"><button type="submit" class="btn">Tutup</button></form>
+    </div>
+    <p class="note">Lagu tidak disimpan di situs ini (hak cipta). Pemutar dan tautan menggunakan layanan resmi. Tanpa login Spotify, pemutar hanya memutar cuplikan.</p>
+    <div id="mlist"></div>
+  </div>
+</dialog>
+
+<div id="dock" class="hide" role="region" aria-label="Pemutar musik">
+  <div id="pl"></div>
+  <button type="button" class="btn" id="dx">Tutup</button>
+</div>
 
 <footer>
-  <p id="how">Cara pasang: buka file .mcaddon atau .mcpack yang sudah diunduh, Minecraft akan mengimpornya otomatis.</p>
-  <p>Data dari CurseForge dan GitHub. Setiap konten milik author masing-masing.</p>
+  <p id="how"><strong>Cara pasang:</strong> buka file .mcaddon atau .mcpack yang sudah diunduh, Minecraft Bedrock akan mengimpornya otomatis.</p>
+  <p>Data diambil dari CurseForge dan GitHub. Seluruh konten dimiliki oleh masing-masing pembuat.</p>
 </footer>
 
 <script src="music.js"></script>
 <script>
-const $ = s => document.querySelector(s);
-const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fmt = n => n >= 1e6 ? (n/1e6).toFixed(1).replace('.',',')+' jt' : n >= 1e3 ? (n/1e3).toFixed(1).replace('.',',')+' rb' : String(n || 0);
-const https = u => /^https:\/\//.test(u || '') ? u : '';
+(() => {
+  'use strict';
 
-/* ---------- judul: huruf jatuh satu per satu ---------- */
-const h1 = $('h1');
-function setTitle(title) {
-  h1.setAttribute('aria-label', title);
-  h1.innerHTML = [...title].map((c, i) => `<span class="l" aria-hidden="true" style="--d:${i}">${c === ' ' ? '&nbsp;' : c}</span>`).join('');
-}
-setTitle(h1.dataset.t);
+  const $ = s => document.querySelector(s);
+  const RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const fmt = n => n >= 1e6 ? (n / 1e6).toFixed(1).replace('.', ',') + ' jt' : n >= 1e3 ? (n / 1e3).toFixed(1).replace('.', ',') + ' rb' : String(n || 0);
+  const https = u => /^https:\/\//.test(u || '') ? u : '';
 
-/* ---------- teks per kategori ---------- */
-const CFG = {
-  addons:   {h: 'Addon Bedrock',    sub: 'Cari addon Minecraft, lihat detailnya, lalu download file .mcaddon atau .mcpack.', ph: 'Cari nama addon', unit: 'addon', dl: 'Download Addon', how: 'Cara pasang: buka file .mcaddon atau .mcpack yang sudah diunduh, Minecraft akan mengimpornya otomatis.'},
-  textures: {h: 'Texture & Shader', sub: 'Ubah tampilan dunia Minecraft dengan texture pack dan shader, lalu download file .mcpack.', ph: 'Cari texture pack atau shader', unit: 'pack', dl: 'Download Pack', how: 'Cara pasang: buka file .mcpack yang sudah diunduh, lalu aktifkan di Pengaturan > Global Resources. Shader butuh perangkat yang mendukung.'},
-  maps:     {h: 'Map Bedrock',      sub: 'Jelajahi map buatan komunitas, lalu download file .mcworld.', ph: 'Cari nama map', unit: 'map', dl: 'Download Map', how: 'Cara pasang: buka file .mcworld yang sudah diunduh, map akan masuk ke daftar dunia kamu.'},
-  skins:    {h: 'Skin Minecraft',   sub: 'Pilih skin baru untuk karaktermu, lalu download file .mcpack.', ph: 'Cari nama skin', unit: 'skin', dl: 'Download Skin', how: 'Cara pasang: buka file .mcpack yang sudah diunduh, lalu pilih skin di menu karakter (Character Creator).'},
-  scripts:  {h: 'Script Bedrock',   sub: 'Temukan script untuk menambah fitur gameplay, lalu download filenya.', ph: 'Cari nama script', unit: 'script', dl: 'Download Script', how: 'Cara pasang: baca syarat dan langkahnya di halaman Detail, karena tiap script bisa berbeda.'},
-  all:      {h: 'Semua Konten',     sub: 'Addon, map, skin, texture pack, dan script dalam satu katalog.', ph: 'Cari nama konten', unit: 'item', dl: 'Download', how: 'Cara pasang: buka file yang sudah diunduh (.mcaddon, .mcpack, atau .mcworld), Minecraft akan mengimpornya otomatis.'}
-};
-const C = () => CFG[cat] || CFG.addons;
+  /* ---------- Ikon piksel SVG per kategori (crispEdges, tanpa emoji) ---------- */
+  const PIXEL_ICONS = {
+    addons: `<svg viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true">
+      <rect x="0" y="0" width="8" height="3" fill="#5ea834"/>
+      <rect x="0" y="2" width="2" height="2" fill="#5ea834"/>
+      <rect x="5" y="2" width="2" height="2" fill="#5ea834"/>
+      <rect x="0" y="3" width="8" height="5" fill="#8a5b3b"/>
+      <rect x="2" y="5" width="2" height="1" fill="#2fa854"/>
+      <rect x="5" y="4" width="2" height="2" fill="#2fa854"/>
+    </svg>`,
+    mods: `<svg viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true">
+      <rect x="1" y="0" width="5" height="1" fill="#8cd1fb"/>
+      <rect x="5" y="1" width="2" height="2" fill="#33a3e8"/>
+      <rect x="6" y="3" width="1" height="2" fill="#33a3e8"/>
+      <rect x="4" y="2" width="1" height="1" fill="#8a5b3b"/>
+      <rect x="3" y="3" width="1" height="1" fill="#8a5b3b"/>
+      <rect x="2" y="4" width="1" height="1" fill="#8a5b3b"/>
+      <rect x="1" y="5" width="1" height="2" fill="#6b442a"/>
+    </svg>`,
+    textures: `<svg viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true">
+      <rect x="1" y="1" width="3" height="3" fill="#38b6d9"/>
+      <rect x="4" y="1" width="3" height="3" fill="#f2c14e"/>
+      <rect x="1" y="4" width="3" height="3" fill="#5ea834"/>
+      <rect x="4" y="4" width="3" height="3" fill="#d9534f"/>
+      <rect x="0" y="0" width="8" height="1" fill="#222"/>
+      <rect x="0" y="7" width="8" height="1" fill="#222"/>
+      <rect x="0" y="0" width="1" height="8" fill="#222"/>
+      <rect x="7" y="0" width="1" height="8" fill="#222"/>
+    </svg>`,
+    shaders: `<svg viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true">
+      <rect x="2" y="2" width="4" height="4" fill="#ffb84d"/>
+      <rect x="3" y="3" width="2" height="2" fill="#fff4b8"/>
+      <rect x="3" y="0" width="2" height="1" fill="#f2c14e"/>
+      <rect x="3" y="7" width="2" height="1" fill="#f2c14e"/>
+      <rect x="0" y="3" width="1" height="2" fill="#f2c14e"/>
+      <rect x="7" y="3" width="1" height="2" fill="#f2c14e"/>
+    </svg>`,
+    maps: `<svg viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true">
+      <rect x="1" y="1" width="6" height="6" fill="#e8d8b0"/>
+      <rect x="2" y="2" width="2" height="2" fill="#5ea834"/>
+      <rect x="4" y="3" width="2" height="3" fill="#3b85c9"/>
+      <rect x="2" y="5" width="2" height="1" fill="#d9534f"/>
+      <rect x="0" y="0" width="8" height="1" fill="#6b4b2b"/>
+      <rect x="0" y="7" width="8" height="1" fill="#6b4b2b"/>
+    </svg>`,
+    skins: `<svg viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true">
+      <rect x="1" y="0" width="6" height="2" fill="#5e3c23"/>
+      <rect x="1" y="2" width="6" height="5" fill="#d6a581"/>
+      <rect x="2" y="3" width="1" height="1" fill="#ffffff"/>
+      <rect x="3" y="3" width="1" height="1" fill="#2c3e90"/>
+      <rect x="5" y="3" width="1" height="1" fill="#ffffff"/>
+      <rect x="4" y="3" width="1" height="1" fill="#2c3e90"/>
+      <rect x="3" y="5" width="2" height="1" fill="#8f5b3c"/>
+    </svg>`,
+    scripts: `<svg viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true">
+      <rect x="3" y="1" width="2" height="2" fill="#ff3b30"/>
+      <rect x="1" y="3" width="6" height="2" fill="#d92b24"/>
+      <rect x="2" y="5" width="4" height="2" fill="#991a16"/>
+      <rect x="3" y="3" width="2" height="1" fill="#ff9f8e"/>
+    </svg>`,
+    modpacks: `<svg viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true">
+      <rect x="0" y="0" width="8" height="2" fill="#b8844c"/>
+      <rect x="1" y="1" width="1" height="1" fill="#5e3c23"/>
+      <rect x="3" y="1" width="2" height="1" fill="#5e3c23"/>
+      <rect x="6" y="1" width="1" height="1" fill="#5e3c23"/>
+      <rect x="0" y="2" width="8" height="6" fill="#8a5b3b"/>
+      <rect x="2" y="3" width="1" height="4" fill="#4f331f"/>
+      <rect x="5" y="3" width="1" height="4" fill="#4f331f"/>
+    </svg>`,
+    datapacks: `<svg viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true">
+      <rect x="1" y="1" width="6" height="6" fill="#3a6b8c"/>
+      <rect x="1" y="1" width="1" height="6" fill="#6b442a"/>
+      <rect x="3" y="2" width="3" height="1" fill="#f2c14e"/>
+      <rect x="3" y="4" width="2" height="1" fill="#e6f2fa"/>
+    </svg>`,
+    all: `<svg viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true">
+      <rect x="0" y="1" width="8" height="6" fill="#a87038"/>
+      <rect x="0" y="3" width="8" height="1" fill="#3a2614"/>
+      <rect x="3" y="3" width="2" height="2" fill="#e0e0e0"/>
+      <rect x="0" y="0" width="8" height="1" fill="#4a3119"/>
+      <rect x="0" y="7" width="8" height="1" fill="#4a3119"/>
+    </svg>`
+  };
 
-/* ---------- langit & medan piksel ---------- */
-const hero = $('#hero'), cv = $('#sky'), cx = cv.getContext('2d');
-let W, H, ter, clouds = [], stars = [];
-const rnd = s => { const x = Math.sin(s) * 43758.5453; return x - Math.floor(x); };
-const hex = h => [1,3,5].map(i => parseInt(h.substr(i,2),16));
-const NIGHT = hex('#10142a'), DAY = hex('#4a90d9'), DUSK = hex('#e48a5b');
-const mix = (a,b,k) => a.map((v,i) => v + (b[i]-v)*k);
-
-function build() {
-  const PX = innerWidth < 600 ? 4 : 5, r = hero.getBoundingClientRect();
-  W = Math.ceil(r.width/PX); H = Math.ceil(r.height/PX); cv.width = W; cv.height = H;
-  ter = document.createElement('canvas'); ter.width = W; ter.height = H;
-  const t = ter.getContext('2d'), base = H*.76, hs = [];
-  for (let x = 0; x < W; x++) {
-    const h = Math.round(base + Math.sin(x*.045)*4 + Math.sin(x*.11+2)*2.5 + Math.sin(x*.021+5)*6);
-    hs[x] = h;
-    for (let y = h; y < H; y++) {
-      const d = y-h, n = rnd(x*91.7 + y*13.3);
-      t.fillStyle = d === 0 ? (rnd(x*3.1) < .3 ? '#4e8a27' : '#5da130')
-        : d < 4 ? (n < .12 ? '#7a4f33' : '#8a5a3c')
-        : n > .975 ? '#2b2b2b' : (n > .955 && d > 8) ? '#d8af93' : n < .14 ? '#6f6f6f' : '#7d7d7d';
-      t.fillRect(x, y, 1, 1);
+  /* ---------- Konfigurasi edisi, versi & teks ---------- */
+  const EDITION_CFG = {
+    bedrock: {
+      label: 'Minecraft Bedrock',
+      defaultCat: 'addons',
+      versions: ['', '1.21', '1.20', '1.19', '1.18'],
+      cats: [
+        { id: 'addons', label: 'Addon', gh: true },
+        { id: 'textures', label: 'Texture & Shader', gh: false },
+        { id: 'maps', label: 'Map', gh: false },
+        { id: 'skins', label: 'Skin', gh: false },
+        { id: 'scripts', label: 'Script', gh: false },
+        { id: 'all', label: 'Semua', gh: true }
+      ],
+      texts: {
+        addons: {
+          h: 'Addon Bedrock', listH: 'Katalog Addon Bedrock',
+          sub: 'Cari addon Minecraft Bedrock, lihat detailnya, lalu unduh file .mcaddon atau .mcpack.',
+          ph: 'Cari nama addon Bedrock', unit: 'addon', dl: 'Unduh Addon',
+          how: 'buka file .mcaddon atau .mcpack yang sudah diunduh, Minecraft Bedrock akan mengimpornya otomatis.'
+        },
+        textures: {
+          h: 'Texture Bedrock', listH: 'Texture Pack & Shader Bedrock',
+          sub: 'Ubah tampilan dunia Bedrock dengan texture pack dan shader berformat .mcpack.',
+          ph: 'Cari texture pack atau shader Bedrock', unit: 'pack', dl: 'Unduh Pack',
+          how: 'buka file .mcpack yang sudah diunduh, lalu aktifkan di Settings > Global Resources. Shader memerlukan perangkat yang mendukung.'
+        },
+        maps: {
+          h: 'Map Bedrock', listH: 'Katalog Map Bedrock',
+          sub: 'Jelajahi dunia dan map buatan komunitas Minecraft Bedrock dalam format .mcworld.',
+          ph: 'Cari nama map Bedrock', unit: 'map', dl: 'Unduh Map',
+          how: 'buka file .mcworld yang sudah diunduh, map akan langsung masuk ke daftar dunia Minecraft Bedrock.'
+        },
+        skins: {
+          h: 'Skin Bedrock', listH: 'Katalog Skin Bedrock',
+          sub: 'Pilih skin baru untuk karakter Minecraft Bedrock dalam format .mcpack.',
+          ph: 'Cari nama skin Bedrock', unit: 'skin', dl: 'Unduh Skin',
+          how: 'buka file .mcpack yang sudah diunduh, lalu pilih skin di menu Character Creator.'
+        },
+        scripts: {
+          h: 'Script Bedrock', listH: 'Katalog Script Bedrock',
+          sub: 'Temukan script tambahan untuk gameplay Minecraft Bedrock dan cek syarat versinya.',
+          ph: 'Cari nama script Bedrock', unit: 'script', dl: 'Unduh Script',
+          how: 'periksa syarat versi dan eksperimen pada halaman detail sebelum mengaktifkan script di dunia Bedrock.'
+        },
+        all: {
+          h: 'Katalog Bedrock', listH: 'Semua Konten Bedrock',
+          sub: 'Addon, texture pack, shader, map, skin, dan script Minecraft Bedrock dalam satu halaman.',
+          ph: 'Cari konten Minecraft Bedrock', unit: 'item', dl: 'Unduh',
+          how: 'buka file .mcaddon, .mcpack, atau .mcworld yang sudah diunduh agar Minecraft Bedrock mengimpornya.'
+        }
+      }
+    },
+    java: {
+      label: 'Minecraft Java',
+      defaultCat: 'mods',
+      versions: ['', '1.21.4', '1.21.1', '1.21', '1.20.4', '1.20.1', '1.19.4', '1.19.2', '1.18.2', '1.16.5', '1.12.2'],
+      cats: [
+        { id: 'mods', label: 'Mod', gh: true },
+        { id: 'textures', label: 'Resource Pack', gh: false },
+        { id: 'shaders', label: 'Shader', gh: false },
+        { id: 'maps', label: 'World', gh: false },
+        { id: 'modpacks', label: 'Modpack', gh: false },
+        { id: 'datapacks', label: 'Data Pack', gh: false },
+        { id: 'all', label: 'Semua', gh: true }
+      ],
+      texts: {
+        mods: {
+          h: 'Mod Java', listH: 'Katalog Mod Java',
+          sub: 'Cari mod Fabric, Forge, NeoForge, dan Quilt untuk Minecraft Java, lalu unduh file .jar.',
+          ph: 'Cari nama mod Java', unit: 'mod', dl: 'Unduh Mod',
+          how: 'salin file .jar ke folder .minecraft/mods sesuai loader yang dipakai (Fabric, Forge, NeoForge, atau Quilt).'
+        },
+        textures: {
+          h: 'Resource Pack', listH: 'Resource Pack Java',
+          sub: 'Segarkan tekstur blok, item, dan antarmuka Minecraft Java dengan file .zip.',
+          ph: 'Cari resource pack Java', unit: 'resource pack', dl: 'Unduh Pack',
+          how: 'salin file .zip ke folder .minecraft/resourcepacks, lalu aktifkan dari Options > Resource Packs.'
+        },
+        shaders: {
+          h: 'Shader Java', listH: 'Katalog Shader Java',
+          sub: 'Atur pencahayaan, bayangan, dan air Minecraft Java memakai shader pack untuk Iris atau OptiFine.',
+          ph: 'Cari shader Java', unit: 'shader', dl: 'Unduh Shader',
+          how: 'salin file .zip ke folder .minecraft/shaderpacks, lalu aktifkan lewat Iris Shaders atau OptiFine.'
+        },
+        maps: {
+          h: 'World Java', listH: 'Katalog World Java',
+          sub: 'Unduh dunia petualangan, survival, dan bangunan komunitas untuk Minecraft Java.',
+          ph: 'Cari nama world Java', unit: 'world', dl: 'Unduh World',
+          how: 'ekstrak file .zip yang diunduh ke dalam folder .minecraft/saves agar muncul di menu Singleplayer.'
+        },
+        modpacks: {
+          h: 'Modpack Java', listH: 'Katalog Modpack Java',
+          sub: 'Paket kumpulan mod terkurasi untuk performa, petualangan, atau teknologi di Minecraft Java.',
+          ph: 'Cari nama modpack Java', unit: 'modpack', dl: 'Unduh Modpack',
+          how: 'impor file modpack melalui launcher yang mendukung format CurseForge seperti Prism Launcher atau CurseForge App.'
+        },
+        datapacks: {
+          h: 'Data Pack Java', listH: 'Katalog Data Pack Java',
+          sub: 'Ubah mekanik, resep crafting, dan loot table Minecraft Java tanpa mod loader.',
+          ph: 'Cari nama data pack Java', unit: 'data pack', dl: 'Unduh Data Pack',
+          how: 'salin file .zip ke folder .minecraft/saves/<nama_world>/datapacks, lalu jalankan /reload di dalam game.'
+        },
+        all: {
+          h: 'Katalog Java', listH: 'Semua Konten Java',
+          sub: 'Mod, resource pack, shader, world, modpack, dan data pack Minecraft Java dalam satu katalog.',
+          ph: 'Cari konten Minecraft Java', unit: 'item', dl: 'Unduh',
+          how: 'letakkan file .jar di folder mods, .zip tekstur di resourcepacks, shader di shaderpacks, atau world di saves.'
+        }
+      }
     }
-  }
-  for (let x = 5; x < W-5; x += 9 + Math.floor(rnd(x*1.7)*10)) {
-    const g = hs[x];
-    t.fillStyle = '#6b4a2b'; t.fillRect(x, g-5, 1, 5);
-    t.fillStyle = '#2f6b1f'; t.fillRect(x-2, g-8, 5, 3);
-    t.fillStyle = '#3b8226'; t.fillRect(x-1, g-10, 3, 2);
-  }
-  clouds = Array.from({length:5}, (_, i) => ({x: rnd(i+1)*W, y: 4 + Math.floor(rnd(i+9)*H*.3), w: 8 + Math.floor(rnd(i+5)*8), s: 1.5 + rnd(i+3)*2}));
-  stars = Array.from({length:50}, (_, i) => ({x: Math.floor(rnd(i*2+1)*W), y: Math.floor(rnd(i*3+2)*H*.55), p: rnd(i)*6}));
-}
+  };
 
-function draw(t) {
-  const a = (t/80) % 1 * Math.PI*2, s = Math.sin(a), d = Math.min(1, Math.max(0, s*1.6 + .5));
-  let c = mix(NIGHT, DAY, d); c = mix(c, DUSK, Math.max(0, 1 - Math.abs(s)*3) * .6);
-  cx.globalAlpha = 1; cx.fillStyle = `rgb(${c.map(Math.round)})`; cx.fillRect(0, 0, W, H);
-  if (1-d > .05) {
-    cx.fillStyle = '#fff';
-    stars.forEach(o => { cx.globalAlpha = (1-d) * (.5 + .5*Math.sin(t*2 + o.p)); cx.fillRect(o.x, o.y, 1, 1); });
+  let edition = 'bedrock';
+  try {
+    const savedEd = localStorage.getItem('ah:edition');
+    if (savedEd === 'java' || savedEd === 'bedrock') edition = savedEd;
+  } catch (_) {}
+  const hashEd = location.hash.replace('#', '');
+  if (hashEd === 'java' || hashEd === 'bedrock') edition = hashEd;
+
+  let cat = EDITION_CFG[edition].defaultCat;
+  let sort = '2';
+  let version = '';
+  let loader = '';
+  let busy = false, done = false, tok = 0, shown = 0;
+
+  const edCfg = () => EDITION_CFG[edition];
+  const catMeta = () => edCfg().cats.find(c => c.id === cat) || edCfg().cats[0];
+  const C = () => edCfg().texts[cat] || edCfg().texts[edCfg().defaultCat];
+  const LOADER_LABEL = { fabric: 'Fabric', forge: 'Forge', neoforge: 'NeoForge', quilt: 'Quilt' };
+
+  const titleEl = $('#title');
+  function setTitle(text) {
+    titleEl.dataset.t = text;
+    titleEl.setAttribute('aria-label', text);
+    if (RM) { titleEl.textContent = text; return; }
+    titleEl.innerHTML = [...text]
+      .map((ch, i) => `<span class="l" aria-hidden="true" style="--d:${i}">${ch === ' ' ? '&nbsp;' : esc(ch)}</span>`)
+      .join('');
+  }
+
+  function renderCategories() {
+    $('#cats').innerHTML = edCfg().cats.map(c =>
+      `<button type="button" class="cat-btn" data-c="${c.id}" aria-pressed="${c.id === cat}">` +
+      `<span class="cat-svg">${PIXEL_ICONS[c.id] || PIXEL_ICONS.all}</span>${esc(c.label)}</button>`
+    ).join('');
+  }
+
+  function renderVersionOptions() {
+    const sel = $('#ver');
+    sel.innerHTML = edCfg().versions.map(v =>
+      `<option value="${v}">${v ? v : 'Semua versi'}</option>`
+    ).join('');
+    sel.value = edCfg().versions.includes(version) ? version : '';
+    version = sel.value;
+  }
+
+  function renderActiveMeta() {
+    const ed = edCfg();
+    let html = `<span class="ed-tag"><span class="ed-dot" aria-hidden="true"></span>${esc(ed.label)}</span>`;
+    if (version) html += `<span class="ed-tag">Versi ${esc(version)}</span>`;
+    if (edition === 'java' && loader) html += `<span class="ed-tag">${esc(LOADER_LABEL[loader] || loader)}</span>`;
+    $('#active-meta').innerHTML = html;
+
+    const hasFilter = Boolean(version || (edition === 'java' && loader));
+    $('#reset-filters').classList.toggle('hide', !hasFilter);
+  }
+
+  function applyTexts() {
+    const ed = edCfg();
+    const t = C();
+    document.body.dataset.edition = edition;
+    document.body.dataset.cat = cat;
+    document.title = `Addmod: ${t.h} (${ed.label})`;
+    const descMeta = document.querySelector('meta[name="description"]');
+    if (descMeta) descMeta.setAttribute('content', t.sub);
+
+    document.querySelectorAll('.ed-btn').forEach(b => {
+      b.setAttribute('aria-pressed', b.dataset.ed === edition ? 'true' : 'false');
+    });
+
+    $('#hero-emblem').innerHTML = PIXEL_ICONS[cat] || PIXEL_ICONS.all;
+    $('#ldr-wrap').classList.toggle('hide', edition !== 'java');
+    if (edition !== 'java') {
+      loader = '';
+      $('#ldr').value = '';
+    }
+
+    setTitle(t.h);
+    $('#subt').textContent = t.sub;
+    $('#list-title').textContent = t.listH;
+    $('#q').placeholder = t.ph;
+    $('#q-lbl').textContent = t.ph;
+    $('#how').innerHTML = `<strong>Cara pasang:</strong> ${esc(t.how)}`;
+    if (!$('#q').value.trim()) {
+      $('#nl').textContent = t.unit + ' tersedia';
+    }
+    renderVersionOptions();
+    renderCategories();
+    renderActiveMeta();
+  }
+
+  /* ---------- Siklus Langit & Desa Minecraft sesuai jam dunia ---------- */
+  const hero = $('#hero');
+  const cv = $('#sky');
+  const cx = cv.getContext('2d');
+  const clockReadout = $('#clock-readout');
+  const skyToggle = $('#sky-toggle');
+  const metaTheme = $('#meta-theme');
+
+  let timeMode = 'auto';
+  let currentPhase = 'malam';
+  let paused = RM;
+  if (paused) document.body.classList.add('sky-paused');
+
+  const PREVIEW_HOURS = { pagi: 6.5, siang: 12.5, sore: 17.3, malam: 22.0 };
+  const PHASE_META_COLOR = { pagi: '#d5decb', siang: '#d2dcd5', sore: '#231c18', malam: '#11161d' };
+  const PHASE_LABEL = { pagi: 'Pagi', siang: 'Siang', sore: 'Sore', malam: 'Malam' };
+
+  function getClockHour() {
+    if (timeMode !== 'auto') return PREVIEW_HOURS[timeMode];
+    const now = new Date();
+    return now.getHours() + now.getMinutes() / 60 + now.getSeconds() / 3600;
+  }
+
+  function phaseFromHour(h) {
+    if (h >= 5 && h < 11) return 'pagi';
+    if (h >= 11 && h < 16) return 'siang';
+    if (h >= 16 && h < 18.5) return 'sore';
+    return 'malam';
+  }
+
+  function formatClock(h) {
+    const wrapped = ((h % 24) + 24) % 24;
+    return `${String(Math.floor(wrapped)).padStart(2, '0')}:${String(Math.floor((wrapped % 1) * 60)).padStart(2, '0')}`;
+  }
+
+  function syncBodyTime(phase, h) {
+    if (phase !== currentPhase) {
+      currentPhase = phase;
+      document.body.dataset.time = phase;
+      if (metaTheme) metaTheme.setAttribute('content', PHASE_META_COLOR[phase]);
+    }
+    clockReadout.textContent = `${PHASE_LABEL[phase]} · ${formatClock(h)}${timeMode === 'auto' ? '' : ' (Pratinjau)'}`;
+  }
+
+  const hex = h => [1, 3, 5].map(i => parseInt(h.substr(i, 2), 16));
+  const lerp = (a, b, k) => a + (b - a) * k;
+  const mix = (c1, c2, k) => c1.map((v, i) => Math.round(lerp(v, c2[i], k)));
+  const rgb = c => `rgb(${c[0]},${c[1]},${c[2]})`;
+  const rnd = s => { const x = Math.sin(s) * 43758.5453; return x - Math.floor(x); };
+
+  const SKY_KEYS = [
+    { h: 0,    top: hex('#0a1120'), bot: hex('#16243d'), cld: hex('#2e3d57'), dark: 0.72 },
+    { h: 4.5,  top: hex('#0f1a30'), bot: hex('#233252'), cld: hex('#43526e'), dark: 0.62 },
+    { h: 5.5,  top: hex('#284c78'), bot: hex('#e89968'), cld: hex('#f7c7a0'), dark: 0.25 },
+    { h: 6.5,  top: hex('#4b88cf'), bot: hex('#f7cf92'), cld: hex('#ffecd4'), dark: 0.08 },
+    { h: 9,    top: hex('#4d94e0'), bot: hex('#a9d5f7'), cld: hex('#ffffff'), dark: 0.02 },
+    { h: 12.5, top: hex('#3e8ce0'), bot: hex('#95ccf7'), cld: hex('#ffffff'), dark: 0.0  },
+    { h: 15.5, top: hex('#468ad4'), bot: hex('#c4d9eb'), cld: hex('#fff8ee'), dark: 0.04 },
+    { h: 17.2, top: hex('#3b5d85'), bot: hex('#eb8a4b'), cld: hex('#ffbe85'), dark: 0.22 },
+    { h: 18.4, top: hex('#1e2d48'), bot: hex('#b85d3b'), cld: hex('#8a6864'), dark: 0.48 },
+    { h: 19.5, top: hex('#0d1629'), bot: hex('#1d2e4a'), cld: hex('#32435e'), dark: 0.68 },
+    { h: 24,   top: hex('#0a1120'), bot: hex('#16243d'), cld: hex('#2e3d57'), dark: 0.72 }
+  ];
+
+  function sampleSky(h) {
+    let a = SKY_KEYS[0], b = SKY_KEYS[SKY_KEYS.length - 1];
+    for (let i = 0; i < SKY_KEYS.length - 1; i++) {
+      if (h >= SKY_KEYS[i].h && h <= SKY_KEYS[i + 1].h) { a = SKY_KEYS[i]; b = SKY_KEYS[i + 1]; break; }
+    }
+    const k = (h - a.h) / Math.max(0.001, b.h - a.h);
+    return { top: mix(a.top, b.top, k), bot: mix(a.bot, b.bot, k), cld: mix(a.cld, b.cld, k), dark: lerp(a.dark, b.dark, k) };
+  }
+
+  let W = 0, H = 0;
+  let farRidge = [], midRidge = [], groundY = [], trees = [], torches = [], flowers = [];
+  let clouds = [], stars = [], particles = [], birds = [], smokes = [];
+  let cottage = null, pond = null, shootingStar = null;
+
+  function buildWorld() {
+    const PX = window.innerWidth < 600 ? 4 : 5;
+    const rect = hero.getBoundingClientRect();
+    W = Math.max(80, Math.ceil(rect.width / PX));
+    H = Math.max(60, Math.ceil(rect.height / PX));
+    cv.width = W; cv.height = H;
+
+    farRidge = []; midRidge = []; groundY = []; trees = []; torches = []; flowers = []; smokes = [];
+
+    const base = Math.floor(H * 0.77);
+    const waterStart = Math.floor(W * 0.56);
+    const waterEnd = Math.floor(W * 0.72);
+    const waterLevel = base + 2;
+
+    for (let x = 0; x < W; x++) {
+      farRidge[x] = Math.round(H * 0.58 + Math.sin(x * 0.032 + 0.5) * 7 + Math.sin(x * 0.075) * 3);
+      midRidge[x] = Math.round(H * 0.67 + Math.sin(x * 0.05 + 1.9) * 5 + Math.sin(x * 0.12) * 2);
+      let y = Math.round(base + Math.sin(x * 0.045) * 2.5 + Math.cos(x * 0.09 + 1) * 1.5);
+      if (x >= waterStart && x <= waterEnd) y = waterLevel + 2;
+      groundY[x] = y;
+    }
+
+    pond = { x1: waterStart, x2: waterEnd, level: waterLevel };
+
+    const cxPos = Math.floor(W * 0.76);
+    const cyGround = Math.min(groundY[Math.min(W - 1, cxPos + 5)], base);
+    if (cxPos + 14 < W) {
+      for (let x = cxPos - 1; x <= cxPos + 13; x++) if (x >= 0 && x < W) groundY[x] = cyGround;
+      cottage = { x: cxPos, y: cyGround, w: 12, h: 7 };
+      torches.push({ x: cxPos - 2, y: cyGround });
+      torches.push({ x: cxPos + 13, y: cyGround });
+    } else { cottage = null; }
+
+    torches.push({ x: Math.max(4, waterStart - 4), y: groundY[Math.max(4, waterStart - 4)] });
+
+    for (let x = 6; x < W - 6; x += 10 + Math.floor(rnd(x * 2.1) * 9)) {
+      if (x > waterStart - 6 && x < waterEnd + 4) continue;
+      if (cottage && x > cottage.x - 5 && x < cottage.x + cottage.w + 5) continue;
+      trees.push({ x, y: groundY[x], h: 5 + Math.floor(rnd(x * 3.7) * 3), birch: rnd(x * 5.3) > 0.65 });
+    }
+
+    for (let x = 3; x < W - 3; x += 4) {
+      if (x >= waterStart && x <= waterEnd) continue;
+      if (cottage && x >= cottage.x && x <= cottage.x + cottage.w) continue;
+      if (rnd(x * 7.9) > 0.72) flowers.push({ x, y: groundY[x], c: rnd(x * 11.3) > 0.5 ? '#e84338' : '#ffd53d' });
+    }
+
+    clouds = Array.from({ length: 6 }, (_, i) => ({
+      x: rnd(i * 1.7 + 2) * W, y: 4 + Math.floor(rnd(i * 2.9 + 5) * H * 0.28),
+      w: 11 + Math.floor(rnd(i * 4.1) * 10), s: 1.2 + rnd(i * 3.3) * 1.4
+    }));
+    stars = Array.from({ length: 58 }, (_, i) => ({
+      x: Math.floor(rnd(i * 3.1 + 1) * W), y: Math.floor(rnd(i * 5.7 + 2) * H * 0.54),
+      p: rnd(i * 7.3) * 6.28, big: rnd(i * 9.1) > 0.86
+    }));
+    particles = Array.from({ length: 18 }, (_, i) => ({
+      x: rnd(i * 4.3 + 3) * W, y: H * 0.45 + rnd(i * 6.1) * (H * 0.34),
+      vx: (rnd(i * 2.7) - 0.5) * 2.2, p: rnd(i * 8.9) * 6.28
+    }));
+    birds = Array.from({ length: 4 }, (_, i) => ({
+      x: rnd(i * 5.1 + 4) * W, y: 10 + rnd(i * 3.9) * (H * 0.26), s: 5 + rnd(i * 2.3) * 3, p: rnd(i) * 6.28
+    }));
+  }
+
+  function drawSkyFrame(tSec) {
+    const h = getClockHour();
+    const phase = phaseFromHour(h);
+    syncBodyTime(phase, h);
+
+    const sky = sampleSky(h);
+    const bands = 10, bandH = Math.ceil(H * 0.8 / bands);
+    for (let i = 0; i < bands; i++) {
+      const k = i / (bands - 1);
+      cx.fillStyle = rgb(mix(sky.top, sky.bot, k * k));
+      cx.fillRect(0, i * bandH, W, bandH + 1);
+    }
+
+    const starAlpha = Math.max(0, Math.min(1, (sky.dark - 0.22) / 0.48));
+    if (starAlpha > 0.02) {
+      cx.fillStyle = '#f8fbff';
+      for (const s of stars) {
+        cx.globalAlpha = starAlpha * (0.45 + 0.55 * Math.sin(tSec * 2.2 + s.p));
+        cx.fillRect(s.x, s.y, s.big ? 2 : 1, 1);
+      }
+      cx.globalAlpha = 1;
+      if (shootingStar) {
+        cx.fillStyle = '#fff5cc';
+        cx.globalAlpha = Math.max(0, shootingStar.life);
+        for (let k = 0; k < 5; k++) cx.fillRect(Math.round(shootingStar.x - k * 1.6), Math.round(shootingStar.y - k * 0.8), 1, 1);
+        cx.globalAlpha = 1;
+      }
+    }
+
+    const sunAngle = ((h - 6) / 12) * Math.PI;
+    const sunX = Math.round(W * 0.14 + Math.cos(Math.PI - sunAngle) * (W * 0.36) + W * 0.36);
+    const sunY = Math.round(H * 0.72 - Math.sin(sunAngle) * (H * 0.58));
+    if (sunY < H * 0.82) {
+      const sunWarm = h < 8 || h > 16;
+      cx.fillStyle = sunWarm ? 'rgba(255, 190, 95, 0.25)' : 'rgba(255, 245, 190, 0.22)';
+      cx.fillRect(sunX - 5, sunY - 5, 11, 11);
+      cx.fillStyle = sunWarm ? '#ffb347' : '#fff08a';
+      cx.fillRect(sunX - 3, sunY - 3, 7, 7);
+      cx.fillStyle = '#fffbe0';
+      cx.fillRect(sunX - 2, sunY - 2, 5, 5);
+    }
+
+    const moonAngle = ((h >= 18 ? h - 18 : h + 6) / 12) * Math.PI;
+    const moonX = Math.round(W * 0.14 + Math.cos(Math.PI - moonAngle) * (W * 0.36) + W * 0.36);
+    const moonY = Math.round(H * 0.72 - Math.sin(moonAngle) * (H * 0.54));
+    if (moonY < H * 0.8 && starAlpha > 0.1) {
+      cx.globalAlpha = Math.min(1, starAlpha * 1.1);
+      cx.fillStyle = 'rgba(210, 225, 255, 0.18)';
+      cx.fillRect(moonX - 4, moonY - 4, 9, 9);
+      cx.fillStyle = '#e7eefc';
+      cx.fillRect(moonX - 2, moonY - 2, 5, 5);
+      cx.fillStyle = '#bccae6';
+      cx.fillRect(moonX, moonY - 1, 2, 2);
+      cx.globalAlpha = 1;
+    }
+
+    cx.fillStyle = rgb(sky.cld);
+    cx.globalAlpha = 0.82 - sky.dark * 0.35;
+    for (const c of clouds) {
+      const x = Math.round(c.x);
+      cx.fillRect(x, c.y, c.w, 2);
+      cx.fillRect(x + 2, c.y - 1, c.w - 4, 1);
+    }
+    cx.globalAlpha = 1;
+
+    if (sky.dark < 0.25) {
+      cx.fillStyle = '#222b36';
+      for (const b of birds) {
+        const bx = Math.round(b.x), by = Math.round(b.y + Math.sin(tSec * 2 + b.p) * 1.2);
+        const flap = Math.sin(tSec * 8 + b.p) > 0 ? -1 : 1;
+        cx.fillRect(bx, by, 1, 1); cx.fillRect(bx - 1, by + flap, 1, 1); cx.fillRect(bx + 1, by + flap, 1, 1);
+      }
+    }
+
+    const farCol = mix(hex('#3f6b4b'), sky.bot, 0.58);
+    const midCol = mix(hex('#3e7834'), sky.top, 0.32 + sky.dark * 0.4);
+    for (let x = 0; x < W; x++) {
+      cx.fillStyle = rgb(farCol); cx.fillRect(x, farRidge[x], 1, H - farRidge[x]);
+      cx.fillStyle = rgb(midCol); cx.fillRect(x, midRidge[x], 1, H - midRidge[x]);
+    }
+
+    for (const tr of trees) {
+      const trunkCol = mix(tr.birch ? hex('#dcd8ce') : hex('#6b4829'), hex('#0b1018'), sky.dark * 0.55);
+      cx.fillStyle = rgb(trunkCol); cx.fillRect(tr.x, tr.y - tr.h, 1, tr.h);
+      if (tr.birch) { cx.fillStyle = '#2a2a2a'; cx.fillRect(tr.x, tr.y - 2, 1, 1); cx.fillRect(tr.x, tr.y - tr.h + 1, 1, 1); }
+      const leafDark = mix(tr.birch ? hex('#538f34') : hex('#2f6e24'), hex('#0b1214'), sky.dark * 0.58);
+      const leafLight = mix(tr.birch ? hex('#77b849') : hex('#499432'), hex('#162620'), sky.dark * 0.52);
+      const sway = Math.round(Math.sin(tSec * 1.4 + tr.x) * 0.5);
+      cx.fillStyle = rgb(leafDark); cx.fillRect(tr.x - 2 + sway, tr.y - tr.h - 2, 5, 3);
+      cx.fillStyle = rgb(leafLight); cx.fillRect(tr.x - 1 + sway, tr.y - tr.h - 3, 3, 2);
+    }
+
+    if (cottage) {
+      const d = sky.dark;
+      const wallCol = mix(hex('#9c7045'), hex('#1a1514'), d * 0.55);
+      const logCol = mix(hex('#5e3f25'), hex('#120d0c'), d * 0.55);
+      const roofCol = mix(hex('#4e3629'), hex('#141010'), d * 0.55);
+      const stoneCol = mix(hex('#7c7d7c'), hex('#1f242c'), d * 0.52);
+      cx.fillStyle = rgb(stoneCol); cx.fillRect(cottage.x, cottage.y - 1, cottage.w, 1);
+      cx.fillStyle = rgb(wallCol); cx.fillRect(cottage.x, cottage.y - cottage.h, cottage.w, cottage.h - 1);
+      cx.fillStyle = rgb(logCol); cx.fillRect(cottage.x, cottage.y - cottage.h, 1, cottage.h - 1);
+      cx.fillRect(cottage.x + cottage.w - 1, cottage.y - cottage.h, 1, cottage.h - 1);
+      cx.fillRect(cottage.x + 3, cottage.y - 4, 2, 3);
+      cx.fillStyle = rgb(stoneCol); cx.fillRect(cottage.x + cottage.w - 3, cottage.y - cottage.h - 5, 2, 3);
+      cx.fillStyle = rgb(roofCol);
+      for (let i = 0; i < 4; i++) cx.fillRect(cottage.x - 1 + i, cottage.y - cottage.h - 1 - i, cottage.w + 2 - i * 2, 1);
+      const lit = d > 0.2;
+      cx.fillStyle = lit ? '#ffcf66' : '#7ab4d9';
+      cx.fillRect(cottage.x + 7, cottage.y - 5, 3, 2);
+      if (lit) { cx.fillStyle = 'rgba(255, 185, 70, 0.2)'; cx.fillRect(cottage.x + 6, cottage.y - 6, 5, 4); }
+    }
+
+    if (pond) {
+      cx.fillStyle = rgb(mix(hex('#347bc2'), sky.bot, 0.35));
+      cx.fillRect(pond.x1, pond.level, pond.x2 - pond.x1 + 1, H - pond.level);
+      cx.fillStyle = 'rgba(255, 255, 255, 0.22)';
+      const shim = Math.floor(tSec * 2.4) % 4;
+      for (let x = pond.x1 + shim; x < pond.x2; x += 5) cx.fillRect(x, pond.level + 1, 2, 1);
+    }
+
+    const d = sky.dark;
+    const grassTop = mix(hex('#5da632'), hex('#14261c'), d * 0.56);
+    const grassAlt = mix(hex('#4d8e29'), hex('#102118'), d * 0.56);
+    const dirtA = mix(hex('#8a5b3b'), hex('#1e1714'), d * 0.56);
+    const dirtB = mix(hex('#754c30'), hex('#18120f'), d * 0.56);
+    const stoneA = mix(hex('#7a7d7f'), hex('#1b2028'), d * 0.56);
+    const stoneB = mix(hex('#696c6e'), hex('#151921'), d * 0.56);
+
+    for (let x = 0; x < W; x++) {
+      const gy = groundY[x];
+      if (pond && x >= pond.x1 && x <= pond.x2) continue;
+      for (let y = gy; y < H; y++) {
+        const depth = y - gy, n = rnd(x * 73.1 + y * 19.7);
+        if (depth === 0) cx.fillStyle = rgb(n > 0.35 ? grassTop : grassAlt);
+        else if (depth < 4) cx.fillStyle = rgb(n > 0.2 ? dirtA : dirtB);
+        else {
+          if (n > 0.985 && depth > 7) cx.fillStyle = '#4ad4e0';
+          else if (n > 0.968 && depth > 6) cx.fillStyle = '#e6c15a';
+          else if (n > 0.945 && depth > 4) cx.fillStyle = '#d4b49c';
+          else if (n > 0.925) cx.fillStyle = '#2c2f33';
+          else cx.fillStyle = rgb(n > 0.22 ? stoneA : stoneB);
+        }
+        cx.fillRect(x, y, 1, 1);
+      }
+    }
+
+    for (const f of flowers) {
+      cx.fillStyle = rgb(mix(hex(f.c), hex('#101418'), d * 0.45)); cx.fillRect(f.x, f.y - 2, 1, 1);
+      cx.fillStyle = rgb(grassTop); cx.fillRect(f.x, f.y - 1, 1, 1);
+    }
+
+    for (const tr of torches) {
+      cx.fillStyle = '#6b4728'; cx.fillRect(tr.x, tr.y - 3, 1, 3);
+      const flick = Math.sin(tSec * 12 + tr.x * 3) > 0 ? 1 : 0;
+      if (d > 0.14) {
+        cx.fillStyle = `rgba(255, 175, 65, ${(0.18 + d * 0.22).toFixed(2)})`;
+        cx.fillRect(tr.x - 2, tr.y - 5, 5, 5);
+        cx.fillStyle = flick ? '#ffe066' : '#ff9d2e'; cx.fillRect(tr.x, tr.y - 4, 1, 1);
+      } else { cx.fillStyle = '#ffb84d'; cx.fillRect(tr.x, tr.y - 4, 1, 1); }
+    }
+
+    for (const sm of smokes) {
+      cx.fillStyle = '#e5e9ed'; cx.globalAlpha = Math.max(0, sm.life * 0.55);
+      cx.fillRect(Math.round(sm.x), Math.round(sm.y), sm.size, sm.size);
+    }
+    cx.globalAlpha = 1;
+
+    for (const p of particles) {
+      const py = p.y + Math.sin(tSec * 1.8 + p.p) * 1.6;
+      if (d > 0.22) {
+        cx.fillStyle = '#dfff6a';
+        cx.globalAlpha = (0.35 + 0.65 * Math.sin(tSec * 4 + p.p)) * Math.min(1, d * 1.1);
+        cx.fillRect(Math.round(p.x), Math.round(py), 1, 1);
+      } else {
+        cx.fillStyle = '#ffffff'; cx.globalAlpha = 0.35;
+        cx.fillRect(Math.round(p.x), Math.round(py), 1, 1);
+      }
+    }
     cx.globalAlpha = 1;
   }
-  const ox = W*.5, oy = H*.76, rx = W*.42, ry = H*.66;
-  cx.fillStyle = '#ffe66b'; cx.fillRect(Math.round(ox - Math.cos(a)*rx) - 3, Math.round(oy - s*ry) - 3, 7, 7);
-  cx.fillStyle = '#e8ecf5'; cx.fillRect(Math.round(ox + Math.cos(a)*rx) - 2, Math.round(oy + s*ry) - 2, 5, 5);
-  cx.fillStyle = '#fff'; cx.globalAlpha = .35 + .5*d;
-  clouds.forEach(o => { const x = Math.round(o.x); cx.fillRect(x, o.y, o.w, 2); cx.fillRect(x+2, o.y-1, o.w-5, 1); });
-  cx.globalAlpha = 1; cx.drawImage(ter, 0, 0);
-}
 
-let last = 0, running = true;
-function frame(ts) {
-  if (!running) return;
-  const dt = Math.min(.1, (ts-last)/1000); last = ts;
-  clouds.forEach(o => { o.x += o.s*dt; if (o.x > W) o.x = -o.w; });
-  draw(ts/1000 + 14);
-  requestAnimationFrame(frame);
-}
-function startSky() { build(); if (RM) draw(14); else { running = true; last = performance.now(); requestAnimationFrame(frame); } }
-startSky();
-let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { build(); if (RM) draw(14); }, 200); });
-if (!RM) new IntersectionObserver(([e]) => { const on = e.isIntersecting; if (on && !running) { running = true; last = performance.now(); requestAnimationFrame(frame); } else if (!on) running = false; }).observe(hero);
+  let rafId = 0, lastTs = 0, heroVisible = true, smokeAcc = 0;
 
-/* ---------- katalog ---------- */
-const grid = $('#grid'), st = $('#st'), nEl = $('#n'), nl = $('#nl');
-let busy = false, done = false, tok = 0, sort = '2', cat = 'addons', shown = 0;
-function applyCat() {
-  const c = C();
-  document.body.dataset.cat = cat;
-  setTitle(c.h);
-  $('#subt').textContent = c.sub;
-  $('#q').placeholder = c.ph;
-  $('#q').setAttribute('aria-label', c.ph);
-  $('#how').textContent = c.how;
-}
-const cf = {name: 'curse', idx: 0, total: 0, done: false}, gh = {name: 'github', idx: 0, total: 0, done: false};
-
-function countTo(n) {
-  if (RM) { nEl.textContent = n.toLocaleString('id-ID'); shown = n; return; }
-  const from = shown, t0 = performance.now();
-  (function step(now) {
-    const k = Math.min(1, (now-t0)/800), e = 1 - Math.pow(1-k, 3);
-    nEl.textContent = Math.round(from + (n-from)*e).toLocaleString('id-ID');
-    if (k < 1) requestAnimationFrame(step); else shown = n;
-  })(t0);
-}
-
-const dlHref = id => String(id).startsWith('gh:') ? '/api/gh-download?repo=' + encodeURIComponent(String(id).slice(3)) : '/api/download?id=' + id;
-
-function card(m, i) {
-  const g = m.src === 'github';
-  const d = m.updated ? new Date(m.updated).toLocaleDateString('id-ID', {day:'numeric', month:'short', year:'numeric'}) : '';
-  const img = https(m.logo) ? `<img src="${esc(m.logo)}" alt="" loading="lazy" onerror="this.remove()">` : '';
-  const site = https(m.url) ? `<a class="bv" href="${esc(m.url)}" target="_blank" rel="noopener">Lihat Detail</a>` : '';
-  return `<article class="card" style="--i:${i}">
-    <div class="slot">${img}</div>
-    <div><h3>${esc(m.name)}</h3><p class="by">oleh ${esc(m.author || 'tanpa nama')}</p></div>
-    <p class="sum">${esc(m.summary)}</p>
-    <div class="stat"><span class="src${g ? ' gh' : ''}">${g ? 'GitHub' : 'CurseForge'}</span><span>${g ? fmt(m.stars) + ' bintang' : fmt(m.downloads) + ' unduhan'}</span>${d ? `<span>Diperbarui ${d}</span>` : ''}</div>
-    <div class="act"><a class="bv go" href="${dlHref(m.id)}" data-id="${esc(m.id)}" data-n="${esc(m.name)}" data-l="${esc(https(m.logo))}" data-d="${esc(C().dl)}">${esc(C().dl)}</a>${site}</div>
-  </article>`;
-}
-
-async function pull(url, s) {
-  if (s.done) return [];
-  try {
-    const r = await fetch(url + '?' + new URLSearchParams({q: $('#q').value.trim(), sort, cat, index: s.idx}));
-    const j = await r.json().catch(() => ({}));
-    if (!r.ok) throw new Error(j.error || 'kode ' + r.status);
-    s.total = j.total || 0; s.idx += j.items.length;
-    s.done = !j.items.length || s.idx >= s.total;
-    return j.items.map(x => ({...x, src: s.name}));
-  } catch (e) { s.done = true; s.err = e.message; return []; }
-}
-
-async function load(reset) {
-  if (reset) {
-    tok++; busy = false; done = false; shown = 0;
-    [cf, gh].forEach(s => { s.idx = 0; s.total = 0; s.done = false; s.err = ''; });
-    gh.done = !(cat === 'addons' || cat === 'all');
-    grid.innerHTML = '<div class="sk"></div>'.repeat(6); st.textContent = '';
-  }
-  if (busy || done) return;
-  busy = true; const my = tok, first = reset;
-  if (!reset) st.textContent = 'Memuat ' + C().unit + '...';
-  const [a, b] = await Promise.all([pull('/api/search', cf), pull('/api/github', gh)]);
-  if (my !== tok) return;
-  grid.querySelectorAll('.sk').forEach(e => e.remove());
-  const items = [];
-  for (let i = 0; i < Math.max(a.length, b.length); i++) { if (a[i]) items.push(a[i]); if (b[i]) items.push(b[i]); }
-  grid.insertAdjacentHTML('beforeend', items.map(card).join(''));
-  done = cf.done && gh.done;
-  const q = $('#q').value.trim(), errs = [cf.err && 'CurseForge: ' + cf.err, gh.err && 'GitHub: ' + gh.err].filter(Boolean);
-  st.textContent = '';
-  if (first) { countTo(cf.total + gh.total); nl.textContent = q ? 'hasil' : C().unit + ' tersedia'; }
-  if (!grid.children.length) {
-    st.innerHTML = errs.length ? `Gagal memuat ${C().unit}. ${esc(errs.join('. '))}.<br>Cek pengaturan di Vercel, lalu coba lagi.<br><button class="bv" id="retry">Coba lagi</button>` : `Tidak ada ${C().unit} untuk "${esc(q)}". Coba kata kunci lain.`;
-    const rt = $('#retry'); if (rt) rt.onclick = () => load(true);
-  } else if (errs.length) st.textContent = 'Sebagian sumber gagal. ' + errs.join('. ');
-  busy = false;
-  if (!done && $('#end').getBoundingClientRect().top < innerHeight + 400) load(false);
-}
-
-let timer;
-$('#q').addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(() => load(true), 400); });
-document.querySelectorAll('.tabs .bv').forEach(b => b.addEventListener('click', () => {
-  document.querySelectorAll('.tabs .bv').forEach(x => x.setAttribute('aria-pressed', x === b));
-  sort = b.dataset.s; load(true);
-}));
-document.querySelectorAll('.cats .bv').forEach(b => b.addEventListener('click', () => {
-  document.querySelectorAll('.cats .bv').forEach(x => x.setAttribute('aria-pressed', x === b));
-  cat = b.dataset.c; applyCat(); load(true);
-}));
-document.addEventListener('click', e => {
-  const b = e.target.closest('.go'); if (!b) return;
-  track(b.dataset);
-  b.classList.add('busy'); b.textContent = 'Mengunduh';
-  setTimeout(() => { b.classList.remove('busy'); b.textContent = b.dataset.d || 'Download'; }, 3000);
-});
-new IntersectionObserver(([e]) => { if (e.isIntersecting) load(false); }, {rootMargin: '400px'}).observe($('#end'));
-/* ---------- pantau update addon ---------- */
-const K = 'ah:dl'; let dl = {};
-try { dl = JSON.parse(localStorage.getItem(K) || '{}'); } catch (e) {}
-const pend = () => Object.keys(dl).filter(id => dl[id].u);
-function badge() { const n = pend().length, b = $('#bn'); b.textContent = n; b.classList.toggle('hide', !n); }
-function save() {
-  try { localStorage.setItem(K, JSON.stringify(dl)); } catch (e) {}
-  try { caches.open('ah-data').then(c => c.put('/__dl', new Response(JSON.stringify(dl)))); } catch (e) {}
-  badge();
-}
-function track(d) {
-  if (!d.id) return;
-  dl[d.id] = { n: d.n, l: d.l, t: Date.now(), s: (dl[d.id] || {}).s };
-  save(); if ($('#dn').open) renderN();
-}
-function notify(id) {
-  const e = dl[id];
-  if (!('Notification' in window) || Notification.permission !== 'granted') return;
-  const o = { body: 'File baru: ' + e.u.f, icon: e.l || undefined, tag: 'addon-' + id, data: { url: '/' } };
-  (navigator.serviceWorker ? navigator.serviceWorker.ready.then(r => r.showNotification(e.n + ' diperbarui', o)) : Promise.reject())
-    .catch(() => { try { new Notification(e.n + ' diperbarui', o); } catch (_) {} });
-}
-async function check() {
-  const keys = Object.keys(dl), ids = keys.filter(k => !k.startsWith('gh:')).slice(0, 50);
-  const repos = keys.filter(k => k.startsWith('gh:')).slice(0, 10).map(k => k.slice(3));
-  if (!ids.length && !repos.length) return;
-  try {
-    const r = await fetch('/api/updates?ids=' + ids.join(',') + '&gh=' + repos.join(',')); if (!r.ok) return;
-    const j = await r.json();
-    for (const u of j.items || []) {
-      const e = dl[u.id];
-      if (e && new Date(u.fileDate) > e.t && u.fileId !== e.s) { e.s = u.fileId; e.u = { f: u.fileName, d: u.fileDate }; notify(u.id); }
+  function stepSky(ts) {
+    if (paused || !heroVisible) return;
+    const dt = Math.min(0.1, (ts - lastTs) / 1000);
+    lastTs = ts;
+    for (const c of clouds) { c.x += c.s * dt; if (c.x > W + 2) c.x = -c.w - 2; }
+    for (const b of birds) { b.x += b.s * dt; if (b.x > W + 4) b.x = -6; }
+    for (const p of particles) { p.x += p.vx * dt; if (p.x < 0) p.x = W - 1; if (p.x >= W) p.x = 0; }
+    if (cottage) {
+      smokeAcc += dt;
+      if (smokeAcc > 0.7) { smokeAcc = 0; smokes.push({ x: cottage.x + cottage.w - 3, y: cottage.y - cottage.h - 6, life: 1, size: Math.random() > 0.5 ? 2 : 1 }); }
+      for (let i = smokes.length - 1; i >= 0; i--) {
+        smokes[i].y -= 4 * dt; smokes[i].x += Math.sin(ts / 500 + i) * 1.2 * dt; smokes[i].life -= 0.25 * dt;
+        if (smokes[i].life <= 0) smokes.splice(i, 1);
+      }
     }
-    save();
-  } catch (_) {}
-}
-async function sync() {
-  try {
-    const r = await (await caches.open('ah-data')).match('/__dl');
-    if (r) { const o = await r.json(); for (const id in o) if (dl[id] && o[id].t === dl[id].t && o[id].u && !dl[id].u) { dl[id].u = o[id].u; dl[id].s = o[id].s; } }
-  } catch (_) {}
-  save();
-}
-async function regSW() {
-  if (!('serviceWorker' in navigator)) return;
-  try {
-    const r = await navigator.serviceWorker.register('/sw.js');
-    if ('periodicSync' in r && 'Notification' in window && Notification.permission === 'granted') await r.periodicSync.register('check-updates', {minInterval: 6*36e5});
-  } catch (_) {}
-}
-function renderN() {
-  const p = 'Notification' in window ? Notification.permission : 'x', ids = pend(); let h = '';
-  if (p === 'default') h += '<button class="bv em" id="ask">Aktifkan notifikasi</button>';
-  else if (p === 'granted') h += '<p class="note">Notifikasi aktif. Kamu dapat pemberitahuan saat konten yang sudah di-download punya versi baru.</p>';
-  else if (p === 'denied') h += '<p class="note">Notifikasi diblokir. Aktifkan lewat pengaturan situs di browser.</p>';
-  else h += '<p class="note">Browser ini belum mendukung notifikasi.</p>';
-  h += `<p class="note">Konten yang dipantau: ${Object.keys(dl).length}</p>`;
-  h += ids.length ? ids.map(id => { const e = dl[id]; return `<div class="row"><div class="slot sm">${https(e.l) ? `<img src="${esc(e.l)}" alt="">` : ''}</div><div class="grow"><b>${esc(e.n)}</b><p class="by">Update: ${esc(e.u.f)}</p></div><a class="bv go" href="${dlHref(id)}" data-id="${esc(id)}" data-n="${esc(e.n)}" data-l="${esc(e.l || '')}">Download</a></div>`; }).join('')
-    : '<p class="note">Belum ada update. Setiap konten yang kamu download dicek otomatis.</p>';
-  $('#nbody').innerHTML = h;
-  const ask = $('#ask'); if (ask) ask.onclick = async () => { await Notification.requestPermission(); await regSW(); renderN(); };
-}
-$('#bell').onclick = () => { renderN(); $('#dn').showModal(); };
-regSW(); sync().then(check);
-setInterval(check, 30*60*1000);
-document.addEventListener('visibilitychange', () => { if (!document.hidden) check(); });
-
-/* ---------- musik ---------- */
-const mlist = $('#mlist'), dock = $('#dock');
-mlist.innerHTML = ALBUMS.map((a, i) => `<div class="row"><div class="grow"><b>${esc(a.t)}</b>${a.by ? `<p class="by">${esc(a.by)}</p>` : ''}</div><div class="rb">${a.sp ? `<button class="bv em" data-p="${i}">Putar</button>` : ''}<a class="bv" target="_blank" rel="noopener" href="https://open.spotify.com/search/${encodeURIComponent(a.q)}">Spotify</a><a class="bv" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(a.q)}">YouTube</a></div></div>`).join('');
-mlist.addEventListener('click', e => {
-  const b = e.target.closest('[data-p]'); if (!b) return;
-  const a = ALBUMS[b.dataset.p];
-  $('#pl').innerHTML = `<iframe src="https://open.spotify.com/embed/album/${encodeURIComponent(a.sp)}?theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="${esc(a.t)}"></iframe>`;
-  dock.classList.remove('hide'); document.body.classList.add('docked'); $('#dm').close();
-});
-$('#dx').onclick = () => { $('#pl').innerHTML = ''; dock.classList.add('hide'); document.body.classList.remove('docked'); };
-$('#mus').onclick = () => $('#dm').showModal();
-document.querySelectorAll('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d) d.close(); }));
-
-load(true);
-</script>
-
-<script>
-(() => {
-  const grid = document.getElementById('grid');
-  if (!grid) return;
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-
-
-  if (finePointer && !reduceMotion) {
-    grid.addEventListener('pointermove', event => {
-      const card = event.target.closest('.card');
-      if (!card) return;
-      const rect = card.getBoundingClientRect();
-      const px = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
-      const py = Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height));
-      card.style.setProperty('--rx', `${((.5 - py) * 5.5).toFixed(2)}deg`);
-      card.style.setProperty('--ry', `${((px - .5) * 6.5).toFixed(2)}deg`);
-      card.style.setProperty('--spot-x', `${(px * 100).toFixed(1)}%`);
-      card.style.setProperty('--spot-y', `${(py * 100).toFixed(1)}%`);
-    }, { passive: true });
-    grid.addEventListener('pointerout', event => {
-      const card = event.target.closest('.card');
-      if (!card || (event.relatedTarget && card.contains(event.relatedTarget))) return;
-      card.style.setProperty('--rx', '0deg');
-      card.style.setProperty('--ry', '0deg');
-    });
+    if (!shootingStar && currentPhase === 'malam' && Math.random() < dt * 0.14) {
+      shootingStar = { x: Math.random() * W * 0.7 + 10, y: Math.random() * H * 0.25 + 4, life: 1 };
+    }
+    if (shootingStar) { shootingStar.x += 34 * dt; shootingStar.y += 14 * dt; shootingStar.life -= 1.25 * dt; if (shootingStar.life <= 0) shootingStar = null; }
+    drawSkyFrame(ts / 1000);
+    rafId = requestAnimationFrame(stepSky);
   }
+
+  function startSky() {
+    cancelAnimationFrame(rafId); buildWorld(); drawSkyFrame(performance.now() / 1000);
+    if (!paused && heroVisible) { lastTs = performance.now(); rafId = requestAnimationFrame(stepSky); }
+  }
+
+  document.querySelectorAll('.time-btn[data-tmode]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      timeMode = btn.dataset.tmode;
+      document.querySelectorAll('.time-btn[data-tmode]').forEach(b => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+      drawSkyFrame(performance.now() / 1000);
+    });
+  });
+
+  skyToggle.addEventListener('click', () => {
+    paused = !paused;
+    document.body.classList.toggle('sky-paused', paused);
+    skyToggle.setAttribute('aria-pressed', paused ? 'true' : 'false');
+    skyToggle.textContent = paused ? 'Putar' : 'Jeda';
+    if (paused) cancelAnimationFrame(rafId);
+    else { lastTs = performance.now(); rafId = requestAnimationFrame(stepSky); }
+  });
+  if (RM) { skyToggle.setAttribute('aria-pressed', 'true'); skyToggle.textContent = 'Putar'; }
+
+  let rzTimer;
+  window.addEventListener('resize', () => {
+    clearTimeout(rzTimer);
+    rzTimer = setTimeout(() => { buildWorld(); drawSkyFrame(performance.now() / 1000); }, 180);
+  });
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => {
+      heroVisible = e.isIntersecting;
+      if (heroVisible && !paused) { lastTs = performance.now(); rafId = requestAnimationFrame(stepSky); }
+      else cancelAnimationFrame(rafId);
+    }).observe(hero);
+  }
+  setInterval(() => { if (paused || !heroVisible) drawSkyFrame(performance.now() / 1000); }, 30000);
+
+  /* ---------- Katalog CurseForge & GitHub ---------- */
+  const grid = $('#grid'), st = $('#st'), nEl = $('#n'), nl = $('#nl');
+  const cf = { name: 'curse', idx: 0, total: 0, done: false, err: '' };
+  const gh = { name: 'github', idx: 0, total: 0, done: false, err: '' };
+
+  function countTo(target) {
+    if (RM) { nEl.textContent = target.toLocaleString('id-ID'); shown = target; return; }
+    const from = shown, t0 = performance.now();
+    (function step(now) {
+      const k = Math.min(1, (now - t0) / 550);
+      nEl.textContent = Math.round(from + (target - from) * (1 - Math.pow(1 - k, 3))).toLocaleString('id-ID');
+      if (k < 1) requestAnimationFrame(step); else shown = target;
+    })(t0);
+  }
+
+  function dlHref(id) {
+    if (String(id).startsWith('gh:')) {
+      return `/api/gh-download?repo=${encodeURIComponent(String(id).slice(3))}&edition=${edition}`;
+    }
+    const qp = new URLSearchParams({ id: String(id) });
+    if (version) qp.set('version', version);
+    if (edition === 'java' && loader) qp.set('loader', loader);
+    return `/api/download?${qp}`;
+  }
+
+  function card(m, i) {
+    const isGh = m.src === 'github';
+    const d = m.updated ? new Date(m.updated).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
+    const initials = esc((m.name || 'M').slice(0, 2).toUpperCase());
+    const img = https(m.logo) ? `<img src="${esc(m.logo)}" alt="" width="64" height="64" loading="lazy" onerror="this.remove()">` : initials;
+    const site = https(m.url) ? `<a class="btn" href="${esc(m.url)}" target="_blank" rel="noopener">Lihat Detail</a>` : '';
+    const dlLabel = C().dl;
+    return `<article class="card" style="--i:${i}">
+      <div class="slot">${img}</div>
+      <div>
+        <h3>${esc(m.name)}</h3>
+        <p class="by">oleh ${esc(m.author || 'tanpa nama')}</p>
+      </div>
+      <p class="sum">${esc(m.summary || 'Tanpa deskripsi.')}</p>
+      <div class="stat">
+        <span class="src${isGh ? ' gh' : ''}">${isGh ? 'GitHub' : 'CurseForge'}</span>
+        <span>${isGh ? fmt(m.stars) + ' bintang' : fmt(m.downloads) + ' unduhan'}</span>
+        ${d ? `<span>Diperbarui ${d}</span>` : ''}
+      </div>
+      <div class="act">
+        <a class="btn primary go" href="${dlHref(m.id)}" data-id="${esc(m.id)}" data-n="${esc(m.name)}" data-l="${esc(https(m.logo))}" data-d="${esc(dlLabel)}">${esc(dlLabel)}</a>
+        ${site}
+      </div>
+    </article>`;
+  }
+
+  async function pull(url, s) {
+    if (s.done) return [];
+    try {
+      const params = new URLSearchParams({
+        edition,
+        q: $('#q').value.trim(),
+        sort,
+        cat,
+        version,
+        loader: edition === 'java' ? loader : '',
+        index: String(s.idx)
+      });
+      const r = await fetch(`${url}?${params}`);
+      const ct = r.headers.get('content-type') || '';
+      if (!ct.includes('application/json')) throw new Error('API server belum aktif (jalankan di Vercel atau vercel dev)');
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(j.error || 'kode ' + r.status);
+      const list = Array.isArray(j.items) ? j.items : [];
+      s.total = j.total || 0;
+      s.idx += list.length;
+      s.done = !list.length || s.idx >= s.total;
+      return list.map(x => ({ ...x, src: s.name }));
+    } catch (e) { s.done = true; s.err = e.message; return []; }
+  }
+
+  async function load(reset) {
+    if (reset) {
+      tok++; busy = false; done = false; shown = 0;
+      [cf, gh].forEach(s => { s.idx = 0; s.total = 0; s.done = false; s.err = ''; });
+      gh.done = !catMeta().gh;
+      grid.innerHTML = '<div class="sk" aria-hidden="true"></div>'.repeat(6);
+      st.innerHTML = '';
+    }
+    if (busy || done) return;
+    busy = true;
+    const my = tok, first = reset;
+    if (!reset) st.innerHTML = `<div class="status-box"><p>Memuat ${esc(C().unit)} lainnya...</p></div>`;
+
+    const [a, b] = await Promise.all([pull('/api/search', cf), pull('/api/github', gh)]);
+    if (my !== tok) return;
+
+    grid.querySelectorAll('.sk').forEach(el => el.remove());
+    const items = [];
+    for (let i = 0; i < Math.max(a.length, b.length); i++) { if (a[i]) items.push(a[i]); if (b[i]) items.push(b[i]); }
+    if (items.length) grid.insertAdjacentHTML('beforeend', items.map(card).join(''));
+
+    done = cf.done && gh.done;
+    const q = $('#q').value.trim();
+    const errs = [cf.err && 'CurseForge: ' + cf.err, gh.err && 'GitHub: ' + gh.err].filter(Boolean);
+
+    if (first) {
+      countTo(cf.total + gh.total);
+      nl.textContent = q ? 'hasil ditemukan' : C().unit + ' tersedia';
+    }
+
+    if (!grid.children.length) {
+      if (errs.length) {
+        st.innerHTML = `<div class="status-box">
+          <strong>Gagal memuat ${esc(C().unit)} ${esc(edCfg().label)}</strong>
+          <p>${esc(errs.join(' · '))}. Pastikan proyek dijalankan dengan server API Vercel dan variabel CF_API_KEY sudah diisi.</p>
+          <button type="button" class="btn primary" id="retry">Coba lagi</button>
+        </div>`;
+        const rt = $('#retry'); if (rt) rt.onclick = () => load(true);
+      } else {
+        st.innerHTML = `<div class="status-box">
+          <strong>Tidak ada ${esc(C().unit)} ditemukan</strong>
+          <p>Tidak ditemukan hasil untuk filter saat ini di ${esc(edCfg().label)}. Coba ubah kata kunci, versi, atau loader.</p>
+          <button type="button" class="btn" id="clear-all">Reset pencarian &amp; filter</button>
+        </div>`;
+        const ca = $('#clear-all');
+        if (ca) ca.onclick = () => { $('#q').value = ''; version = ''; loader = ''; $('#ldr').value = ''; renderVersionOptions(); renderActiveMeta(); load(true); };
+      }
+    } else if (errs.length) {
+      st.innerHTML = `<div class="status-box"><p>Sebagian sumber gagal dimuat: ${esc(errs.join(' · '))}</p></div>`;
+    } else {
+      st.innerHTML = '';
+    }
+
+    busy = false;
+    if (!done && $('#end').getBoundingClientRect().top < window.innerHeight + 400) load(false);
+  }
+
+  /* ---------- Event handlers ---------- */
+  document.querySelectorAll('.ed-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (btn.dataset.ed === edition) return;
+      edition = btn.dataset.ed;
+      try { localStorage.setItem('ah:edition', edition); } catch (_) {}
+      cat = edCfg().defaultCat;
+      version = '';
+      loader = '';
+      $('#ldr').value = '';
+      applyTexts();
+      load(true);
+    });
+  });
+
+  $('#cats').addEventListener('click', e => {
+    const btn = e.target.closest('.cat-btn');
+    if (!btn) return;
+    cat = btn.dataset.c;
+    applyTexts();
+    load(true);
+  });
+
+  $('#ver').addEventListener('change', e => {
+    version = e.target.value;
+    renderActiveMeta();
+    load(true);
+  });
+
+  $('#ldr').addEventListener('change', e => {
+    loader = e.target.value;
+    renderActiveMeta();
+    load(true);
+  });
+
+  $('#reset-filters').addEventListener('click', () => {
+    version = '';
+    loader = '';
+    $('#ver').value = '';
+    $('#ldr').value = '';
+    renderActiveMeta();
+    load(true);
+  });
+
+  document.querySelectorAll('.tabs .btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tabs .btn').forEach(b => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+      sort = btn.dataset.s;
+      load(true);
+    });
+  });
+
+  let qTimer;
+  $('#q').addEventListener('input', () => { clearTimeout(qTimer); qTimer = setTimeout(() => load(true), 380); });
+
+  document.addEventListener('click', e => {
+    const b = e.target.closest('.go');
+    if (!b) return;
+    track(b.dataset);
+    b.classList.add('busy'); b.textContent = 'Mengunduh...';
+    setTimeout(() => { b.classList.remove('busy'); b.textContent = b.dataset.d || 'Unduh'; }, 2600);
+  });
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => { if (e.isIntersecting) load(false); }, { rootMargin: '400px' }).observe($('#end'));
+  }
+
+  /* ---------- Pantau update konten ---------- */
+  const K = 'ah:dl';
+  let dl = {};
+  try { dl = JSON.parse(localStorage.getItem(K) || '{}'); } catch (_) {}
+  const pend = () => Object.keys(dl).filter(id => dl[id].u);
+  function badge() { const n = pend().length, b = $('#bn'); b.textContent = n; b.classList.toggle('hide', !n); }
+  function save() {
+    try { localStorage.setItem(K, JSON.stringify(dl)); } catch (_) {}
+    try { caches.open('ah-data').then(c => c.put('/__dl', new Response(JSON.stringify(dl)))); } catch (_) {}
+    badge();
+  }
+  function track(d) { if (!d.id) return; dl[d.id] = { n: d.n, l: d.l, t: Date.now(), s: (dl[d.id] || {}).s }; save(); if ($('#dn').open) renderN(); }
+  function notify(id) {
+    const e = dl[id];
+    if (!('Notification' in window) || Notification.permission !== 'granted') return;
+    const o = { body: 'File baru: ' + e.u.f, icon: e.l || undefined, tag: 'addon-' + id, data: { url: '/' } };
+    (navigator.serviceWorker ? navigator.serviceWorker.ready.then(r => r.showNotification(e.n + ' diperbarui', o)) : Promise.reject())
+      .catch(() => { try { new Notification(e.n + ' diperbarui', o); } catch (_) {} });
+  }
+  async function checkUpdates() {
+    const keys = Object.keys(dl);
+    const ids = keys.filter(k => !k.startsWith('gh:')).slice(0, 50);
+    const repos = keys.filter(k => k.startsWith('gh:')).slice(0, 10).map(k => k.slice(3));
+    if (!ids.length && !repos.length) return;
+    try {
+      const r = await fetch(`/api/updates?ids=${ids.join(',')}&gh=${repos.join(',')}`);
+      if (!r.ok) return;
+      const j = await r.json();
+      for (const u of j.items || []) {
+        const e = dl[u.id];
+        if (e && new Date(u.fileDate) > e.t && u.fileId !== e.s) { e.s = u.fileId; e.u = { f: u.fileName, d: u.fileDate }; notify(u.id); }
+      }
+      save();
+    } catch (_) {}
+  }
+  async function syncCache() {
+    try {
+      const r = await (await caches.open('ah-data')).match('/__dl');
+      if (r) { const o = await r.json(); for (const id in o) if (dl[id] && o[id].t === dl[id].t && o[id].u && !dl[id].u) { dl[id].u = o[id].u; dl[id].s = o[id].s; } }
+    } catch (_) {}
+    save();
+  }
+  async function regSW() {
+    if (!('serviceWorker' in navigator)) return;
+    try {
+      const r = await navigator.serviceWorker.register('/sw.js');
+      if ('periodicSync' in r && 'Notification' in window && Notification.permission === 'granted') await r.periodicSync.register('check-updates', { minInterval: 6 * 36e5 });
+    } catch (_) {}
+  }
+  function renderN() {
+    const p = 'Notification' in window ? Notification.permission : 'x', ids = pend();
+    let h = '';
+    if (p === 'default') h += '<button type="button" class="btn primary" id="ask">Aktifkan notifikasi</button>';
+    else if (p === 'granted') h += '<p class="note">Notifikasi aktif. Kamu akan diberi tahu saat konten yang pernah diunduh memiliki versi baru.</p>';
+    else if (p === 'denied') h += '<p class="note">Notifikasi diblokir. Aktifkan melalui pengaturan situs di browser.</p>';
+    else h += '<p class="note">Browser ini belum mendukung notifikasi web.</p>';
+    h += `<p class="note">Konten yang dipantau: ${Object.keys(dl).length}</p>`;
+    h += ids.length ? ids.map(id => {
+      const e = dl[id];
+      return `<div class="row"><div class="slot sm">${https(e.l) ? `<img src="${esc(e.l)}" alt="" width="44" height="44">` : 'MC'}</div><div class="grow"><strong>${esc(e.n)}</strong><p class="by">Update: ${esc(e.u.f)}</p></div><a class="btn primary go" href="${dlHref(id)}" data-id="${esc(id)}" data-n="${esc(e.n)}" data-l="${esc(e.l || '')}">Unduh</a></div>`;
+    }).join('') : '<p class="note">Belum ada update terbaru. Setiap konten yang kamu unduh dipantau otomatis.</p>';
+    $('#nbody').innerHTML = h;
+    const ask = $('#ask'); if (ask) ask.onclick = async () => { await Notification.requestPermission(); await regSW(); renderN(); };
+  }
+  $('#bell').addEventListener('click', () => { renderN(); $('#dn').showModal(); });
+
+  /* ---------- Musik ---------- */
+  const mlist = $('#mlist'), dock = $('#dock');
+  const albumList = typeof ALBUMS !== 'undefined' && Array.isArray(ALBUMS) ? ALBUMS : [];
+  mlist.innerHTML = albumList.map((a, i) => `
+    <div class="row">
+      <div class="grow"><strong>${esc(a.t)}</strong>${a.by ? `<p class="by">${esc(a.by)}</p>` : ''}</div>
+      <div class="rb">
+        ${a.sp ? `<button type="button" class="btn primary" data-p="${i}">Putar</button>` : ''}
+        <a class="btn" target="_blank" rel="noopener" href="https://open.spotify.com/search/${encodeURIComponent(a.q)}">Spotify</a>
+        <a class="btn" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(a.q)}">YouTube</a>
+      </div>
+    </div>
+  `).join('');
+  mlist.addEventListener('click', e => {
+    const b = e.target.closest('[data-p]'); if (!b) return;
+    const a = albumList[b.dataset.p];
+    $('#pl').innerHTML = `<iframe src="https://open.spotify.com/embed/album/${encodeURIComponent(a.sp)}?theme=0" width="100%" height="152" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="${esc(a.t)}"></iframe>`;
+    dock.classList.remove('hide'); document.body.classList.add('docked'); $('#dm').close();
+  });
+  $('#dx').addEventListener('click', () => { $('#pl').innerHTML = ''; dock.classList.add('hide'); document.body.classList.remove('docked'); });
+  $('#mus').addEventListener('click', () => $('#dm').showModal());
+
+  document.querySelectorAll('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d) d.close(); }));
+
+  applyTexts();
+  startSky();
+  regSW();
+  syncCache().then(checkUpdates);
+  setInterval(checkUpdates, 30 * 60 * 1000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) checkUpdates(); });
+  load(true);
 })();
 </script>
-
 </body>
 </html>
