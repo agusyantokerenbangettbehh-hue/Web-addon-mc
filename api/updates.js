@@ -24,7 +24,7 @@ module.exports = async (req, res) => {
       }
     }
     if (repos.length) {
-      const headers = { Accept: 'application/vnd.github+json', 'User-Agent': 'addon-hub' };
+      const headers = { Accept: 'application/vnd.github+json', 'User-Agent': 'addmod' };
       if (process.env.GITHUB_TOKEN) headers.Authorization = 'Bearer ' + process.env.GITHUB_TOKEN;
       await Promise.all(repos.map(async repo => {
         try {
